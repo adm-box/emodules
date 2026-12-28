@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge Program E-Module Portal</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #15803d;
+      --warn: #b45309;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    header .sub { font-size: 0.85rem; opacity: 0.85; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 20px;
+    }
+    .hidden { display: none !important; }
+    h2 { margin-top: 0; color: var(--primary); font-size: 1.35rem; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .module-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+    .module-card:hover { border-color: #93c5fd; }
+    .module-card.selected {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+    .module-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--primary); }
+    .module-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .stepper {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .step-pill {
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+      font-weight: 600;
+    }
+    .step-pill.active { background: var(--accent); color: #fff; }
+    .step-pill.done { background: #dcfce7; color: var(--success); }
+
+    .guide-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+    .frame-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #eef2f7;
+      padding: 10px 14px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      font-size: 0.86rem;
+    }
+    .article-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+      background: #fff;
+    }
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #0f172a;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .question-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fafafa;
+    }
+    .question-box .q-title { font-weight: 600; margin-bottom: 10px; }
+    .choice-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .choice-label:hover { background: #eef2f7; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.82rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .badge.ready { background: #dcfce7; color: var(--success); }
+    .badge.review { background: #fef3c7; color: var(--warn); }
+    .badge.coaching { background: #fee2e2; color: var(--danger); }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fee2e2;
+      color: var(--danger);
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+    .loading-bar { color: var(--accent); font-weight: 600; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Bridge Program E-Module Portal</h1>
+      <div class="sub">Self-Paced Learning & Assessment</div>
+    </div>
+    <div id="headerUser" class="sub"></div>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: LOGIN & MODULE PICKER -->
+    <section id="screenEntry" class="card">
+      <h2>Start Your E-Module</h2>
+      <p style="color:var(--muted); margin-top:-6px;">
+        Enter your Student ID, choose your assigned module, and click <strong>OK</strong>. If you started earlier, the portal will resume where you left off.
+      </p>
+
+      <div id="entryError" class="alert hidden"></div>
+
+      <label for="studentIdInput">Student ID Number</label>
+      <input type="text" id="studentIdInput" placeholder="e.g., 2027-0001" autocomplete="off" />
+
+      <label>Choose a Module</label>
+      <div class="module-grid" id="moduleGrid">
+        <div class="module-card" data-id="RC_BRIDGE" onclick="selectModule('RC_BRIDGE')">
+          <h3>1. Reading Comprehension</h3>
+          <p>English & Tagalog reading articles from Pasugo with comprehension practice.</p>
+        </div>
+        <div class="module-card" data-id="ENG_BASIC" onclick="selectModule('ENG_BASIC')">
+          <h3>2. Basic Sentence & Question Construction</h3>
+          <p>Beginner video lessons on English sentence structure and forming questions.</p>
+        </div>
+        <div class="module-card" data-id="MATH_BASIC" onclick="selectModule('MATH_BASIC')">
+          <h3>3. Basic Mathematics</h3>
+          <p>Foundational video lessons on fractions, percentages, and word problems.</p>
+        </div>
+      </div>
+
+      <button id="btnOpenModule" class="btn" onclick="openSelectedModule()">OK — Open Module</button>
+      <div id="entryLoading" class="loading-bar hidden">Loading your module...</div>
+    </section>
+
+    <!-- SCREEN 2: MODULE WORKSPACE -->
+    <section id="screenWorkspace" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 id="wsModuleTitle" style="margin:0;">Module</h2>
+          <button class="btn btn-secondary" onclick="goHome()">Switch Module</button>
+        </div>
+        <div class="stepper" id="stepper" style="margin-top:14px;"></div>
+
+        <!-- VIEW A: QUIZ (PRE OR POST) -->
+        <div id="viewQuiz" class="hidden">
+          <div id="quizIntro" class="guide-box"></div>
+          <div id="quizContainer"></div>
+          <div id="quizError" class="alert hidden"></div>
+          <div class="btn-row">
+            <span></span>
+            <button id="btnSubmitQuiz" class="btn" onclick="submitCurrentQuiz()">Submit Answers</button>
+          </div>
+        </div>
+
+        <!-- VIEW B: LESSON VIEWER -->
+        <div id="viewLesson" class="hidden">
+          <h3 id="lessonTitle" style="margin-top:0; color:var(--primary);"></h3>
+          <div id="lessonGuide" class="guide-box"></div>
+          <div id="lessonMedia"></div>
+          <div class="btn-row">
+            <button id="btnPrevLesson" class="btn btn-secondary" onclick="prevLesson()">Previous Lesson</button>
+            <button id="btnNextLesson" class="btn" onclick="nextLesson()">Next</button>
+          </div>
+        </div>
+
+        <!-- VIEW C: RESULTS & TAILORED FEEDBACK -->
+        <div id="viewResults" class="hidden">
+          <h3 style="margin-top:0; color:var(--primary);">Module Completed</h3>
+          <div id="resultBadgeWrap"></div>
+          <div class="stat-grid" id="resultStats"></div>
+          <div class="guide-box" id="resultFeedback"></div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="reviewLessons()">Review Lessons Again</button>
+            <button class="btn" onclick="goHome()">Choose Another Module</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE:
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxXh4OeLKJUo8mJkslc-DB3LAdYpqRLpf1WHM2ck6cMAD671cwGXNd0Ivhe4i-bLTOc/exec';
+
+    const state = {
+      studentId: '',
+      studentName: '',
+      selectedModuleId: '',
+      moduleData: null,
+      phase: 'PRE',        // 'PRE' | 'LESSON' | 'POST' | 'DONE'
+      lessonIdx: 0         // 0-based index into moduleData.lessons
+    };
+
+    function selectModule(modId) {
+      state.selectedModuleId = modId;
+      document.querySelectorAll('.module-card').forEach(el => {
+        el.classList.toggle('selected', el.dataset.id === modId);
+      });
+    }
+
+    async function apiCall(payload) {
+      if (!API_URL || API_URL.includes('PASTE_YOUR_WEB_APP_URL')) {
+        throw new Error('Portal API_URL is not configured yet. Paste your Apps Script Web App URL in index.html.');
+      }
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Server error.');
+      return json;
+    }
+
+    async function openSelectedModule() {
+      const id = document.getElementById('studentIdInput').value.trim();
+      const errEl = document.getElementById('entryError');
+      errEl.classList.add('hidden');
+
+      if (!id) return showError(errEl, 'Please enter your Student ID Number.');
+      if (!state.selectedModuleId) return showError(errEl, 'Please select a module first.');
+
+      document.getElementById('btnOpenModule').disabled = true;
+      document.getElementById('entryLoading').classList.remove('hidden');
+
+      try {
+        const data = await apiCall({
+          action: 'openModule',
+          studentId: id,
+          moduleId: state.selectedModuleId
+        });
+        state.studentId = data.student.studentId;
+        state.studentName = data.student.fullName;
+        state.moduleData = data;
+
+        document.getElementById('headerUser').textContent =
+          state.studentName ? `${state.studentName} (${state.studentId})` : `ID: ${state.studentId}`;
+        document.getElementById('wsModuleTitle').textContent = data.module.name;
+
+        document.getElementById('screenEntry').classList.add('hidden');
+        document.getElementById('screenWorkspace').classList.remove('hidden');
+
+        // Resume at the right stage
+        if (data.scoreRecord && data.scoreRecord.postDone) {
+          renderResults({
+            prePct: data.scoreRecord.prePct,
+            pct: data.scoreRecord.postPct,
+            gainPct: data.scoreRecord.gainPct,
+            readiness: data.scoreRecord.readiness,
+            feedback: data.scoreRecord.feedback
+          });
+        } else if (data.scoreRecord && data.scoreRecord.preDone) {
+          const savedIdx = Math.max(0, (data.progress.lessonIndex || 1) - 1);
+          if (savedIdx >= data.lessons.length) {
+            renderQuiz('POST');
+          } else {
+            state.lessonIdx = savedIdx;
+            renderLesson();
+          }
+        } else {
+          renderQuiz('PRE');
+        }
+      } catch (err) {
+        showError(errEl, err.message);
+      } finally {
+        document.getElementById('btnOpenModule').disabled = false;
+        document.getElementById('entryLoading').classList.add('hidden');
+      }
+    }
+
+    function renderStepper() {
+      const lessons = state.moduleData.lessons || [];
+      const el = document.getElementById('stepper');
+      const pills = [];
+
+      const preCls = state.phase === 'PRE' ? 'active' : 'done';
+      pills.push(`<span class="step-pill ${preCls}">Pre-Test</span>`);
+
+      lessons.forEach((_, idx) => {
+        let cls = '';
+        if (state.phase === 'LESSON' && state.lessonIdx === idx) cls = 'active';
+        else if (state.phase === 'POST' || state.phase === 'DONE' || (state.phase === 'LESSON' && idx < state.lessonIdx)) cls = 'done';
+        pills.push(`<span class="step-pill ${cls}">Lesson ${idx + 1}</span>`);
+      });
+
+      const postCls = state.phase === 'POST' ? 'active' : (state.phase === 'DONE' ? 'done' : '');
+      pills.push(`<span class="step-pill ${postCls}">Post-Test</span>`);
+
+      el.innerHTML = pills.join('');
+    }
+
+    function showOnlyView(viewId) {
+      ['viewQuiz', 'viewLesson', 'viewResults'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+    }
+
+    function renderQuiz(phase) {
+      state.phase = phase;
+      renderStepper();
+      showOnlyView('viewQuiz');
+      document.getElementById('quizError').classList.add('hidden');
+
+      const questions = phase === 'PRE' ? state.moduleData.preQuestions : state.moduleData.postQuestions;
+      document.getElementById('quizIntro').innerHTML = phase === 'PRE'
+        ? '<strong>Pre-Test Check-In:</strong> Answer these short questions first so we can see your starting point. Your score here helps measure how much the lessons helped you.'
+        : '<strong>Final Post-Test:</strong> Answer these questions based on what you learned in the lessons to complete the module and receive your feedback.';
+
+      document.getElementById('btnSubmitQuiz').textContent =
+        phase === 'PRE' ? 'Submit Pre-Test & Start Lessons' : 'Submit Post-Test & See Feedback';
+
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = questions.map(q => `
+        <div class="question-box">
+          <div class="q-title">${q.questionNo}. ${escapeHtml(q.text)}</div>
+          ${['A','B','C','D'].filter(k => q.choices[k]).map(k => `
+            <label class="choice-label">
+              <input type="radio" name="q_${q.questionNo}" value="${k}" />
+              <span><strong>${k}.</strong> ${escapeHtml(q.choices[k])}</span>
+            </label>
+          `).join('')}
+        </div>
+      `).join('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function submitCurrentQuiz() {
+      const phase = state.phase;
+      const questions = phase === 'PRE' ? state.moduleData.preQuestions : state.moduleData.postQuestions;
+      const errEl = document.getElementById('quizError');
+      errEl.classList.add('hidden');
+
+      const answers = {};
+      for (const q of questions) {
+        const checked = document.querySelector(`input[name="q_${q.questionNo}"]:checked`);
+        if (!checked) return showError(errEl, `Please answer Question ${q.questionNo} before submitting.`);
+        answers[q.questionNo] = checked.value;
+      }
+
+      const btn = document.getElementById('btnSubmitQuiz');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      try {
+        const res = await apiCall({
+          action: 'submitQuiz',
+          studentId: state.studentId,
+          moduleId: state.selectedModuleId,
+          phase,
+          answers
+        });
+
+        if (phase === 'PRE') {
+          alert(`Pre-Test Recorded (${res.score}/${res.total})\n\n${res.feedback}`);
+          state.lessonIdx = 0;
+          if (state.moduleData.lessons.length > 0) renderLesson();
+          else renderQuiz('POST');
+        } else {
+          renderResults(res);
+        }
+      } catch (err) {
+        showError(errEl, err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderLesson() {
+      state.phase = 'LESSON';
+      renderStepper();
+      showOnlyView('viewLesson');
+
+      const lessons = state.moduleData.lessons;
+      const lesson = lessons[state.lessonIdx];
+
+      document.getElementById('lessonTitle').textContent = lesson.title;
+      document.getElementById('lessonGuide').innerHTML =
+        `<strong>Study Guide:</strong> ${escapeHtml(lesson.guideNotes || 'Read or watch the lesson carefully before moving forward.')}`;
+
+      const mediaEl = document.getElementById('lessonMedia');
+      if (lesson.contentType === 'IFRAME_ARTICLE') {
+        mediaEl.innerHTML = `
+          <div class="frame-toolbar">
+            <span>Reading Source: <strong>${escapeHtml(lesson.mediaUrl)}</strong></span>
+            <a href="${escapeAttr(lesson.mediaUrl)}" target="_blank" rel="noopener noreferrer" style="font-weight:600; color:var(--accent);">
+              Open Article in New Tab ↗
+            </a>
+          </div>
+          <iframe class="article-frame" src="${escapeAttr(lesson.mediaUrl)}" title="${escapeAttr(lesson.title)}"></iframe>
+        `;
+      } else if (lesson.contentType === 'VIDEO_EMBED') {
+        const embedUrl = toEmbedVideoUrl(lesson.mediaUrl);
+        if (embedUrl) {
+          mediaEl.innerHTML = `
+            <div class="video-wrap">
+              <iframe src="${escapeAttr(embedUrl)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+          `;
+        } else {
+          mediaEl.innerHTML = `
+            <div class="guide-box" style="border-left-color:var(--warn);">
+              Video link not added yet. Paste a YouTube or Google Drive video URL in the <strong>Lessons</strong> sheet for this lesson.
+            </div>
+          `;
+        }
+      } else {
+        mediaEl.innerHTML = '';
+      }
+
+      document.getElementById('btnPrevLesson').style.visibility = state.lessonIdx === 0 ? 'hidden' : 'visible';
+      const isLast = state.lessonIdx === lessons.length - 1;
+      document.getElementById('btnNextLesson').textContent = isLast ? 'Proceed to Post-Test →' : 'Next Lesson →';
+
+      // Sync current lesson to backend quietly
+      apiCall({
+        action: 'saveProgress',
+        studentId: state.studentId,
+        moduleId: state.selectedModuleId,
+        status: 'In Progress',
+        currentStep: `Lesson ${state.lessonIdx + 1} of ${lessons.length}`,
+        lessonIndex: state.lessonIdx + 1
+      }).catch(() => {});
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevLesson() {
+      if (state.lessonIdx > 0) {
+        state.lessonIdx--;
+        renderLesson();
+      }
+    }
+
+    function nextLesson() {
+      const lessons = state.moduleData.lessons;
+      if (state.lessonIdx < lessons.length - 1) {
+        state.lessonIdx++;
+        renderLesson();
+      } else {
+        apiCall({
+          action: 'saveProgress',
+          studentId: state.studentId,
+          moduleId: state.selectedModuleId,
+          status: 'In Progress',
+          currentStep: 'Post-Test',
+          lessonIndex: lessons.length + 1
+        }).catch(() => {});
+        renderQuiz('POST');
+      }
+    }
+
+    function renderResults(res) {
+      state.phase = 'DONE';
+      renderStepper();
+      showOnlyView('viewResults');
+
+      const badgeClass = res.readiness === 'Ready' ? 'ready' : (res.readiness === 'Needs Review' ? 'review' : 'coaching');
+      document.getElementById('resultBadgeWrap').innerHTML =
+        `<span class="badge ${badgeClass}">${escapeHtml(res.readiness || 'Completed')}</span>`;
+
+      const preStr = (res.prePct !== null && res.prePct !== '' && !isNaN(res.prePct))
+        ? `${Math.round(Number(res.prePct) * 100)}%` : '—';
+      const postStr = (res.pct !== null && res.pct !== '' && !isNaN(res.pct))
+        ? `${Math.round(Number(res.pct) * 100)}%` : '—';
+      const gainVal = (res.gainPct !== null && res.gainPct !== '' && !isNaN(res.gainPct))
+        ? Math.round(Number(res.gainPct) * 100) : null;
+      const gainStr = gainVal === null ? '—' : `${gainVal >= 0 ? '+' : ''}${gainVal}%`;
+
+      document.getElementById('resultStats').innerHTML = `
+        <div class="stat-box"><div class="num">${preStr}</div><div class="lbl">Pre-Test Score</div></div>
+        <div class="stat-box"><div class="num">${postStr}</div><div class="lbl">Post-Test Score</div></div>
+        <div class="stat-box"><div class="num">${gainStr}</div><div class="lbl">Learning Gain</div></div>
+      `;
+
+      document.getElementById('resultFeedback').innerHTML =
+        `<strong>Tailored Feedback:</strong><br/>${escapeHtml(res.feedback || '')}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function reviewLessons() {
+      if (state.moduleData.lessons.length > 0) {
+        state.lessonIdx = 0;
+        renderLesson();
+      }
+    }
+
+    function goHome() {
+      document.getElementById('screenWorkspace').classList.add('hidden');
+      document.getElementById('screenEntry').classList.remove('hidden');
+    }
+
+    function toEmbedVideoUrl(url) {
+      if (!url) return '';
+      // YouTube watch or youtu.be links
+      let m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (m) return `https://www.youtube.com/embed/${m[1]}`;
+      // Google Drive file link -> /preview
+      m = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+      return url;
+    }
+
+    function showError(el, msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+
+    function escapeAttr(s) { return escapeHtml(s); }
+  </script>
+</body>
+</html>
