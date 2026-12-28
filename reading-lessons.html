@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge Reading Comprehension Lessons &amp; Practice</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --gold: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-tx: #166534;
+      --bad-bg: #fee2e2;
+      --bad-tx: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .toolbar select {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      max-width: 100%;
+    }
+    .hero {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+    .hero h1 { margin: 4px 0 4px; font-size: 1.32rem; line-height: 1.25; }
+    .hero .meta { font-size: 0.86rem; opacity: 0.85; margin-bottom: 8px; }
+    .hero p { margin: 0; font-size: 0.92rem; opacity: 0.94; }
+
+    /* Article viewer */
+    .article-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .article-head {
+      background: #eef2f7;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+    }
+    .article-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .article-actions a {
+      background: var(--accent);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .article-actions a:hover { opacity: 0.92; }
+    .frame-toggle {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .article-note {
+      padding: 8px 14px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 0.83rem;
+      border-bottom: 1px solid #dbeafe;
+    }
+    .article-frame {
+      width: 100%;
+      height: 480px;
+      border: 0;
+      background: #fff;
+      display: block;
+      transition: height 0.2s ease;
+    }
+    .article-frame.expanded { height: 760px; }
+
+    /* Progress bar */
+    .prog-bar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .prog-label { font-size: 0.88rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .prog-track {
+      flex: 1;
+      min-width: 140px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.25s ease;
+    }
+    .prog-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .box h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--primary); }
+    .formula {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin: 10px 0;
+    }
+    .svg-wrap {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .mistake-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .col-bad, .col-ok { border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; }
+    .col-bad { background: var(--bad-bg); color: var(--bad-tx); border: 1px solid #fecaca; }
+    .col-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid #bbf7d0; }
+    .col-bad strong, .col-ok strong { display: block; margin-bottom: 4px; }
+
+    details.example {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+    details.example summary { cursor: pointer; font-weight: 600; color: var(--primary); list-style: none; }
+    details.example summary::-webkit-details-marker { display: none; }
+    details.example summary::after { content: "  [+]"; font-weight: 600; font-size: 0.85rem; color: var(--accent); }
+    details.example[open] summary::after { content: "  [−]"; }
+    .steps { margin: 8px 0 0; padding-left: 18px; font-size: 0.93rem; }
+    .steps li { margin-bottom: 5px; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .drill-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+    .drill-title { font-weight: 600; margin-bottom: 6px; font-size: 0.94rem; }
+    .drill-hint { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+
+    /* Tool 1: Sequencer */
+    .seq-zone {
+      min-height: 54px;
+      background: #fff;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .seq-zone.has-items { border-style: solid; border-color: var(--accent); }
+    .seq-bank { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .seq-tile {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: all 0.12s;
+    }
+    .seq-tile:hover { background: #eff6ff; border-color: var(--accent); }
+    .seq-tile.placed { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .seq-tile.used { opacity: 0.3; pointer-events: none; }
+    .seq-num {
+      display: inline-block;
+      min-width: 22px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 700;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .empty-msg { color: #94a3b8; font-size: 0.87rem; padding: 6px; }
+
+    /* Tool 2 & 3 buttons */
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .opts.stack { flex-direction: column; }
+    .opt-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+    }
+    .opt-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .opt-btn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .opt-btn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sm {
+      padding: 6px 13px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-sm:hover { opacity: 0.92; }
+    .btn-sm.alt { background: #e2e8f0; color: var(--text); }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      padding: 7px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.right { background: var(--ok-bg); color: var(--ok-tx); }
+    .feedback.wrong { background: var(--bad-bg); color: var(--bad-tx); }
+
+    textarea.summary-box {
+      width: 100%;
+      min-height: 74px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      margin-bottom: 8px;
+      resize: vertical;
+    }
+    .takeaway {
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="pickerBar" class="toolbar" style="display:none;">
+      <strong>Jump to Lesson:</strong>
+      <select id="lessonSelect" aria-label="Select Reading Lesson"></select>
+    </div>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    // Default article URLs (can be overridden via ?lesson=1&url=https://...)
+    const ARTICLE_LINKS = {
+      1: "https://www.pasugo.com.ph/on-being-brought-to-the-highest-privilege/",
+      2: "https://www.pasugo.com.ph/christians-not-in-name-only/",
+      3: "https://www.pasugo.com.ph/seek-first-the-kingdom-of-god/",
+      4: "https://www.pasugo.com.ph/the-church-with-the-one-true-god/",
+      5: "https://www.pasugo.com.ph/the-church-administration-for-edification-and-not-for-destruction/",
+      6: "https://www.pasugo.com.ph/fake-news-naman-pala/",
+      7: "https://www.pasugo.com.ph/ang-pangalan-ng-iglesia-na-itinayo-ni-cristo/",
+      8: "https://www.pasugo.com.ph/tungo-sa-isang-makabuluhang-buhay/",
+      9: "https://www.pasugo.com.ph/bayang-sariling-pag-aari-ng-diyos/",
+      10: "https://www.pasugo.com.ph/di-dapat-ipagwalangbahala-ang-pangmagpakailanman/"
+    };
+
+    const UI = {
+      en: {
+        lessonTag: n => `READING LESSON ${n} OF 10 • ENGLISH`,
+        goalLbl: "Reading Goal:",
+        sourceLbl: "Reading Article",
+        openBtn: "Open Article in New Tab ↗",
+        expandBtn: "Taller Frame",
+        compactBtn: "Compact Frame",
+        frameNote: "Read the article carefully first. If the box below looks blank or cut off (some websites restrict embedded frames), click <strong>Open Article in New Tab ↗</strong> to read it, then come back here to finish the interactive drills.",
+        progLbl: "Practice Progress",
+        doneMsg: (d, t) => d === t ? `${d} / ${t} done — Ready for Next Lesson!` : `${d} / ${t} completed`,
+        guideH2: "Reading Strategy & Visual Guide",
+        exSummary: "Worked Strategy Example (Paraphrased from Article)",
+        avoidH2: "Common Reading Mistake to Avoid",
+        avoidLbl: "✗ Avoid This",
+        doLbl: "✓ Do This Instead",
+        t1Tag: "Tool 1",
+        t1H2: "Trace the Article Flow (Tap in Reading Order)",
+        t1Desc: "Tap the 4 summary cards below in the order the ideas appear in the article (from opening to closing). Tap a dark blue card to move it back.",
+        t1Empty: "Tap the cards below to arrange them from 1st to 4th...",
+        btnCheckOrder: "Check Order",
+        btnReset: "Reset",
+        btnShow: "Show Answer",
+        t2Tag: "Tool 2",
+        t3Tag: "Tool 3",
+        t3H2: "Quick Comprehension Check",
+        sumTag: "Optional",
+        sumH2: "Write a 1-Sentence Summary",
+        sumPlaceholder: "Write the article's core message in your own words...",
+        sumBtn: "Compare With Sample Summary",
+        sumSampleLbl: "Sample Summary:",
+        takeLbl: "Key Takeaway:",
+        seqIncomplete: (a, b) => `Place all ${b} cards first (${a}/${b} placed).`,
+        seqRight: "Correct! You traced the article's structure accurately from start to finish.",
+        seqWrong: "Not quite in order yet. Check which card introduces the topic and which one gives the closing appeal.",
+        seqReveal: "Correct order (1 → 4): ",
+        clsRight: "Correct! ",
+        clsWrong: "Not quite — ",
+        chkRight: "Correct! ",
+        chkWrong: "Try again — "
+      },
+      fil: {
+        lessonTag: n => `ARALIN ${n} SA 10 • FILIPINO`,
+        goalLbl: "Layunin sa Pagbasa:",
+        sourceLbl: "Artikulong Babasahin",
+        openBtn: "Buksan sa Bagong Tab ↗",
+        expandBtn: "Palakihin ang Frame",
+        compactBtn: "Paliitin ang Frame",
+        frameNote: "Basahin muna nang buo ang artikulo. Kung blanko o hindi lumabas ang pahina sa ibaba (may mga website na pumipigil sa embedded frame), pindutin ang <strong>Buksan sa Bagong Tab ↗</strong> upang basahin ito, saka bumalik dito para sa pagsasanay.",
+        progLbl: "Progreso sa Pagsasanay",
+        doneMsg: (d, t) => d === t ? `${d} / ${t} tapos — Handa na sa Susunod na Aralin!` : `${d} / ${t} tapos`,
+        guideH2: "Estratehiya sa Pagbasa at Biswal na Gabay",
+        exSummary: "Halimbawa ng Pagsusuri (Pinaikling Paliwanag)",
+        avoidH2: "Karaniwang Pagkakamali sa Pagbasa",
+        avoidLbl: "✗ Iwasan Ito",
+        doLbl: "✓ Gawin Ito",
+        t1Tag: "Gawain 1",
+        t1H2: "Ayusin ang Daloy ng Artikulo (Pindutin nang Sunod-sunod)",
+        t1Desc: "Pindutin ang 4 na ideya sa ibaba ayon sa tamang pagkakasunod-sunod sa artikulo (mula simula hanggang wakas). Pindutin ang madilim na asul na kard upang ibalik.",
+        t1Empty: "Pindutin ang mga kard sa ibaba upang ayusin mula 1 hanggang 4...",
+        btnCheckOrder: "Suriin ang Ayos",
+        btnReset: "Ulitin",
+        btnShow: "Ipakita ang Sagot",
+        t2Tag: "Gawain 2",
+        t3Tag: "Gawain 3",
+        t3H2: "Maikling Pagsasanay sa Pag-unawa",
+        sumTag: "Opsyonal",
+        sumH2: "Sumulat ng 1-Pangungusap na Buod",
+        sumPlaceholder: "Isulat sa sariling salita ang pangunahing mensahe ng artikulo...",
+        sumBtn: "Ihambing sa Halimbawang Buod",
+        sumSampleLbl: "Halimbawang Buod:",
+        takeLbl: "Mahalagang Aral:",
+        seqIncomplete: (a, b) => `Ilagay muna ang lahat ng ${b} na kard (${a}/${b} ang nailagay).`,
+        seqRight: "Tama! Naayos mo nang wasto ang daloy ng artikulo mula simula hanggang wakas.",
+        seqWrong: "Hindi pa tugma ang ayos. Suriin kung aling ideya ang panimula at alin ang pangwakas na aral.",
+        seqReveal: "Tamang pagkakasunod-sunod (1 → 4): ",
+        clsRight: "Tama! ",
+        clsWrong: "Subukan muli — ",
+        chkRight: "Tama! ",
+        chkWrong: "Subukan muli — "
+      }
+    };
+
+    const LESSONS = [
+      {
+        num: 1,
+        lang: "en",
+        title: "On Being Brought to the Highest Privilege",
+        author: "Siegfred T. Gollayan",
+        skill: "Main Idea",
+        goal: "Distinguish the central idea of an essay from supporting examples and worldly comparisons.",
+        formula: "Topic (What is it about?) + Author's Core Point (What matters most about it?) = Main Idea",
+        concept: `<p>Every well-written article has <strong>one umbrella idea</strong> (the Main Idea) that covers all sections underneath it. Examples, lists, and statistics are <strong>supporting details</strong>—never mistake one narrow detail for the whole message.</p>`,
+        svg: `<svg viewBox="0 0 580 124" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="40" y="10" width="500" height="44" rx="10" fill="#1e3a5f"/>
+          <text x="290" y="37" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">MAIN IDEA: Redemption in the Church Of Christ is the highest privilege</text>
+          <line x1="125" y1="54" x2="125" y2="70" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="290" y1="54" x2="290" y2="70" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="455" y1="54" x2="455" y2="70" stroke="#2563eb" stroke-width="2.5"/>
+          <rect x="30" y="70" width="190" height="42" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="125" y="95" fill="#1e3a8a" font-size="11.5" font-weight="600" text-anchor="middle">Contrast w/ worldly status</text>
+          <rect x="200" y="70" width="180" height="42" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="290" y="95" fill="#1e3a8a" font-size="11.5" font-weight="600" text-anchor="middle">Houses of worship built</text>
+          <rect x="390" y="70" width="160" height="42" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="470" y="95" fill="#1e3a8a" font-size="11.5" font-weight="600" text-anchor="middle">Obedience &amp; constant praise</text>
+        </svg>`,
+        exampleSteps: [
+          "The opening lists fame, political power, education, and technology—those are a <strong>contrast hook</strong>, not the main idea.",
+          "Across all three body sections, the author repeats one core point: true spiritual redemption inside the Church Of Christ surpasses earthly privileges.",
+          "Test your choice: Does the final section (obedience, praise, answered prayer) fit under that umbrella? Yes."
+        ],
+        bad: "Picking the first concrete example mentioned (like education or economic growth) as the main idea.",
+        ok: "Checking whether one broad sentence captures the opening, middle sections, and closing conclusion together.",
+        seq: [
+          { text: "Continued global expansion of houses of worship serves as evidence of God's abiding presence.", order: 2 },
+          { text: "Earthly advantages like luxury, education, and technology are compared with a far greater spiritual privilege.", order: 0 },
+          { text: "Sincere obedience, constant praise, and treasuring God above wealth bring answered prayer and help in trying times.", order: 3 },
+          { text: "Redemption through Christ's blood places members of the Church Of Christ into a status of supreme privilege.", order: 1 }
+        ],
+        classifier: {
+          title: "Main Idea vs. Supporting Detail",
+          desc: "Label each paraphrased statement from Lesson 1.",
+          cats: ["Main Idea (Broad)", "Supporting Detail (Specific)"],
+          items: [
+            { text: "Thousands of houses of worship have been built or acquired globally despite economic challenges.", catIdx: 1, exp: "That is one concrete example illustrating God's help." },
+            { text: "Holding fast to redemption in the Church Of Christ through obedience and praise is the highest privilege.", catIdx: 0, exp: "This umbrella statement summarizes the entire article." },
+            { text: "People born into wealth often enjoy easier access to fame, education, and technology.", catIdx: 1, exp: "That is a specific background detail used to introduce the contrast." }
+          ]
+        },
+        checks: [
+          { q: "1. Why does the author open by mentioning high social status and modern technology?", opts: ["To argue that schools should stop teaching technology", "To contrast valued earthly advantages with a greater spiritual privilege", "To prove that only famous people can be faithful"], ans: 1, exp: "Opening contrasts grab attention and highlight what the author considers more important." },
+          { q: "2. Under the section on attaining the privilege, obeying both doctrines and instituted rules mainly demonstrates:", opts: ["Sincere love for God", "Desire for political influence", "Freedom from facing trials"], ans: 0, exp: "The section explains that careful, cheerful obedience proves genuine love for the Lord." },
+          { q: "3. Which title change would still accurately fit this article's main idea?", opts: ["How Technology Improves Global Economics", "Tips for Achieving Luxury and Comfort", "Why Spiritual Redemption Outweighs Earthly Privileges"], ans: 2, exp: "It mirrors the central message covering every section of the essay." }
+        ],
+        sumPrompt: "Summarize Lesson 1 in one clear English sentence.",
+        sumSample: "The article teaches that redemption through Christ inside the Church Of Christ is a privilege far greater than any earthly advantage, calling members to obey joyfully and praise God consistently so they receive His abiding help."
+      },
+      {
+        num: 2,
+        lang: "en",
+        title: "Christians, Not in Name Only",
+        author: "Dennis C. Lovendino",
+        skill: "Supporting Details",
+        goal: "Identify the specific facts, analogies, and examples an author uses to prove a claim.",
+        formula: "Author's Claim + Evidence (Numbers / Analogies / Citations / Examples) = Strong Argument",
+        concept: `<p>When reading persuasive essays, ask <em>"How does the author try to prove this point?"</em> Strong readers spot <strong>supporting details</strong> such as statistics, metaphors (like a shepherd and flock), and real-life applications.</p>`,
+        svg: `<svg viewBox="0 0 580 116" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="14" y="16" width="160" height="84" rx="10" fill="#1e3a5f"/>
+          <text x="94" y="50" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle">CORE CLAIM</text>
+          <text x="94" y="72" fill="#fff" font-size="11.5" text-anchor="middle">Label alone ≠ true</text>
+          <text x="94" y="87" fill="#fff" font-size="11.5" text-anchor="middle">Christian</text>
+          <text x="192" y="64" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">→</text>
+          <rect x="210" y="14" width="112" height="88" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="266" y="45" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">Statistic</text>
+          <text x="266" y="66" fill="#334155" font-size="10.5" text-anchor="middle">~1/3 of world</text>
+          <text x="266" y="80" fill="#334155" font-size="10.5" text-anchor="middle">identifies as</text>
+          <text x="266" y="94" fill="#334155" font-size="10.5" text-anchor="middle">Christian</text>
+          <rect x="334" y="14" width="112" height="88" rx="8" fill="#fef3c7" stroke="#d97706"/>
+          <text x="390" y="45" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">Analogy</text>
+          <text x="390" y="66" fill="#334155" font-size="10.5" text-anchor="middle">Shepherd, door,</text>
+          <text x="390" y="80" fill="#334155" font-size="10.5" text-anchor="middle">and sheep inside</text>
+          <text x="390" y="94" fill="#334155" font-size="10.5" text-anchor="middle">the flock</text>
+          <rect x="458" y="14" width="110" height="88" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="513" y="45" fill="#166534" font-size="12" font-weight="700" text-anchor="middle">Example</text>
+          <text x="513" y="66" fill="#334155" font-size="10.5" text-anchor="middle">Christ's humility</text>
+          <text x="513" y="80" fill="#334155" font-size="10.5" text-anchor="middle">&amp; reliance on</text>
+          <text x="513" y="94" fill="#334155" font-size="10.5" text-anchor="middle">Scripture</text>
+        </svg>`,
+        exampleSteps: [
+          "Claim: Claiming to follow Christ without obeying His commands is empty.",
+          "Supporting Detail 1 (Statistic): Cites about 2.38 billion people (roughly a third of the world) claiming Christianity, showing the label is widespread.",
+          "Supporting Detail 2 (Metaphor): Uses the shepherd-and-sheepfold image to argue true followers belong to one specific fold."
+        ],
+        bad: "Skipping over statistics, analogies, or citations as 'extra filler' when reading an argument.",
+        ok: "Underlining how each detail backs up the claim—notice what type of proof it provides (fact, analogy, or example).",
+        seq: [
+          { text: "Using the shepherd-and-flock analogy, the article connects Christ's true sheep with entering the Church Of Christ.", order: 2 },
+          { text: "Around a third of the global population identifies as Christian, yet Scripture insists obedience must match the label.", order: 0 },
+          { text: "Members prove authentic discipleship in thoughts, words, and deeds by imitating Christ's humility and holding fast to Scripture.", order: 3 },
+          { text: "Saying 'Lord, Lord' without doing what Christ asks is described as an empty, hypocritical claim.", order: 1 }
+        ],
+        classifier: {
+          title: "Claim vs. Supporting Evidence",
+          desc: "Identify whether each item from Lesson 2 is the main claim or a specific supporting detail.",
+          cats: ["Main Claim", "Supporting Detail"],
+          items: [
+            { text: "Being a genuine Christian requires obeying Christ's commands rather than merely claiming a label.", catIdx: 0, exp: "This is the overarching thesis the article sets out to defend." },
+            { text: "Approximately 2.38 billion people practice some form of Christianity worldwide.", catIdx: 1, exp: "A numerical statistic cited in the opening paragraph." },
+            { text: "When tempted, Christ answered by pointing to what is written in the Scriptures.", catIdx: 1, exp: "A specific behavioral example supporting the closing section." }
+          ]
+        },
+        checks: [
+          { q: "1. What is the function of the statistic 'about a third of the world population' in paragraph 1?", opts: ["To prove the majority obeys every teaching", "To show how many websites report population totals", "To set up a contrast between widely used labels and true obedience"], ans: 2, exp: "It shows how common the claim is before introducing the test of obedience." },
+          { q: "2. In the section about the true sheep, what does the 'door of the sheepfold' imagery represent?", opts: ["A literal wooden gate in a pasture", "Christ as the way into the fold (His Church)", "A metaphor for global population growth"], ans: 1, exp: "The article interprets the fold as the Church Of Christ entered through Christ." },
+          { q: "3. Which specific quality of Christ is highlighted as the model for members' mindset?", opts: ["Selfless humility and unconditional obedience", "Pursuing popularity over sacrifice", "Relying only on verbal claims"], ans: 0, exp: "The final section stresses imitating Christ's meekness and submission to God's will." }
+        ],
+        sumPrompt: "Summarize Lesson 2 in one clear English sentence.",
+        sumSample: "The article argues that calling oneself a Christian is meaningful only when backed by obeying Christ's command to enter the Church Of Christ and imitating His selfless humility and reliance on Scripture."
+      },
+      {
+        num: 3,
+        lang: "en",
+        title: "‘Seek First the Kingdom of God’",
+        author: "Alejandro R. Sino Cruz Jr.",
+        skill: "Author's Purpose & Tone",
+        goal: "Determine why an author wrote a passage (inform, persuade, comfort) and recognize shifts in tone.",
+        formula: "Purpose = Verb (to persuade / inform / encourage)  |  Tone = Author's Attitude (sobering, hopeful, urgent)",
+        concept: `<p>Writers choose words deliberately to shape how readers feel. Notice <strong>contrastive word choices</strong>—words like <em>sorrow, despair, uncertainties</em> create a sobering tone, while <em>sheer joy, pure delight, comfort</em> shift the tone toward hope.</p>`,
+        svg: `<svg viewBox="0 0 580 100" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="14" y="14" width="250" height="72" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+          <text x="139" y="39" fill="#334155" font-size="13" font-weight="700" text-anchor="middle">EARTHLY LIFE (Sobering Tone)</text>
+          <text x="139" y="61" fill="#475569" font-size="11.5" text-anchor="middle">sorrow · pain · worries · despair</text>
+          <text x="290" y="57" fill="#2563eb" font-size="24" font-weight="700" text-anchor="middle">⇄</text>
+          <rect x="316" y="14" width="250" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="441" y="39" fill="#1e3a8a" font-size="13" font-weight="700" text-anchor="middle">HOLY CITY (Hopeful Tone)</text>
+          <text x="441" y="61" fill="#1d4ed8" font-size="11.5" text-anchor="middle">peace · pure delight · no weeping</text>
+        </svg>`,
+        exampleSteps: [
+          "The author does not simply define vocabulary—he urges readers to change their priorities (<strong>purpose: to persuade / exhort</strong>).",
+          "Opening and middle sections realistically describe worry and hardship (<strong>sobering tone</strong>).",
+          "The closing section paints a bright picture of the Holy City to motivate endurance (<strong>hopeful, encouraging tone</strong>)."
+        ],
+        bad: "Calling every serious or religious text 'angry' or 'just informing' without checking its emotional words.",
+        ok: "Checking whether the author uses urgent commands ('strive to…', 'do not worry') and tracking mood shifts across sections.",
+        seq: [
+          { text: "Contrasting earthly hardships with the future Holy City encourages members to endure trials faithfully.", order: 3 },
+          { text: "Christ redirects anxious focus on food, drink, and clothing toward seeking God's kingdom first.", order: 1 },
+          { text: "The opening explains that a life completely free of pain and death cannot be achieved in this world.", order: 0 },
+          { text: "Entering heaven is linked to doing the Father's will by joining Christ's one body—the Church Of Christ.", order: 2 }
+        ],
+        classifier: {
+          title: "Identify the Tone",
+          desc: "Match each paraphrased cue from Lesson 3 with the tone it conveys.",
+          cats: ["Sobering / Realistic", "Reassuring / Hopeful", "Exhortative (Urging Action)"],
+          items: [
+            { text: "Assuring readers that necessary daily provisions will be added when God's kingdom comes first.", catIdx: 1, exp: "Offers comfort and reassurance against anxiety." },
+            { text: "Acknowledging that earthly life brings grief, affliction, and uncertainty.", catIdx: 0, exp: "States difficult realities plainly without sugarcoating." },
+            { text: "Urging members to hold on firmly to their election until the very end.", catIdx: 2, exp: "Directly motivates readers to take action and stay steady." }
+          ]
+        },
+        checks: [
+          { q: "1. What is the author's PRIMARY purpose in writing this article?", opts: ["To criticize people who buy groceries", "To encourage prioritizing God's kingdom and Church membership over material worry alone", "To offer a historical timeline of ancient cities"], ans: 1, exp: "The whole piece guides readers' priorities toward spiritual goals." },
+          { q: "2. Why does the author point out that people 'go to great lengths' to sustain their families?", opts: ["To tell parents to abandon family responsibilities", "To mock hard-working employees", "To draw an analogy showing members should put even greater care into protecting their election"], ans: 2, exp: "It uses familiar dedication as a stepping stone to highlight spiritual commitment." },
+          { q: "3. Which adjective does NOT describe the tone of the article?", opts: ["Cynical", "Earnest", "Encouraging"], ans: 0, exp: "The article promotes hope and perseverance—not cynicism." }
+        ],
+        sumPrompt: "Summarize Lesson 3's purpose and message in one English sentence.",
+        sumSample: "The author aims to motivate readers to prioritize God's kingdom—entering and remaining in the Church Of Christ—over material worries alone, offering hope of a sorrow-free eternal life in the Holy City."
+      },
+      {
+        num: 4,
+        lang: "en",
+        title: "The Church with the One True God",
+        author: "Nicanor P. Tiosen",
+        skill: "Vocabulary in Context",
+        goal: "Determine meanings of advanced academic words using surrounding sentence clues.",
+        formula: "Unknown Word + Context Clue (Synonym / Contrast / Example / Tone) = Probable Meaning",
+        concept: `<p>Lesson 4 uses rich academic vocabulary (like <em>incontrovertible, tenets, espouse, diametrically, adamant</em>). Instead of stopping at every unfamiliar word, inspect the surrounding words for <strong>contrast signals</strong> (<em>despite, but, even if</em>) and <strong>cause-effect clues</strong>.</p>`,
+        svg: `<svg viewBox="0 0 580 96" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="16" width="150" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="85" y="42" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">UNFAMILIAR WORD</text>
+          <text x="85" y="62" fill="#1e3a5f" font-size="13" font-weight="700" text-anchor="middle">“adamant”</text>
+          <text x="178" y="54" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">+</text>
+          <rect x="196" y="16" width="194" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="293" y="42" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">SURROUNDING CLUE</text>
+          <text x="293" y="62" fill="#334155" font-size="11.5" text-anchor="middle">“despite clear declaration…”</text>
+          <text x="408" y="54" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">=</text>
+          <rect x="426" y="16" width="144" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="498" y="42" fill="#166534" font-size="12" font-weight="700" text-anchor="middle">BEST MEANING</text>
+          <text x="498" y="62" fill="#166534" font-size="11.5" font-weight="700" text-anchor="middle">Refusing to yield</text>
+        </svg>`,
+        exampleSteps: [
+          "Sentence clue: <em>“Despite this incontrovertible truth, churches with varied names have sprouted…”</em>",
+          "The word <strong>despite</strong> signals contrast: the next clause shows people resisting something well established.",
+          "Therefore, <strong>incontrovertible</strong> means <em>undeniable / impossible to disprove</em>."
+        ],
+        bad: "Guessing a word's meaning purely from how it looks or sounds without reading the whole sentence.",
+        ok: "Checking clue words (like 'despite', 'even if', 'for') and testing your replacement meaning inside the sentence.",
+        seq: [
+          { text: "Apostle Paul's writings and Isaiah's declaration are cited to reinforce that only the Father is God.", order: 2 },
+          { text: "Christ built one Church, yet many groups emerged—including ones adopting opposing views of God.", order: 0 },
+          { text: "Scriptures describing Christ as a man and Mediator are contrasted with verses stating God is not a man.", order: 3 },
+          { text: "Christ Himself addressed the Father as the only true God while describing Himself as the one sent.", order: 1 }
+        ],
+        classifier: {
+          title: "Context-Clue Vocabulary Matcher",
+          desc: "Choose the closest meaning based on how each word is used in Lesson 4.",
+          cats: [],
+          items: [
+            { text: "“even if the TENETS they espouse are opposed to Christ's teaching” — TENETS means:", cats: ["Core beliefs or doctrines", "Building materials", "Monthly schedules"], catIdx: 0, exp: "Contrasting with 'Christ's teaching' shows tenets refers to doctrines or beliefs." },
+            { text: "“the tenets they ESPOUSE” — ESPOUSE means:", cats: ["Hide carefully", "Adopt or support", "Forget quickly"], catIdx: 1, exp: "Groups hold and promote doctrines they espouse." },
+            { text: "“WITHOUT QUALMS, we can say…” — QUALMS means:", cats: ["Hesitation or doubt", "Musical instruments", "Extra expenses"], catIdx: 0, exp: "Speaking plainly and directly means doing so without hesitation or doubt." },
+            { text: "“God's pronouncement as ENUNCIATED by the prophet” — ENUNCIATED means:", cats: ["Quietly erased", "Secretly traded", "Clearly stated or proclaimed"], catIdx: 2, exp: "A pronouncement from a prophet is clearly stated." }
+          ]
+        },
+        checks: [
+          { q: "1. Read: 'They had the temerity to claim the name does not matter.' What does TEMERITY convey?", opts: ["Shyness", "Presumptuous boldness", "Deep sadness"], ans: 1, exp: "Used critically to describe boldly disregarding what the author calls a clear truth." },
+          { q: "2. Why does the author quote John 17:1 right after John 17:3?", opts: ["To introduce a completely unrelated topic", "To show the context proving who Christ called 'the only true God'", "To list names of different ancient churches"], ans: 1, exp: "Reading the surrounding verse clarifies the pronoun 'You' points to the Father." },
+          { q: "3. Which clue signals a contrast in Lesson 4's argument?", opts: ["'Despite this truth…'", "'In addition…'", "'Likewise…'"], ans: 0, exp: "'Despite' introduces an idea running opposite to the earlier statement." }
+        ],
+        sumPrompt: "Summarize Lesson 4's argument in one English sentence.",
+        sumSample: "Citing teachings of Christ, Paul, and the Old Testament prophets, the article argues that the Church Of Christ upholds the biblical teaching that the Father alone—not a Trinity—is the one true God."
+      },
+      {
+        num: 5,
+        lang: "en",
+        title: "The Church Administration: ‘For Edification and Not for Destruction’",
+        author: "Jensen DG. Mañebog",
+        skill: "Drawing Conclusions",
+        goal: "Combine explicit textual clues with logical reasoning to form valid conclusions without overreaching.",
+        formula: "Text Clues (What is stated) + Logical Link (What makes sense) = Valid Conclusion",
+        concept: `<p>A <strong>conclusion</strong> is not stated word-for-word, yet it follows directly from the facts in the passage. Reject extreme answers containing unsupported words like <em>never, only, always,</em> unless the text supports them.</p>`,
+        svg: `<svg viewBox="0 0 580 96" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="12" y="16" width="186" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="105" y="42" fill="#1e3a8a" font-size="11.5" font-weight="700" text-anchor="middle">TEXT CLUE</text>
+          <text x="105" y="61" fill="#334155" font-size="11" text-anchor="middle">Visits remote areas in</text>
+          <text x="105" y="74" fill="#334155" font-size="11" text-anchor="middle">rough weather &amp; prepares lessons</text>
+          <text x="216" y="54" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">+</text>
+          <rect x="234" y="16" width="128" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="298" y="42" fill="#92400e" font-size="11.5" font-weight="700" text-anchor="middle">LOGIC</text>
+          <text x="298" y="62" fill="#334155" font-size="11" text-anchor="middle">Requires time, effort</text>
+          <text x="298" y="75" fill="#334155" font-size="11" text-anchor="middle">&amp; personal sacrifice</text>
+          <text x="380" y="54" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">=</text>
+          <rect x="398" y="16" width="170" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="483" y="42" fill="#166534" font-size="11.5" font-weight="700" text-anchor="middle">VALID CONCLUSION</text>
+          <text x="483" y="62" fill="#166534" font-size="11" font-weight="600" text-anchor="middle">Active, hands-on care</text>
+          <text x="483" y="75" fill="#166534" font-size="11" font-weight="600" text-anchor="middle">for members' faith</text>
+        </svg>`,
+        exampleSteps: [
+          "Stated facts: The Administration preaches, prepares worship lessons, writes pastoral letters, and conducts global visits.",
+          "Logical link: Doing all four consistently across time zones requires sustained dedication rather than passive oversight.",
+          "Conclusion: Leadership in this framework is portrayed as sacrificial stewardship aimed at members' spiritual maturity."
+        ],
+        bad: "Inventing outside assumptions that contradict the text or choosing overly extreme statements.",
+        ok: "Checking that every part of your conclusion can be traced straight back to clues in the article.",
+        seq: [
+          { text: "The Church Administration's authority is traced to God, carrying the task of teaching His message and guiding conduct.", order: 1 },
+          { text: "Closing remarks note members respond with obedience, good works, and prayer on the Executive Minister's 17th anniversary.", order: 3 },
+          { text: "Apostle Paul's letter to the Corinthians introduces leadership authority meant for building up, not tearing down.", order: 0 },
+          { text: "Global outreach, discipline when necessary, and arduous pastoral visits illustrate a willingness to sacrifice for unity.", order: 2 }
+        ],
+        classifier: {
+          title: "Supported Conclusion vs. Unsupported Assumption",
+          desc: "Decide whether each statement logically follows from Lesson 5.",
+          cats: ["Supported by Text", "Unsupported / Contradicted"],
+          items: [
+            { text: "The article views the Executive Minister's role as continuous across three leaders beginning with Brother Felix Y. Manalo.", catIdx: 0, exp: "Directly supported by the section naming all three Executive Ministers." },
+            { text: "Because modern technology exists, in-person pastoral visitations are no longer carried out.", catIdx: 1, exp: "Contradicted—the text notes both modern communication AND in-person visits are used." },
+            { text: "Members are encouraged to pair appreciation with holy living, generosity, and prayers for leaders.", catIdx: 0, exp: "Matches the explicit list in the closing section." }
+          ]
+        },
+        checks: [
+          { q: "1. What can be concluded from describing leadership as dealing 'like a father with his children'?", opts: ["Care and guidance are framed as protective and nurturing", "Leaders expect zero standards of behavior", "No communication takes place between leaders and members"], ans: 0, exp: "The parent-child comparison emphasizes care combined with moral guidance." },
+          { q: "2. Why does the article mention 'inclement weather' and 'crossing various time zones'?", opts: ["To review geography lessons", "To emphasize endurance and sacrifice during pastoral visits", "To discourage members from traveling"], ans: 1, exp: "Those details concretely show personal discomfort accepted for the task." },
+          { q: "3. Which word best summarizes the meaning of 'edification' as used throughout Lesson 5?", opts: ["Strengthening and building up", "Canceling and erasing", "Hiding and isolating"], ans: 0, exp: "The title and text directly contrast 'edification' (fortifying) with 'destruction' (weakening)." }
+        ],
+        sumPrompt: "Summarize Lesson 5's conclusion in one English sentence.",
+        sumSample: "The article presents the Church Administration as God-given, sacrificial leadership dedicated to strengthening members' faith and unity—calling believers to respond with faithful living, obedience, and prayer."
+      },
+      {
+        num: 6,
+        lang: "fil",
+        title: "‘Fake News’ Naman Pala",
+        author: "Jensen DG. Mañebog",
+        skill: "Pangunahing Kaisipan",
+        goal: "Matukoy ang pangunahing mensahe ng artikulong Filipino at maihambing ito sa mga maling akala.",
+        formula: "Paksa + Pinakamahalagang Aral na Ipinagtatanggol = Pangunahing Kaisipan",
+        concept: `<p>Ginagamit ng artikulo ang salitang <strong>fake news</strong> bilang pambungad na halimbawa upang suriin ang mga malaganap na paniniwala tungkol sa kaligtasan—at ipakita ang pagkakaiba nito sa <em>Mabuting Balita</em> (Good News) na nasa Biblia.</p>`,
+        svg: `<svg viewBox="0 0 580 118" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="40" y="10" width="500" height="42" rx="10" fill="#1e3a5f"/>
+          <text x="290" y="36" fill="#fbbf24" font-size="13.5" font-weight="700" text-anchor="middle">PANGUNAHING KAISIPAN: Mali ang 'pananampalataya lamang'; kailangan ang INC</text>
+          <line x1="125" y1="52" x2="125" y2="68" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="290" y1="52" x2="290" y2="68" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="455" y1="52" x2="455" y2="68" stroke="#2563eb" stroke-width="2.5"/>
+          <rect x="30" y="68" width="190" height="40" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="125" y="92" fill="#991b1b" font-size="11.5" font-weight="600" text-anchor="middle">Clickbait / Fake news</text>
+          <rect x="200" y="68" width="180" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="290" y="92" fill="#1e3a8a" font-size="11.5" font-weight="600" text-anchor="middle">Sola fide ay pinabulaanan</text>
+          <rect x="390" y="68" width="160" height="40" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="470" y="92" fill="#166534" font-size="11.5" font-weight="600" text-anchor="middle">Kaligtasan sa Iglesia Ni Cristo</text>
+        </svg>`,
+        exampleSteps: [
+          "Simula: Ang pagpapaliwanag sa <em>clickbait</em> at social media ay tulay lang upang ipakita na mapanganib din ang maling impormasyon sa pananampalataya.",
+          "Gitna: Pinabulaanan ng may-akda ang paniniwalang <em>sola fide</em> (pananampalataya lamang) gamit ang Santiago 2.",
+          "Wakas: Ang tunay na Mabuting Balita ay ang kaligtasang ipinagkakaloob sa Iglesia Ni Cristo—ang katawang tinubos ni Cristo."
+        ],
+        bad: "Akalaing tungkol lamang sa social media at internet safety ang buong artikulo dahil dito ito nagsimula.",
+        ok: "Basahin hanggang wakas upang makita kung paano iniugnay ng may-akda ang halimbawang panimula sa pangunahing paksa.",
+        seq: [
+          { text: "Ipinaliwanag na kailangan ang gawa kalakip ng pananampalataya, kaya hindi sapat ang paniniwalang sola fide.", order: 2 },
+          { text: "Binigyang-kahulugan ang fake news at clickbait bilang mabilis kumalat na maling balita sa social media.", order: 0 },
+          { text: "Binigyang-diin na bagaman si Cristo ang Tagapagligtas, kailangan ang pag-anib sa Iglesia Ni Cristo na ililigtas Niya.", order: 3 },
+          { text: "Ipinakilala ang ebanghelyo o 'Mabuting Balita' ng kaligtasan na mga sugo lamang ng Diyos ang may karapatang magturo.", order: 1 }
+        ],
+        classifier: {
+          title: "Uriin: ‘Fake News’ vs. ‘Good News’ (Ayon sa Artikulo)",
+          desc: "Tukuyin kung alin ang itinuturing na maling akala o tunay na aral sa Aralin 6.",
+          cats: ["Maling Akala (Fake News)", "Tunay na Aral (Good News)"],
+          items: [
+            { text: "Sapat na raw ang pananampalataya lamang kahit walang pagsunod sa gawa.", catIdx: 0, exp: "Pinabulaanan ito ng artikulo gamit ang Santiago 2:24–26." },
+            { text: "Ang katawan ni Cristo—ang Iglesia Ni Cristo—ay may tiyak na kaligtasan dahil tinubos ng Kaniyang dugo.", catIdx: 1, exp: "Ito ang pangunahing Mabuting Balita na inilalahad sa wakas." },
+            { text: "Hindi na kailangan ang tunay na Iglesia sapagkat tao lamang ang may gusto nito.", catIdx: 0, exp: "Tinukoy itong salungat sa aral na si Cristo ang ulo at Tagapagligtas ng Iglesia." }
+          ]
+        },
+        checks: [
+          { q: "1. Bakit tinawag na 'kabalintunaan' (irony) ng may-akda ang pagbanggit sa pariralang 'pananampalataya lamang'?", opts: ["Dahil wala raw itong kahulugan sa Latin", "Dahil ginamit ito ng Biblia upang pabulaanan, hindi upang ituro ang sola fide", "Dahil mahaba itong basahin"], ans: 1, exp: "Ipinakita sa teksto ang salitang 'hindi' bago ang pariralang iyon sa Santiago 2:24." },
+          { q: "2. Ano ang tinutukoy ng artikulong 'ikalawang kamatayan'?", opts: ["Pagkasira ng computer", "Pagkalimot sa nabasang aralin", "Walang hanggang parusa sa dagat-dagatang apoy at asupre"], ans: 2, exp: "Ipinaliwanag ito sa bahagi kung bakit mabuting balita ang kaligtasan." },
+          { q: "3. Sino ang binibigyang-diin ng artikulo na may karapatang mangaral ng ebanghelyo?", opts: ["Mga sugo ng Diyos na binigyan Niya ng karapatan", "Sinumang gumawa ng webpage", "Mga sikat na gumagawa ng clickbait"], ans: 0, exp: "Tinukoy na hindi kahit sino lamang ang maaaring magturo ng salita ng Diyos." }
+        ],
+        sumPrompt: "Ibuod ang Aralin 6 sa isang malinaw na pangungusap sa Filipino.",
+        sumSample: "Ipinakikita ng artikulo na tulad ng fake news, mali at mapanganib ang paniniwalang sapat na ang pananampalataya lamang o hindi kailangan ang Iglesia Ni Cristo, dahil ang tunay na Mabuting Balita ay nasa pagsunod at pag-anib sa Iglesia."
+      },
+      {
+        num: 7,
+        lang: "fil",
+        title: "Ang Pangalan ng Iglesia na Itinayo ni Cristo",
+        author: "Siegfred T. Gollayan",
+        skill: "Mga Suportang Detalye",
+        goal: "Masuri ang mga paliwanag ng iskolar at talatang ginamit upang suportahan ang pangunahing pahayag.",
+        formula: "Pahayag + Sipi ng Iskolar / Kaugnay na Talata = Mapanindigang Patunay",
+        concept: `<p>Kapag may iba't ibang katawagang nababasa sa isang teksto (gaya ng <em>ng mga banal</em> o <em>sa Efeso</em>), suriin ang <strong>paliwanag ng suportang detalye</strong> upang makita kung alin ang opisyal na pangalan at alin ang paglalarawan lamang sa tao o lugar.</p>`,
+        svg: `<svg viewBox="0 0 580 112" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="14" y="14" width="176" height="84" rx="9" fill="#1e3a5f"/>
+          <text x="102" y="42" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">OPISYAL NA PANGALAN</text>
+          <text x="102" y="65" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Iglesia Ni Cristo</text>
+          <text x="102" y="83" fill="#cbd5e1" font-size="10.5" text-anchor="middle">(May-ari at Ulo: Cristo)</text>
+          <rect x="206" y="14" width="176" height="84" rx="9" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="294" y="42" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">URI NG MGA KAANIB</text>
+          <text x="294" y="63" fill="#334155" font-size="11.5" text-anchor="middle">ng mga Gentil · ng mga banal</text>
+          <text x="294" y="80" fill="#334155" font-size="11.5" text-anchor="middle">ng mga panganay</text>
+          <rect x="398" y="14" width="168" height="84" rx="9" fill="#fef3c7" stroke="#d97706"/>
+          <text x="482" y="42" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">LOKASYON / LUGAR</text>
+          <text x="482" y="63" fill="#334155" font-size="11.5" text-anchor="middle">sa Galacia · sa Efeso</text>
+          <text x="482" y="80" fill="#334155" font-size="11.5" text-anchor="middle">sa Asia · sa Smirna</text>
+        </svg>`,
+        exampleSteps: [
+          "Tanong na sinasagot: Bakit may iba't ibang katawagan sa Iglesia sa Bagong Tipan?",
+          "Suportang detalye mula sa aklat ng mga iskolar: Pinagbubukod nito ang mga pariralang naglalarawan ng <em>katangian ng tao</em> at ng <em>lokasyon</em>.",
+          "Dagdag na patunay: Sa panalangin ni Cristo, ang lahat ng Kaniya ay sa Diyos din—kaya iisa pa rin ang tinutukoy na organisasyon."
+        ],
+        bad: "Paghaluin ang pangalan ng lugar (tulad ng 'Efeso') at ang opisyal na pangalan ng samahan.",
+        ok: "Tukuyin ang eksaktong tungkulin ng bawat detalye—nagpapakilala ba ito ng may-ari, ng katangian, o ng pook?",
+        seq: [
+          { text: "Ipinaliwanag na hindi maaaring alisin ang pangalan ni Cristo sapagkat sa Kaniyang pangalan lamang matatagpuan ang kaligtasan.", order: 3 },
+          { text: "Inihain ang batayan ng opisyal na pangalan at ang paliwanag ng mga iskolar sa mga pariralang pantukoy sa uri o lugar.", order: 1 },
+          { text: "Ipinakilala na tinawag ng mga apostol na Iglesia Ni Cristo ang Iglesiang itinayo Niya, kahit may ibang katawagan sa Biblia.", order: 0 },
+          { text: "Sinagot ang tanong kung pag-aari pa rin ito ng Diyos sa pagsasabing ang lahat ng kay Cristo ay sa Diyos din.", order: 2 }
+        ],
+        classifier: {
+          title: "Uriin ang Katawagan (Ayon sa Paliwanag ng mga Iskolar)",
+          desc: "Piliin kung ang bawat parirala ay tumutukoy sa opisyal na pangalan o sa katangian/lokasyon.",
+          cats: ["Opisyal na Pangalan", "Uri ng Kaanib o Lokasyon"],
+          items: [
+            { text: "‘ng mga Gentil’ at ‘sa Galacia’", catIdx: 1, exp: "Nagpapakilala lamang ito ng pinagmulan o lugar ng mga kaanib." },
+            { text: "‘Iglesia Ni Cristo’ (nakaugnay sa ulo at nagtayo)", catIdx: 0, exp: "Ipinakilalang opisyal na pangalan dahil si Cristo ang ulo at may-ari ng katawan." },
+            { text: "‘sa Smirna’ at ‘sa Tesalonica’", catIdx: 1, exp: "Mga pangalang panlugar na nagpapakita ng dako o lokal." }
+          ]
+        },
+        checks: [
+          { q: "1. Ayon sa artikulo, bakit madalas gamitin ni Apostol Pablo ang 'iglesia ng Diyos' sa mga dating Gentil sa Corinto?", opts: ["Upang paalalahanan silang sila ngayon ay sa Diyos na at hindi sa diyus-diyusan", "Upang itago ang pangalan ni Cristo", "Upang magtayo ng bagong sekta"], ans: 0, exp: "Ipinaliwanag ng mga iskolar ang konteksto ng pagsamba sa diyus-diyusan sa Corinto." },
+          { q: "2. Aling katangian ang iginigiit ng artikulo sa likod ng iba't ibang katawagang binanggit?", opts: ["Magkakaibang organisasyon ang tinutukoy", "Walang tiyak na ulo ang Iglesia", "Iisang organisasyon lamang ang tinutukoy dahil iisa ang katawan ni Cristo"], ans: 2, exp: "Tinutukan ng artikulo na hindi ito maraming magkakaibang iglesia." },
+          { q: "3. Paano iniuugnay ang 'ulo' at 'katawan' sa pagtukoy ng pangalan ng Iglesia?", opts: ["Hindi magkaugnay ang ulo at katawan", "Nararapat na tawagin ang katawan sa pangalan ng ulo nitong si Cristo", "Ang lugar ang laging nagbibigay ng opisyal na pangalan"], ans: 1, exp: "Ito ang pangunahing lohikal na patunay sa unang seksyon." }
+        ],
+        sumPrompt: "Ibuod ang Aralin 7 sa isang pangungusap sa Filipino.",
+        sumSample: "Ipinaliliwanag ng artikulo na Iglesia Ni Cristo ang opisyal na pangalan ng Iglesiang itinayo ni Cristo, samantalang ang ibang katawagan ay tumutukoy lamang sa uri o lokasyon ng mga kaanib ng iisang samahang pag-aari rin ng Diyos."
+      },
+      {
+        num: 8,
+        lang: "fil",
+        title: "Tungo sa Isang Makabuluhang Buhay",
+        author: "Dennis C. Lovendino",
+        skill: "Layunin ng May-akda",
+        goal: "Maunawaan ang layunin ng may-akda sa paggamit ng mga paghahambing at aral mula sa karanasan ni Haring Solomon.",
+        formula: "Damdamin + Paghahambing + Panawagan = Layunin ng May-akda",
+        concept: `<p>Kapag naglalahad ang isang manunulat tungkol sa <strong>kaiklian ng buhay</strong>, hindi niya layuning manakot lamang—surrin kung anong <strong>direksiyon o kilos</strong> ang nais niyang pahalagahan ng mambabasa.</p>`,
+        svg: `<svg viewBox="0 0 580 100" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="14" y="14" width="166" height="72" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+          <text x="97" y="41" fill="#334155" font-size="12" font-weight="700" text-anchor="middle">KATOTOHANAN</text>
+          <text x="97" y="61" fill="#475569" font-size="11" text-anchor="middle">Maikli at biglaan</text>
+          <text x="97" y="75" fill="#475569" font-size="11" text-anchor="middle">ang buhay sa lupa</text>
+          <text x="198" y="56" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">→</text>
+          <rect x="216" y="14" width="166" height="72" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="299" y="41" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">PAGNINILAY</text>
+          <text x="299" y="61" fill="#334155" font-size="11" text-anchor="middle">Hindi sapat ang yaman</text>
+          <text x="299" y="75" fill="#334155" font-size="11" text-anchor="middle">para sa kabuluhan</text>
+          <text x="400" y="56" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">→</text>
+          <rect x="418" y="14" width="148" height="72" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="492" y="41" fill="#166534" font-size="12" font-weight="700" text-anchor="middle">LAYUNIN</text>
+          <text x="492" y="61" fill="#166534" font-size="11" font-weight="600" text-anchor="middle">Piliin ang pagsunod</text>
+          <text x="492" y="75" fill="#166534" font-size="11" font-weight="600" text-anchor="middle">sa Diyos habang maaga</text>
+        </svg>`,
+        exampleSteps: [
+          "Simula: Ihinahalintulad ang buhay sa bulaklak na nalalanta at usok na naglalaho upang pukawin ang pagsusuri sa sarili.",
+          "Gitna: Ginamit ang halimbawa ni Haring Solomon upang patunayang ang materyal na pagsisikap lamang ay nauuwi sa panghihinayang at pagkabalisa.",
+          "Layunin: Hikayatin ang mambabasa—lalo na sa kabataan—na tuparin ang kalooban ng Diyos sa loob ng Iglesia Ni Cristo."
+        ],
+        bad: "Isiping ang pagbanggit sa kamatayan ay laging may layuning magbigay ng kawalan ng pag-asa.",
+        ok: "Suriin kung paano ginagamit ng may-akda ang pagiging maikli ng buhay bilang gabay sa makabuluhang pagpili.",
+        seq: [
+          { text: "Hinarap ni Haring Solomon ang pagkabigo ng purong makalupang pagsisikap at natuklasang ang pagsunod sa Diyos ang buong tungkulin.", order: 1 },
+          { text: "May buhay na walang hanggan sa Bayang Banal para sa mga tapat na kaanib kaya hindi masasayang ang kanilang pagpapagal.", order: 3 },
+          { text: "Ipinaliwanag ang kalooban ng Diyos na matipon ang lahat sa ilalim ni Cristo bilang mga sangkap ng Kaniyang Iglesia.", order: 2 },
+          { text: "Inihalintulad ang buhay sa nalalantang bulaklak at usok dahil maikli, marupok, at biglaan ang pagdating ng kamatayan.", order: 0 }
+        ],
+        classifier: {
+          title: "Panandalian vs. Makabuluhang Pagtuon",
+          desc: "Uriin ang bawat kaisipan ayon sa pagkakalarawan sa Aralin 8.",
+          cats: ["Panandalian / Kulang", "Pangmatagalan / Makabuluhan"],
+          items: [
+            { text: "Pagpupursigi lamang sa karunungan at ari-ariang maiiwan din sa susunod na henerasyon.", catIdx: 0, exp: "Inilarawan itong walang ganap na kabuluhan at nagdudulot ng balisa." },
+            { text: "Pag-alala sa Lumikha mula sa kabataan at tapat na paglilingkod sa loob ng Iglesia.", catIdx: 1, exp: "Ito ang tugon sa tunay na layunin ng paglalang sa tao." },
+            { text: "Pagpipilit na pigilin ang oras ng kamatayan sa pamamagitan lamang ng sariling lakas.", catIdx: 0, exp: "Binanggit na walang tao ang may kapangyarihang pigilin ang hangin o ang kamatayan." }
+          ]
+        },
+        checks: [
+          { q: "1. Bakit inihambing ang biglaang pagdating ng wakas sa isdang nahuhuli sa lambat?", opts: ["Upang magbigay ng tip sa pangingisda", "Upang ilarawan ang libangan noon", "Upang ipakita na hindi inaasahan ng tao kung kailan darating ang kaniyang oras"], ans: 2, exp: "Ipinapakita ng tayutay na walang nakakaalam ng eksaktong panahon." },
+          { q: "2. Anong yugto ng buhay ang hinihikayat ng artikulo upang simulang alalahanin ang Lumikha?", opts: ["Sa panahon ng kabataan", "Kapag tapos na ang lahat ng trabaho", "Kapag huli na at wala nang lakas"], ans: 0, exp: "Sinasabi sa araling dapat gawin ito bago dumating ang mahihirap na taon." },
+          { q: "3. Ano ang pangkalahatang tono ng pangwakas na talata?", opts: ["Malungkot at walang solusyon", "May pag-asa at nagbibigay-inspirasyon", "Mapanuya at galit"], ans: 1, exp: "Nagtapos ito sa katiyakang hindi masasayang ang tapat na paglilingkod." }
+        ],
+        sumPrompt: "Ibuod ang Aralin 8 sa isang pangungusap sa Filipino.",
+        sumSample: "Ipinapaalala ng artikulo na maikli at walang katiyakan ang buhay sa lupa, kaya magiging tunay lamang itong makabuluhan kung susundin natin ang kalooban ng Diyos sa pamamagitan ng pag-anib at tapat na paglilingkod sa Iglesia Ni Cristo."
+      },
+      {
+        num: 9,
+        lang: "fil",
+        title: "Bayang Sariling Pag-aari ng Diyos",
+        author: "Dennis C. Lovendino",
+        skill: "Pahiwatig ng Konteksto",
+        goal: "Maunawaan ang kahulugan ng malalalim na salitang Filipino mula sa mga nakapaligid na pangungusap.",
+        formula: "Di-Pamilyar na Salita + Pahiwatig sa Pangungusap = Tumpak na Kahulugan",
+        concept: `<p>Gumagamit ang Aralin 9 ng mga pormal na salitang Filipino gaya ng <em>ibinukod, makatuwiran, katubusan, natalikod, walang patid,</em> at <em>sumalungat</em>. Hanapin ang mga katabi nitong salita upang mahinuha ang eksaktong ibig sabihin.</p>`,
+        svg: `<svg viewBox="0 0 580 96" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="12" y="16" width="148" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="86" y="42" fill="#92400e" font-size="11.5" font-weight="700" text-anchor="middle">SALITA</text>
+          <text x="86" y="62" fill="#1e3a5f" font-size="13" font-weight="700" text-anchor="middle">“ibinukod”</text>
+          <text x="178" y="54" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">+</text>
+          <rect x="196" y="16" width="194" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="293" y="42" fill="#1e3a8a" font-size="11.5" font-weight="700" text-anchor="middle">KONTEKSTO</text>
+          <text x="293" y="62" fill="#334155" font-size="11.5" text-anchor="middle">“…at pinili Niya upang maging bayan”</text>
+          <text x="408" y="54" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">=</text>
+          <rect x="426" y="16" width="142" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="497" y="42" fill="#166534" font-size="11.5" font-weight="700" text-anchor="middle">KAHULUGAN</text>
+          <text x="497" y="62" fill="#166534" font-size="11.5" font-weight="700" text-anchor="middle">Pinaghiwalay / pinili</text>
+        </svg>`,
+        exampleSteps: [
+          "Salita: <em>“ibinukod at pinili Niya upang maging bayang sariling pag-aari Niya.”</em>",
+          "Pahiwatig: Katambal ito ng salitang <em>pinili</em> at kasalungat ng 'lahat ng tao'.",
+          "Kahulugan: Ang <strong>ibinukod</strong> ay nangangahulugang <em>inihiwalay o itinalaga para sa natatanging layunin</em>."
+        ],
+        bad: "Laktawan ang malalim na salita nang hindi sinisikap intindihin ang buong pangungusap.",
+        ok: "Basahin ang mga salitang katabi—kadalasang may kasingkahulugan o kasalungat na nagbibigay ng pahiwatig.",
+        seq: [
+          { text: "Mula sa hula ni Isaias at sa katuparan nito sa Pilipinas sa mga huling araw, kinilala ang INC bilang bayang pag-aari ng Diyos.", order: 2 },
+          { text: "Tinalakay ang paniniwalang 'politically incorrect' daw sabihing may piniling bayan, saka ito sinagot gamit sina Moises at Pedro.", order: 0 },
+          { text: "Hinamon ang mambabasa na sundin ang ipinahayag ng Lumikha sa halip na ang nais lamang marinig ng karamihan.", order: 3 },
+          { text: "Tinukoy ang bayang tinubos ng dugo ni Cristo bilang mga inilipat mula sa kadiliman tungo sa Kaniyang kaharian.", order: 1 }
+        ],
+        classifier: {
+          title: "Pahiwatig ng Konteksto (Piliin ang Kahulugan)",
+          desc: "Tukuyin ang pinakamalapit na kahulugan ng salitang naka-capitalize ayon sa Aralin 9.",
+          cats: [],
+          items: [
+            { text: "“kinaroroonan ng ating KATUBUSAN, na siyang kapatawaran ng ating mga kasalanan”", cats: ["Pagkakaligtas at kapatawaran", "Pagkukulang sa pera", "Pagkakamali sa pasya"], catIdx: 0, exp: "Direktang sinundan ng paliwanag na 'kapatawaran ng ating mga kasalanan'." },
+            { text: "“ang Iglesia noong unang siglo ay NATALIKOD pagkamatay ng mga apostol”", cats: ["Lalong dumami", "Lumihis sa tunay na pananampalataya", "Nagpalit ng wika"], catIdx: 1, exp: "Ipinakita sa kontekstong may 'nalabing binhi' na muling lilitaw matapos ang paglihis." },
+            { text: "“Sino tayo para tutulan o SUMALUNGAT sa pahayag ng Lumikha?”", cats: ["Sumang-ayon nang lubos", "Magtago ng aklat", "Kumontra o lumaban"], catIdx: 2, exp: "Katambal ng salitang 'tutulan' kaya kasingkahulugan ito ng pagkontra." }
+          ]
+        },
+        checks: [
+          { q: "1. Sa konteksto ng Aralin 9, ano ang ibig sabihin ng pagiging 'politically incorrect'?", opts: ["Labag sa batas ng trapiko", "Itinuturing na hindi katanggap-tanggap sa popular na opinyon ngayon", "Mahirap baybayin sa Filipino"], ans: 1, exp: "Mismong kasunod ng parirala ang kahulugang 'o hindi katanggap-tanggap'." },
+          { q: "2. Ano ang sinisimbolo ng 'nalabing binhi' matapos ang unang siglo?", opts: ["Ang grupo o Iglesia na muling lilitaw sa mga huling araw", "Mga tanim sa bukirin", "Mga gusaling bato noong unang panahon"], ans: 0, exp: "Direktang iniugnay ito sa katuparan sa mga huling araw." },
+          { q: "3. Ano ang kahulugan ng pariralang 'tawagin mula sa kadiliman hanggang sa kaliwanagan'?", opts: ["Lumipat ng kwarto kapag gabi", "Buksan ang ilaw sa silid", "Maging bayang pinili ng Diyos mula sa dating kalagayang hiwalay sa Kaniya"], ans: 2, exp: "Metapora ito ng paglipat tungo sa pagiging bayan ng Diyos." }
+        ],
+        sumPrompt: "Ibuod ang Aralin 9 sa isang pangungusap sa Filipino.",
+        sumSample: "Pinatutunayan ng artikulo na bagaman nilalang ng Diyos ang lahat, pumili Siya ng sariling bayang pag-aari—mula Israel hanggang sa Iglesia Ni Cristo na tinubos ni Cristo at muling lumitaw sa mga huling araw."
+      },
+      {
+        num: 10,
+        lang: "fil",
+        title: "Di Dapat Ipagwalang-Bahala ang Pangmagpakailanman",
+        author: "Bienvenido C. Santiago",
+        skill: "Pagbuo ng Kongklusyon",
+        goal: "Pag-ugnayin ang mga pangunahing kaisipan sa buong artikulo upang makabuo ng balanseng kongklusyon.",
+        formula: "Mga Detalye (Maikli ang mundo + Mas mahalaga ang walang hanggan + Moderasyon) = Kongklusyon",
+        concept: `<p>Upang makabuo ng <strong>tamang kongklusyon</strong>, pagsamahin ang <em>lahat</em> ng mahahalagang bahagi ng artikulo—hindi lamang ang simula. Pansinin halimbawa ang balanse: kailangang maghanapbuhay, ngunit hindi dapat magpakalabis o malimutan ang pangmagpakailanman.</p>`,
+        svg: `<svg viewBox="0 0 580 100" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="166" height="72" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="93" y="40" fill="#1e3a8a" font-size="11.5" font-weight="700" text-anchor="middle">UNANG BAHAGI</text>
+          <text x="93" y="60" fill="#334155" font-size="11" text-anchor="middle">Pansamantala ang</text>
+          <text x="93" y="74" fill="#334155" font-size="11" text-anchor="middle">mundo at yaman</text>
+          <text x="192" y="56" fill="#2563eb" font-size="20" font-weight="700" text-anchor="middle">+</text>
+          <rect x="208" y="14" width="166" height="72" rx="8" fill="#fef3c7" stroke="#d97706"/>
+          <text x="291" y="40" fill="#92400e" font-size="11.5" font-weight="700" text-anchor="middle">IKALAWANG BAHAGI</text>
+          <text x="291" y="60" fill="#334155" font-size="11" text-anchor="middle">Makipot na daan</text>
+          <text x="291" y="74" fill="#334155" font-size="11" text-anchor="middle">sa Iglesia Ni Cristo</text>
+          <text x="390" y="56" fill="#2563eb" font-size="20" font-weight="700" text-anchor="middle">=</text>
+          <rect x="406" y="14" width="164" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="488" y="40" fill="#166534" font-size="11.5" font-weight="700" text-anchor="middle">KONGKLUSYON</text>
+          <text x="488" y="60" fill="#166534" font-size="11" font-weight="600" text-anchor="middle">Gamitin nang wasto</text>
+          <text x="488" y="74" fill="#166534" font-size="11" font-weight="600" text-anchor="middle">at unahin ang walang hanggan</text>
+        </svg>`,
+        exampleSteps: [
+          "Bahagi 1: Ang lupa, buhay, at kayamanan ay pansamantala lamang.",
+          "Bahagi 2: Ang pag-anib sa Iglesia Ni Cristo ang daan tungo sa buhay na walang hanggan.",
+          "Bahagi 3: Hindi ipinagbabawal ang pagtustos sa pang-araw-araw, ngunit pinapayuhang huwag magpakalabis at unahin ang Bayang Banal."
+        ],
+        bad: "Pagbuo ng sobrang eksaktong/ekstremong kongklusyon gaya ng 'bawal na raw magtrabaho o mag-aral'.",
+        ok: "Isama ang lahat ng kondisyon at paalala sa teksto upang maging balanse at tapat ang kongklusyon.",
+        seq: [
+          { text: "Hinimok tayong unahin ang mga bagay na naghahatid sa Bayang Banal kaysa sa mga bagay na lumilipas.", order: 3 },
+          { text: "Ipinaliwanag na pansamantala lamang ang lupa, buhay, karangalan, at kayamanan dahil lumilipas ito.", order: 0 },
+          { text: "Pinayuhang huwag magpakalabis sa paggamit ng sanlibutan ni ibigin ito nang higit sa kalooban ng Diyos.", order: 2 },
+          { text: "Idiniing kailangan ang pagpasok sa makipot na pintuan—ang pag-anib sa Iglesia Ni Cristo—para sa buhay na walang hanggan.", order: 1 }
+        ],
+        classifier: {
+          title: "Wastong Kongklusyon vs. Maling Hinuha",
+          desc: "Tukuyin kung aling kongklusyon ang totoong sinusuportahan ng Aralin 10.",
+          cats: ["Wastong Kongklusyon", "Maling Hinuha"],
+          items: [
+            { text: "Hindi na raw dapat magtrabaho ang tao para sa kaniyang pang-araw-araw na pangangailangan.", catIdx: 1, exp: "Mali—tahasang kinikilala ng artikulo na may dapat gawin ang tao upang tustusan ang buhay." },
+            { text: "Mas matalino ang paglalaan ng pangunahing pagpapahalaga sa pangmagpakailanman kaysa sa pansamantalang ginhawa.", catIdx: 0, exp: "Tumpak na buod ng buong aral ng artikulo." },
+            { text: "Magkapareho raw ang halaga ng makalupang kayamanan at ng kaligtasan ng kaluluwa.", catIdx: 1, exp: "Sinasabi ng artikulo na walang anumang yaman ang maaaring itumbas sa buhay na walang hanggan." }
+          ]
+        },
+        checks: [
+          { q: "1. Sa paghahambing sa Mateo 7, bakit inilarawang 'makipot' at 'makitid' ang daan patungo sa tunay na buhay?", opts: ["Dahil malapad ang kalsada sa lungsod", "Dahil hindi ito ang karaniwang dinaraanan ng nakararami", "Dahil walang sinumang makakapasok"], ans: 2 === 1 ? 1 : 1, exp: "Tinutukoy ng paghahambing na kakaunti lamang ang nakasusumpong kumpara sa maluwag na daan." },
+          { q: "2. Ano ang ipinapahiwatig ng pagtulad sa tao bilang 'dayuhan at manlalakbay' sa daigdig?", opts: ["Wala nang tahanan ang lahat ng tao", "Pansamantala lamang ang pananatili natin sa mundong ito", "Mahilig magbiyahe ang lahat ng mananampalataya"], ans: 1, exp: "Binibigyang-diin nitong hindi permanenteng tahanan ang lupa." },
+          { q: "3. Paano dapat dalhin ng mananampalataya ang pansamantalang pamumuhay sa mundo?", opts: ["Nang may pagpipigil at hindi nagpapakalabis", "Nang buong pagmamahal sa kayamanan", "Nang pinababayaan ang tungkulin sa Diyos"], ans: 0, exp: "Sinasabi ng teksto na tustusan ang buhay ngunit huwag magpakalabis o malihis sa pag-asa." }
+        ],
+        sumPrompt: "Ibuod ang pangunahing kongklusyon ng Aralin 10 sa isang pangungusap sa Filipino.",
+        sumSample: "Bagaman tungkulin nating tustusan ang pang-araw-araw na pangangailangan, hindi dapat magpakalabis o ipagpalit ang walang hanggang buhay na matatamo sa pamamagitan ng pag-anib sa Iglesia Ni Cristo."
+      }
+    ];
+
+    /* ==================== STATE & HELPERS ==================== */
+    let currentLessonNum = 1;
+    let seqPlaced = [];
+    let solvedKeys = new Set();
+    let totalTasks = 0;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+
+    function safeUrl(u) {
+      const s = String(u || '').trim();
+      return /^https?:\/\//i.test(s) ? s : '';
+    }
+
+    function updateProgress() {
+      const L = LESSONS.find(x => x.num === currentLessonNum) || LESSONS[0];
+      const t = UI[L.lang];
+      const done = solvedKeys.size;
+      const pct = totalTasks ? Math.round((done / totalTasks) * 100) : 0;
+      const fill = document.getElementById('progFill');
+      const cnt = document.getElementById('progCount');
+      if (fill) fill.style.width = `${pct}%`;
+      if (cnt) cnt.textContent = t.doneMsg(done, totalTasks);
+    }
+
+    function toggleFrame(btn) {
+      const L = LESSONS.find(x => x.num === currentLessonNum) || LESSONS[0];
+      const t = UI[L.lang];
+      const frame = document.getElementById('articleFrame');
+      const expanded = frame.classList.toggle('expanded');
+      btn.textContent = expanded ? t.compactBtn : t.expandBtn;
+    }
+
+    function renderLesson(num, urlOverride) {
+      currentLessonNum = num;
+      const L = LESSONS.find(x => x.num === num) || LESSONS[0];
+      const t = UI[L.lang];
+      seqPlaced = [];
+      solvedKeys = new Set();
+      totalTasks = 1 + L.classifier.items.length + L.checks.length;
+
+      const articleUrl = safeUrl(urlOverride) || ARTICLE_LINKS[L.num] || '';
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <span class="badge">${esc(t.lessonTag(L.num))}</span>
+          <h1>${esc(L.title)}</h1>
+          <div class="meta">${esc(L.author)} &nbsp;•&nbsp; ${esc(L.skill)}</div>
+          <p><strong>${esc(t.goalLbl)}</strong> ${esc(L.goal)}</p>
+        </div>
+
+        <div class="article-card">
+          <div class="article-head">
+            <strong>${esc(t.sourceLbl)}: ${esc(L.title)}</strong>
+            <div class="article-actions">
+              <button class="frame-toggle" onclick="toggleFrame(this)">${esc(t.expandBtn)}</button>
+              <a href="${esc(articleUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.openBtn)}</a>
+            </div>
+          </div>
+          <div class="article-note">${t.frameNote}</div>
+          <iframe id="articleFrame" class="article-frame" src="${esc(articleUrl)}" title="${esc(L.title)}"></iframe>
+        </div>
+
+        <div class="prog-bar-card">
+          <span class="prog-label">${esc(t.progLbl)}</span>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <span class="prog-count" id="progCount">0 / ${totalTasks}</span>
+        </div>
+
+        <div class="box">
+          <h2>${esc(t.guideH2)}</h2>
+          ${L.concept}
+          <div class="formula">${esc(L.formula)}</div>
+          <div class="svg-wrap">${L.svg}</div>
+          <details class="example">
+            <summary>${esc(t.exSummary)}</summary>
+            <ol class="steps">${L.exampleSteps.map(s => `<li>${s}</li>`).join('')}</ol>
+          </details>
+        </div>
+
+        <div class="box">
+          <h2>${esc(t.avoidH2)}</h2>
+          <div class="mistake-grid">
+            <div class="col-bad"><strong>${esc(t.avoidLbl)}</strong>${esc(L.bad)}</div>
+            <div class="col-ok"><strong>${esc(t.doLbl)}</strong>${esc(L.ok)}</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">${esc(t.t1Tag)}</span>${esc(t.t1H2)}</h2>
+          <p style="margin:0 0 10px; font-size:0.89rem; color:var(--muted);">${esc(t.t1Desc)}</p>
+          <div class="seq-zone" id="seqZone"></div>
+          <div class="seq-bank" id="seqBank"></div>
+          <div class="action-row">
+            <button class="btn-sm" onclick="checkSeq()">${esc(t.btnCheckOrder)}</button>
+            <button class="btn-sm alt" onclick="resetSeq()">${esc(t.btnReset)}</button>
+            <button class="btn-sm alt" onclick="revealSeq()">${esc(t.btnShow)}</button>
+          </div>
+          <div class="feedback" id="seqFb"></div>
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">${esc(t.t2Tag)}</span>${esc(L.classifier.title)}</h2>
+          <p style="margin:0 0 10px; font-size:0.89rem; color:var(--muted);">${esc(L.classifier.desc)}</p>
+          ${L.classifier.items.map((item, i) => {
+            const cats = item.cats || L.classifier.cats;
+            return `
+              <div class="drill-card" id="cl_${i}">
+                <div class="drill-title">${i + 1}. ${esc(item.text)}</div>
+                <div class="opts ${cats.length > 2 ? 'stack' : ''}">
+                  ${cats.map((cLabel, ci) => `
+                    <button class="opt-btn" onclick="gradeCls(${i}, ${ci}, this)">${esc(cLabel)}</button>
+                  `).join('')}
+                </div>
+                <div class="feedback" id="clfb_${i}"></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">${esc(t.t3Tag)}</span>${esc(t.t3H2)}</h2>
+          ${L.checks.map((c, qi) => `
+            <div class="drill-card" id="cq_${qi}">
+              <div class="drill-title">${esc(c.q)}</div>
+              <div class="opts stack">
+                ${c.opts.map((opt, oi) => `
+                  <button class="opt-btn" onclick="gradeCheck(${qi}, ${oi}, this)">${esc(opt)}</button>
+                `).join('')}
+              </div>
+              <div class="feedback" id="cfb_${qi}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">${esc(t.sumTag)}</span>${esc(t.sumH2)}</h2>
+          <textarea class="summary-box" id="sumInput" placeholder="${esc(t.sumPlaceholder)}"></textarea>
+          <div class="action-row">
+            <button class="btn-sm alt" onclick="toggleSampleSummary()">${esc(t.sumBtn)}</button>
+          </div>
+          <div class="feedback right" id="sumSample" style="display:none;">
+            <strong>${esc(t.sumSampleLbl)}</strong> ${esc(L.sumSample)}
+          </div>
+        </div>
+
+        <div class="takeaway"><strong>${esc(t.takeLbl)}</strong> ${esc(L.sumSample)}</div>
+      `;
+
+      drawSeq();
+      updateProgress();
+    }
+
+    /* ==================== TOOL 1: SEQUENCER ==================== */
+    function drawSeq() {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const t = UI[L.lang];
+      const zone = document.getElementById('seqZone');
+      const bank = document.getElementById('seqBank');
+
+      zone.classList.toggle('has-items', seqPlaced.length > 0);
+      zone.innerHTML = seqPlaced.length
+        ? seqPlaced.map((pIdx, pos) =>
+            `<button class="seq-tile placed" onclick="removeSeq(${pos})"><span class="seq-num">${pos + 1}</span><span>${esc(L.seq[pIdx].text)}</span></button>`
+          ).join('')
+        : `<div class="empty-msg">${esc(t.t1Empty)}</div>`;
+
+      bank.innerHTML = L.seq.map((s, pIdx) => {
+        const used = seqPlaced.includes(pIdx);
+        return `<button class="seq-tile ${used ? 'used' : ''}" onclick="placeSeq(${pIdx})"><span>${esc(s.text)}</span></button>`;
+      }).join('');
+    }
+
+    function placeSeq(pIdx) {
+      if (!seqPlaced.includes(pIdx)) {
+        seqPlaced.push(pIdx);
+        drawSeq();
+      }
+    }
+
+    function removeSeq(pos) {
+      seqPlaced.splice(pos, 1);
+      drawSeq();
+    }
+
+    function resetSeq() {
+      seqPlaced = [];
+      document.getElementById('seqFb').className = 'feedback';
+      drawSeq();
+    }
+
+    function checkSeq() {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const t = UI[L.lang];
+      const fb = document.getElementById('seqFb');
+      if (seqPlaced.length < L.seq.length) {
+        fb.className = 'feedback show wrong';
+        fb.textContent = t.seqIncomplete(seqPlaced.length, L.seq.length);
+        return;
+      }
+      const ok = seqPlaced.every((pIdx, pos) => L.seq[pIdx].order === pos);
+      if (ok) {
+        fb.className = 'feedback show right';
+        fb.textContent = t.seqRight;
+        solvedKeys.add('seq');
+        updateProgress();
+      } else {
+        fb.className = 'feedback show wrong';
+        fb.textContent = t.seqWrong;
+      }
+    }
+
+    function revealSeq() {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const t = UI[L.lang];
+      const ordered = [...L.seq].sort((a, b) => a.order - b.order);
+      const fb = document.getElementById('seqFb');
+      fb.className = 'feedback show right';
+      fb.innerHTML = `<strong>${esc(t.seqReveal)}</strong><ol class="steps">${ordered.map(o => `<li>${esc(o.text)}</li>`).join('')}</ol>`;
+    }
+
+    /* ==================== TOOL 2: CLASSIFIER ==================== */
+    function gradeCls(idx, chosen, btn) {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const t = UI[L.lang];
+      const item = L.classifier.items[idx];
+      const box = document.getElementById(`cl_${idx}`);
+      box.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`clfb_${idx}`);
+      if (chosen === item.catIdx) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = t.clsRight + item.exp;
+        solvedKeys.add(`cl_${idx}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = t.clsWrong + item.exp;
+      }
+    }
+
+    /* ==================== TOOL 3: QUICK CHECK ==================== */
+    function gradeCheck(qi, chosen, btn) {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const t = UI[L.lang];
+      const item = L.checks[qi];
+      const box = document.getElementById(`cq_${qi}`);
+      box.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`cfb_${qi}`);
+      if (chosen === item.ans) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = t.chkRight + item.exp;
+        solvedKeys.add(`c_${qi}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = t.chkWrong + item.exp;
+      }
+    }
+
+    function toggleSampleSummary() {
+      const el = document.getElementById('sumSample');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    /* ==================== BOOT ==================== */
+    const params = new URLSearchParams(window.location.search);
+    const reqLesson = Number(params.get('lesson'));
+    const urlOverride = params.get('url') || '';
+
+    if (reqLesson >= 1 && reqLesson <= 10) {
+      renderLesson(reqLesson, urlOverride);
+    } else {
+      const bar = document.getElementById('pickerBar');
+      const sel = document.getElementById('lessonSelect');
+      bar.style.display = 'flex';
+      sel.innerHTML = LESSONS.map(l => `<option value="${l.num}">Lesson ${l.num}: ${esc(l.title)}</option>`).join('');
+      sel.onchange = () => renderLesson(Number(sel.value), '');
+      renderLesson(1, urlOverride);
+    }
+  </script>
+</body>
+</html>
