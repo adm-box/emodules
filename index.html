@@ -7,152 +7,519 @@
   <style>
     :root {
       --primary: #1e3a5f;
+      --primary-dark: #152a45;
       --accent: #2563eb;
-      --bg: #f4f6f9;
+      --accent-soft: #eff6ff;
+      --gold: #f59e0b;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
       --success: #15803d;
+      --success-bg: #dcfce7;
       --warn: #b45309;
+      --warn-bg: #fef3c7;
       --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 14px;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Top Header */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       background: var(--primary);
       color: #fff;
-      padding: 16px 24px;
+      padding: 14px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
-    header .sub { font-size: 0.85rem; opacity: 0.85; }
-    main { max-width: 960px; margin: 24px auto; padding: 0 16px 48px; }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    header .sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .user-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 28px auto;
+      padding: 0 18px 64px;
+    }
+
+    .narrow {
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
       margin-bottom: 20px;
     }
+
     .hidden { display: none !important; }
-    h2 { margin-top: 0; color: var(--primary); font-size: 1.35rem; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+
+    h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+    p.lead {
+      color: var(--text-soft);
+      margin: 0 0 22px;
+      font-size: 0.98rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
     input[type="text"] {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      margin-bottom: 18px;
+      padding: 13px 16px;
+      font-size: 1.02rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Entry Module Cards */
     .module-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
     .module-card {
       border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 18px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
       background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .module-card:hover { border-color: #93c5fd; }
+    .module-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    }
     .module-card.selected {
       border-color: var(--accent);
-      background: #eff6ff;
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-    .module-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--primary); }
-    .module-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .mod-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--primary);
+    }
+    .module-card.selected .mod-tag {
+      background: var(--accent);
+      color: #fff;
+    }
+    .module-card h3 {
+      margin: 4px 0 2px;
+      font-size: 1.04rem;
+    }
+    .module-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Buttons */
     .btn {
       background: var(--primary);
       color: #fff;
       border: none;
       padding: 12px 22px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .btn:hover { opacity: 0.92; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-accent { background: var(--accent); }
+    .btn-accent:hover:not(:disabled) { background: #1d4ed8; }
     .btn-secondary {
       background: #e2e8f0;
       color: var(--text);
     }
+    .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+    }
+
     .btn-row {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      margin-top: 20px;
+      margin-top: 22px;
+    }
+
+    /* Workspace Top Bar & Stepper */
+    .ws-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .stage-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
     }
     .stepper {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
     }
     .step-pill {
-      font-size: 0.82rem;
-      padding: 5px 12px;
+      flex: 0 0 auto;
+      font-size: 0.78rem;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: #e5e7eb;
-      color: #374151;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
       font-weight: 600;
+      white-space: nowrap;
     }
-    .step-pill.active { background: var(--accent); color: #fff; }
-    .step-pill.done { background: #dcfce7; color: var(--success); }
+    .step-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .step-pill.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
 
+    /* Guide & Alerts */
     .guide-box {
       background: #f8fafc;
+      border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
-      padding: 12px 16px;
-      border-radius: 6px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+      color: var(--text-soft);
+    }
+    .alert {
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
       margin-bottom: 16px;
       font-size: 0.94rem;
+      font-weight: 500;
     }
+    .loading-bar {
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* One-Question-Per-Page Quiz */
+    .quiz-shell {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .quiz-counter {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .quiz-answered-stat {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin: 16px 0;
+    }
+    .q-skill-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1e40af;
+      background: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .choice-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+    }
+    .choice-option:hover {
+      background: #f1f5f9;
+      border-color: #93c5fd;
+    }
+    .choice-option.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+    .choice-letter {
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -1px;
+    }
+    .choice-option.selected .choice-letter {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Question Navigator Dots */
+    .q-nav-wrap {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .q-nav-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .q-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .q-dot {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .q-dot:hover { border-color: var(--accent); }
+    .q-dot.answered {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: var(--success);
+    }
+    .q-dot.current {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+    }
+
+    /* Lesson Frame */
     .frame-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      background: #eef2f7;
+      gap: 10px;
+      background: #f8fafc;
       padding: 10px 14px;
-      border-radius: 8px 8px 0 0;
+      border-radius: 10px 10px 0 0;
       border: 1px solid var(--border);
       border-bottom: none;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+      color: var(--text-soft);
     }
+    .frame-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .frame-actions a {
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .frame-actions a:hover { text-decoration: underline; }
     .article-frame {
       width: 100%;
-      height: 820px;
+      height: 760px;
+      min-height: 540px;
       border: 1px solid var(--border);
-      border-radius: 0 0 8px 8px;
+      border-radius: 0 0 10px 10px;
       background: #fff;
+      display: block;
+      transition: height 0.2s ease;
     }
+    .article-frame.tall { height: 1050px; }
+
     .video-wrap {
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: 10px;
       background: #0f172a;
     }
     .video-wrap iframe {
@@ -161,143 +528,178 @@
       width: 100%; height: 100%;
       border: 0;
     }
-    .question-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: #fafafa;
-    }
-    .question-box .q-title { font-weight: 600; margin-bottom: 10px; }
-    .choice-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 400;
-      margin-bottom: 4px;
-    }
-    .choice-label:hover { background: #eef2f7; }
+
+    /* Results & Summary */
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin: 16px 0;
+      gap: 14px;
+      margin: 18px 0;
     }
     .stat-box {
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 18px 14px;
       text-align: center;
     }
-    .stat-box .num { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
-    .stat-box .lbl { font-size: 0.82rem; color: var(--muted); }
+    .stat-box .num {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .stat-box .lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
     .badge {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
     }
-    .badge.ready { background: #dcfce7; color: var(--success); }
-    .badge.review { background: #fef3c7; color: var(--warn); }
-    .badge.coaching { background: #fee2e2; color: var(--danger); }
-    .alert {
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: #fee2e2;
-      color: var(--danger);
-      margin-bottom: 14px;
-      font-size: 0.92rem;
+    .badge.ready { background: var(--success-bg); color: var(--success); }
+    .badge.review { background: var(--warn-bg); color: var(--warn); }
+    .badge.coaching { background: var(--danger-bg); color: var(--danger); }
+
+    @media (max-width: 640px) {
+      main { margin: 16px auto; padding: 0 12px 48px; }
+      .card { padding: 18px; }
+      .question-card { padding: 18px; }
+      .q-text { font-size: 1.04rem; }
+      .article-frame { height: 640px; }
+      .btn-row .btn { flex: 1 1 auto; }
     }
-    .loading-bar { color: var(--accent); font-weight: 600; margin-top: 10px; }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>Bridge Program E-Module Portal</h1>
-      <div class="sub">Self-Paced Learning & Assessment</div>
+    <div class="header-inner">
+      <div>
+        <h1>Bridge Program E-Module Portal</h1>
+        <div class="sub">Self-Paced Learning &amp; Assessment</div>
+      </div>
+      <div id="headerUser" class="user-pill hidden"></div>
     </div>
-    <div id="headerUser" class="sub"></div>
   </header>
 
   <main>
     <!-- SCREEN 1: LOGIN & MODULE PICKER -->
-    <section id="screenEntry" class="card">
+    <section id="screenEntry" class="card narrow">
       <h2>Start Your E-Module</h2>
-      <p style="color:var(--muted); margin-top:-6px;">
-        Enter your Student ID, choose your assigned module, and click <strong>OK</strong>. If you started earlier, the portal will resume where you left off.
+      <p class="lead">
+        Enter your Student ID, select your assigned module, and click <strong>OK — Open Module</strong>. If you started earlier, the portal will resume where you left off.
       </p>
 
       <div id="entryError" class="alert hidden"></div>
 
-      <label for="studentIdInput">Student ID Number</label>
+      <label class="field-label" for="studentIdInput">Student ID Number</label>
       <input type="text" id="studentIdInput" placeholder="e.g., 2027-0001" autocomplete="off" />
 
-      <label>Choose a Module</label>
+      <label class="field-label">Choose a Module</label>
       <div class="module-grid" id="moduleGrid">
         <div class="module-card" data-id="RC_BRIDGE" onclick="selectModule('RC_BRIDGE')">
-          <h3>1. Reading Comprehension</h3>
-          <p>English & Tagalog reading articles from Pasugo with comprehension practice.</p>
+          <span class="mod-tag">Module 1</span>
+          <h3>Reading Comprehension</h3>
+          <p>English &amp; Filipino reading articles with guided comprehension drills.</p>
         </div>
         <div class="module-card" data-id="ENG_BASIC" onclick="selectModule('ENG_BASIC')">
-          <h3>2. Basic Sentence & Question Construction</h3>
-          <p>Beginner video lessons on English sentence structure and forming questions.</p>
+          <span class="mod-tag">Module 2</span>
+          <h3>Basic Sentence &amp; Question Construction</h3>
+          <p>Video lessons and interactive sentence-building drills for beginners.</p>
         </div>
         <div class="module-card" data-id="MATH_BASIC" onclick="selectModule('MATH_BASIC')">
-          <h3>3. Basic Mathematics</h3>
-          <p>Foundational video lessons on fractions, percentages, and word problems.</p>
+          <span class="mod-tag">Module 3</span>
+          <h3>Basic Mathematics</h3>
+          <p>Step-by-step visual lessons on fractions, percentages, algebra, and word problems.</p>
         </div>
       </div>
 
-      <button id="btnOpenModule" class="btn" onclick="openSelectedModule()">OK — Open Module</button>
+      <button id="btnOpenModule" class="btn btn-accent" onclick="openSelectedModule()">OK — Open Module</button>
       <div id="entryLoading" class="loading-bar hidden">Loading your module...</div>
     </section>
 
     <!-- SCREEN 2: MODULE WORKSPACE -->
     <section id="screenWorkspace" class="hidden">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2 id="wsModuleTitle" style="margin:0;">Module</h2>
-          <button class="btn btn-secondary" onclick="goHome()">Switch Module</button>
+        <div class="ws-header">
+          <div>
+            <span id="wsStageBadge" class="stage-badge">Pre-Test</span>
+            <h2 id="wsModuleTitle" style="margin:0;">Module</h2>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="goHome()">Switch Module</button>
         </div>
-        <div class="stepper" id="stepper" style="margin-top:14px;"></div>
 
-        <!-- VIEW A: QUIZ (PRE OR POST) -->
-        <div id="viewQuiz" class="hidden">
+        <div class="progress-track">
+          <div id="wsProgressFill" class="progress-fill"></div>
+        </div>
+        <div class="stepper" id="stepper"></div>
+
+        <!-- VIEW A: ONE-QUESTION-PER-PAGE QUIZ (PRE OR POST) -->
+        <div id="viewQuiz" class="hidden quiz-shell" style="margin-top:20px;">
           <div id="quizIntro" class="guide-box"></div>
-          <div id="quizContainer"></div>
           <div id="quizError" class="alert hidden"></div>
+
+          <div class="quiz-top">
+            <span id="quizCounter" class="quiz-counter">Question 1 of 20</span>
+            <span id="quizAnsweredStat" class="quiz-answered-stat">0 of 20 answered</span>
+          </div>
+          <div class="progress-track" style="margin:0 0 6px;">
+            <div id="quizBarFill" class="progress-fill"></div>
+          </div>
+
+          <div id="quizCard" class="question-card"></div>
+
+          <div class="btn-row">
+            <button id="btnQuizPrev" class="btn btn-secondary" onclick="prevQuestion()">← Previous</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="btnQuizNext" class="btn btn-accent" onclick="nextQuestion()">Next Question →</button>
+              <button id="btnSubmitQuiz" class="btn hidden" onclick="submitCurrentQuiz()">Submit Answers</button>
+            </div>
+          </div>
+
+          <div class="q-nav-wrap">
+            <div class="q-nav-label">Jump to Question</div>
+            <div id="quizNavPills" class="q-nav-grid"></div>
+          </div>
+        </div>
+
+        <!-- VIEW A2: PRE-TEST COMPLETED SUMMARY -->
+        <div id="viewPreSummary" class="hidden narrow" style="margin-top:22px;">
+          <h3>Pre-Test Recorded</h3>
+          <div class="stat-grid" id="preSumStats"></div>
+          <div class="guide-box" id="preSumFeedback"></div>
           <div class="btn-row">
             <span></span>
-            <button id="btnSubmitQuiz" class="btn" onclick="submitCurrentQuiz()">Submit Answers</button>
+            <button class="btn btn-accent" onclick="startLessonsAfterPre()">Start Lesson 1 →</button>
           </div>
         </div>
 
         <!-- VIEW B: LESSON VIEWER -->
-        <div id="viewLesson" class="hidden">
-          <h3 id="lessonTitle" style="margin-top:0; color:var(--primary);"></h3>
+        <div id="viewLesson" class="hidden" style="margin-top:20px;">
+          <h3 id="lessonTitle"></h3>
           <div id="lessonGuide" class="guide-box"></div>
           <div id="lessonMedia"></div>
           <div class="btn-row">
-            <button id="btnPrevLesson" class="btn btn-secondary" onclick="prevLesson()">Previous Lesson</button>
-            <button id="btnNextLesson" class="btn" onclick="nextLesson()">Next</button>
+            <button id="btnPrevLesson" class="btn btn-secondary" onclick="prevLesson()">← Previous Lesson</button>
+            <button id="btnNextLesson" class="btn btn-accent" onclick="nextLesson()">Next Lesson →</button>
           </div>
         </div>
 
-        <!-- VIEW C: RESULTS & TAILORED FEEDBACK -->
-        <div id="viewResults" class="hidden">
-          <h3 style="margin-top:0; color:var(--primary);">Module Completed</h3>
-          <div id="resultBadgeWrap"></div>
+        <!-- VIEW C: FINAL RESULTS & TAILORED FEEDBACK -->
+        <div id="viewResults" class="hidden narrow" style="margin-top:22px;">
+          <h3>Module Completed</h3>
+          <div id="resultBadgeWrap" style="margin-bottom:8px;"></div>
           <div class="stat-grid" id="resultStats"></div>
           <div class="guide-box" id="resultFeedback"></div>
           <div class="btn-row">
             <button class="btn btn-secondary" onclick="reviewLessons()">Review Lessons Again</button>
-            <button class="btn" onclick="goHome()">Choose Another Module</button>
+            <button class="btn btn-accent" onclick="goHome()">Choose Another Module</button>
           </div>
         </div>
       </div>
@@ -313,10 +715,91 @@
       studentName: '',
       selectedModuleId: '',
       moduleData: null,
-      phase: 'PRE',        // 'PRE' | 'LESSON' | 'POST' | 'DONE'
-      lessonIdx: 0         // 0-based index into moduleData.lessons
+      phase: 'PRE',        // 'PRE' | 'PRE_DONE' | 'LESSON' | 'POST' | 'DONE'
+      lessonIdx: 0,        // 0-based index into moduleData.lessons
+      quizIdx: 0,          // 0-based index into current quiz questions
+      quizAnswers: {},     // { questionNo: 'A' | 'B' | 'C' | 'D' }
+      lastResult: null
     };
 
+    /* ==================== ERROR & API HELPERS ==================== */
+    function toEnglishErrorMessage(msg) {
+      const raw = String(msg || '').trim();
+      const lower = raw.toLowerCase();
+      if (lower.includes('naka-lock') || lower.includes('lock') || lower.includes('hinahawakan')) {
+        return 'The server is busy right now. Please wait a few seconds and try again.';
+      }
+      if (lower.includes('failed to fetch') || lower.includes('networkerror')) {
+        return 'Connection error. Please check your internet connection and try again.';
+      }
+      if (/\b(ang|mga|sa|ng|na|hindi|ibang|proseso|prosesong|matagal|mali|paki|subukan|nagkaroon|walang|maaari|pahintulot|nang)\b/i.test(raw)) {
+        return 'A temporary server error occurred. Please wait a few seconds and try again.';
+      }
+      return raw || 'An unexpected error occurred. Please try again.';
+    }
+
+    async function apiCall(payload) {
+      if (!API_URL || API_URL.includes('PASTE_YOUR_WEB_APP_URL')) {
+        throw new Error('Portal API_URL is not configured yet. Paste your Apps Script Web App URL in index.html.');
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch {
+          throw new Error('Server returned an unexpected page instead of data. Set Apps Script access to "Anyone" and use the /exec URL.');
+        }
+        if (!json.ok) throw new Error(toEnglishErrorMessage(json.error));
+        return json;
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          throw new Error('Request timed out after 20 seconds. Please try again.');
+        }
+        throw new Error(toEnglishErrorMessage(err.message));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function showError(el, msg) {
+      el.textContent = toEnglishErrorMessage(msg);
+      el.classList.remove('hidden');
+    }
+
+    function draftKey(phase) {
+      return `bridge_draft_${state.studentId}_${state.selectedModuleId}_${phase}`;
+    }
+
+    function loadDraft(phase) {
+      try {
+        const raw = localStorage.getItem(draftKey(phase));
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveDraft(phase) {
+      try {
+        localStorage.setItem(draftKey(phase), JSON.stringify(state.quizAnswers));
+      } catch {}
+    }
+
+    function clearDraft(phase) {
+      try { localStorage.removeItem(draftKey(phase)); } catch {}
+    }
+
+    /* ==================== ENTRY SCREEN ==================== */
     function selectModule(modId) {
       state.selectedModuleId = modId;
       document.querySelectorAll('.module-card').forEach(el => {
@@ -324,53 +807,9 @@
       });
     }
 
-    function toEnglishErrorMessage(msg) {
-  const raw = String(msg || '').trim();
-  const lower = raw.toLowerCase();
-  if (lower.includes('naka-lock') || lower.includes('lock') || lower.includes('hinahawakan')) {
-    return 'The server is busy right now. Please wait a few seconds and try again.';
-  }
-  if (lower.includes('failed to fetch') || lower.includes('networkerror')) {
-    return 'Connection error. Please check your internet connection and try again.';
-  }
-  if (/\b(ang|mga|sa|ng|na|hindi|ibang|proseso|prosesong|matagal|mali|paki|subukan|nagkaroon|walang|maaari|pahintulot|nang)\b/i.test(raw)) {
-    return 'A temporary server error occurred. Please wait a few seconds and try again.';
-  }
-  return raw || 'An unexpected error occurred. Please try again.';
-}
-
-async function apiCall(payload) {
-  if (!API_URL || API_URL.includes('PASTE_YOUR_WEB_APP_URL')) {
-    throw new Error('Portal API_URL is not configured yet. Paste your Apps Script Web App URL in index.html.');
-  }
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
-      signal: controller.signal
+    document.getElementById('studentIdInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && state.selectedModuleId) openSelectedModule();
     });
-    const text = await res.text();
-    let json;
-    try {
-      json = JSON.parse(text);
-    } catch {
-      throw new Error('Server returned an unexpected page instead of data. Set Apps Script access to "Anyone" and use the /exec URL.');
-    }
-    if (!json.ok) throw new Error(toEnglishErrorMessage(json.error));
-    return json;
-  } catch (err) {
-    if (err.name === 'AbortError') {
-      throw new Error('Request timed out after 20 seconds. Please try again.');
-    }
-    throw new Error(toEnglishErrorMessage(err.message));
-  } finally {
-    clearTimeout(timer);
-  }
-}
 
     async function openSelectedModule() {
       const id = document.getElementById('studentIdInput').value.trim();
@@ -393,22 +832,25 @@ async function apiCall(payload) {
         state.studentName = data.student.fullName;
         state.moduleData = data;
 
-        document.getElementById('headerUser').textContent =
-          state.studentName ? `${state.studentName} (${state.studentId})` : `ID: ${state.studentId}`;
-        document.getElementById('wsModuleTitle').textContent = data.module.name;
+        const userEl = document.getElementById('headerUser');
+        userEl.textContent = state.studentName
+          ? `${state.studentName} (${state.studentId})`
+          : `ID: ${state.studentId}`;
+        userEl.classList.remove('hidden');
 
+        document.getElementById('wsModuleTitle').textContent = data.module.name;
         document.getElementById('screenEntry').classList.add('hidden');
         document.getElementById('screenWorkspace').classList.remove('hidden');
 
-        // Resume at the right stage
         if (data.scoreRecord && data.scoreRecord.postDone) {
-          renderResults({
+          state.lastResult = {
             prePct: data.scoreRecord.prePct,
             pct: data.scoreRecord.postPct,
             gainPct: data.scoreRecord.gainPct,
             readiness: data.scoreRecord.readiness,
             feedback: data.scoreRecord.feedback
-          });
+          };
+          renderResults(state.lastResult);
         } else if (data.scoreRecord && data.scoreRecord.preDone) {
           const savedIdx = Math.max(0, (data.progress.lessonIndex || 1) - 1);
           if (savedIdx >= data.lessons.length) {
@@ -428,11 +870,35 @@ async function apiCall(payload) {
       }
     }
 
+    /* ==================== WORKSPACE STEPPER ==================== */
     function renderStepper() {
       const lessons = state.moduleData.lessons || [];
-      const el = document.getElementById('stepper');
-      const pills = [];
+      const totalSteps = lessons.length + 2; // Pre + Lessons + Post
+      let completedSteps = 0;
+      let stageText = 'Pre-Test';
 
+      if (state.phase === 'PRE') {
+        completedSteps = 0;
+        stageText = 'Step 1: Pre-Test';
+      } else if (state.phase === 'PRE_DONE') {
+        completedSteps = 1;
+        stageText = 'Pre-Test Completed';
+      } else if (state.phase === 'LESSON') {
+        completedSteps = 1 + state.lessonIdx;
+        stageText = `Lesson ${state.lessonIdx + 1} of ${lessons.length}`;
+      } else if (state.phase === 'POST') {
+        completedSteps = 1 + lessons.length;
+        stageText = 'Final Post-Test';
+      } else {
+        completedSteps = totalSteps;
+        stageText = 'Module Completed';
+      }
+
+      document.getElementById('wsStageBadge').textContent = stageText;
+      const pct = Math.round((completedSteps / totalSteps) * 100);
+      document.getElementById('wsProgressFill').style.width = `${pct}%`;
+
+      const pills = [];
       const preCls = state.phase === 'PRE' ? 'active' : 'done';
       pills.push(`<span class="step-pill ${preCls}">Pre-Test</span>`);
 
@@ -440,64 +906,163 @@ async function apiCall(payload) {
         let cls = '';
         if (state.phase === 'LESSON' && state.lessonIdx === idx) cls = 'active';
         else if (state.phase === 'POST' || state.phase === 'DONE' || (state.phase === 'LESSON' && idx < state.lessonIdx)) cls = 'done';
-        pills.push(`<span class="step-pill ${cls}">Lesson ${idx + 1}</span>`);
+        pills.push(`<span class="step-pill ${cls}">L${idx + 1}</span>`);
       });
 
       const postCls = state.phase === 'POST' ? 'active' : (state.phase === 'DONE' ? 'done' : '');
       pills.push(`<span class="step-pill ${postCls}">Post-Test</span>`);
-
-      el.innerHTML = pills.join('');
+      document.getElementById('stepper').innerHTML = pills.join('');
     }
 
     function showOnlyView(viewId) {
-      ['viewQuiz', 'viewLesson', 'viewResults'].forEach(id => {
+      ['viewQuiz', 'viewPreSummary', 'viewLesson', 'viewResults'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== viewId);
       });
     }
 
+    /* ==================== ONE-QUESTION-PER-PAGE QUIZ ==================== */
+    function currentQuestions() {
+      return state.phase === 'PRE'
+        ? (state.moduleData.preQuestions || [])
+        : (state.moduleData.postQuestions || []);
+    }
+
     function renderQuiz(phase) {
       state.phase = phase;
+      state.quizAnswers = loadDraft(phase);
+      const questions = currentQuestions();
+
+      // Resume at the first unanswered question if a draft exists
+      const firstUnanswered = questions.findIndex(q => !state.quizAnswers[q.questionNo]);
+      state.quizIdx = firstUnanswered >= 0 ? firstUnanswered : 0;
+
       renderStepper();
       showOnlyView('viewQuiz');
       document.getElementById('quizError').classList.add('hidden');
 
-      const questions = phase === 'PRE' ? state.moduleData.preQuestions : state.moduleData.postQuestions;
       document.getElementById('quizIntro').innerHTML = phase === 'PRE'
-        ? '<strong>Pre-Test Check-In:</strong> Answer these short questions first so we can see your starting point. Your score here helps measure how much the lessons helped you.'
-        : '<strong>Final Post-Test:</strong> Answer these questions based on what you learned in the lessons to complete the module and receive your feedback.';
+        ? '<strong>Pre-Test Check-In:</strong> Answer one question at a time so we can see your starting point before the lessons begin.'
+        : '<strong>Final Post-Test:</strong> Answer each question carefully based on the lessons to complete the module and receive your tailored feedback.';
 
-      document.getElementById('btnSubmitQuiz').textContent =
-        phase === 'PRE' ? 'Submit Pre-Test & Start Lessons' : 'Submit Post-Test & See Feedback';
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      const container = document.getElementById('quizContainer');
-      container.innerHTML = questions.map(q => `
-        <div class="question-box">
-          <div class="q-title">${q.questionNo}. ${escapeHtml(q.text)}</div>
-          ${['A','B','C','D'].filter(k => q.choices[k]).map(k => `
-            <label class="choice-label">
-              <input type="radio" name="q_${q.questionNo}" value="${k}" />
-              <span><strong>${k}.</strong> ${escapeHtml(q.choices[k])}</span>
-            </label>
-          `).join('')}
-        </div>
-      `).join('');
+    function renderCurrentQuestion() {
+      const questions = currentQuestions();
+      const total = questions.length;
+      if (total === 0) {
+        document.getElementById('quizCard').innerHTML = '<p>No questions found for this phase.</p>';
+        return;
+      }
+
+      const q = questions[state.quizIdx];
+      const answeredCount = questions.filter(item => !!state.quizAnswers[item.questionNo]).length;
+      const selected = state.quizAnswers[q.questionNo] || '';
+
+      document.getElementById('quizCounter').textContent = `Question ${state.quizIdx + 1} of ${total}`;
+      document.getElementById('quizAnsweredStat').textContent = `${answeredCount} of ${total} answered`;
+      document.getElementById('quizBarFill').style.width = `${Math.round(((state.quizIdx + 1) / total) * 100)}%`;
+
+      const skillHtml = q.skillTag
+        ? `<div class="q-skill-pill">${escapeHtml(q.skillTag)}</div>`
+        : '';
+
+      const choicesHtml = ['A', 'B', 'C', 'D']
+        .filter(k => q.choices[k])
+        .map(k => {
+          const isSel = selected === k ? 'selected' : '';
+          return `
+            <button type="button" class="choice-option ${isSel}" onclick="selectChoice(${q.questionNo}, '${k}')">
+              <span class="choice-letter">${k}</span>
+              <span>${escapeHtml(q.choices[k])}</span>
+            </button>
+          `;
+        }).join('');
+
+      document.getElementById('quizCard').innerHTML = `
+        ${skillHtml}
+        <div class="q-text">${state.quizIdx + 1}. ${escapeHtml(q.text)}</div>
+        <div class="choice-list">${choicesHtml}</div>
+      `;
+
+      // Navigation buttons
+      document.getElementById('btnQuizPrev').style.visibility = state.quizIdx === 0 ? 'hidden' : 'visible';
+      const isLast = state.quizIdx === total - 1;
+      document.getElementById('btnQuizNext').classList.toggle('hidden', isLast);
+
+      const submitBtn = document.getElementById('btnSubmitQuiz');
+      submitBtn.classList.toggle('hidden', !isLast);
+      submitBtn.textContent = state.phase === 'PRE'
+        ? 'Submit Pre-Test'
+        : 'Submit Post-Test & See Feedback';
+
+      // Numbered question navigator
+      document.getElementById('quizNavPills').innerHTML = questions.map((item, idx) => {
+        const cls = [
+          'q-dot',
+          state.quizAnswers[item.questionNo] ? 'answered' : '',
+          idx === state.quizIdx ? 'current' : ''
+        ].filter(Boolean).join(' ');
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})" title="Question ${idx + 1}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function selectChoice(qNo, letter) {
+      state.quizAnswers[qNo] = letter;
+      saveDraft(state.phase);
+      document.getElementById('quizError').classList.add('hidden');
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.quizIdx > 0) {
+        state.quizIdx--;
+        document.getElementById('quizError').classList.add('hidden');
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextQuestion() {
+      const questions = currentQuestions();
+      const q = questions[state.quizIdx];
+      const errEl = document.getElementById('quizError');
+      if (!state.quizAnswers[q.questionNo]) {
+        return showError(errEl, `Please select an answer for Question ${state.quizIdx + 1} before moving on.`);
+      }
+      errEl.classList.add('hidden');
+      if (state.quizIdx < questions.length - 1) {
+        state.quizIdx++;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.quizIdx = idx;
+      document.getElementById('quizError').classList.add('hidden');
+      renderCurrentQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function submitCurrentQuiz() {
       const phase = state.phase;
-      const questions = phase === 'PRE' ? state.moduleData.preQuestions : state.moduleData.postQuestions;
+      const questions = currentQuestions();
       const errEl = document.getElementById('quizError');
       errEl.classList.add('hidden');
 
-      const answers = {};
-      for (const q of questions) {
-        const checked = document.querySelector(`input[name="q_${q.questionNo}"]:checked`);
-        if (!checked) return showError(errEl, `Please answer Question ${q.questionNo} before submitting.`);
-        answers[q.questionNo] = checked.value;
+      const missingIdx = questions.findIndex(q => !state.quizAnswers[q.questionNo]);
+      if (missingIdx !== -1) {
+        state.quizIdx = missingIdx;
+        renderCurrentQuestion();
+        showError(errEl, `Please answer Question ${missingIdx + 1} before submitting.`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
 
       const btn = document.getElementById('btnSubmitQuiz');
+      const prevLabel = btn.textContent;
       btn.disabled = true;
       btn.textContent = 'Saving...';
 
@@ -507,22 +1072,54 @@ async function apiCall(payload) {
           studentId: state.studentId,
           moduleId: state.selectedModuleId,
           phase,
-          answers
+          answers: state.quizAnswers
         });
 
+        clearDraft(phase);
+
         if (phase === 'PRE') {
-          alert(`Pre-Test Recorded (${res.score}/${res.total})\n\n${res.feedback}`);
-          state.lessonIdx = 0;
-          if (state.moduleData.lessons.length > 0) renderLesson();
-          else renderQuiz('POST');
+          if (state.moduleData.scoreRecord) state.moduleData.scoreRecord.preDone = true;
+          renderPreSummary(res);
         } else {
+          if (state.moduleData.scoreRecord) state.moduleData.scoreRecord.postDone = true;
+          state.lastResult = res;
           renderResults(res);
         }
       } catch (err) {
         showError(errEl, err.message);
+        btn.textContent = prevLabel;
       } finally {
         btn.disabled = false;
       }
+    }
+
+    function renderPreSummary(res) {
+      state.phase = 'PRE_DONE';
+      renderStepper();
+      showOnlyView('viewPreSummary');
+
+      const pct = Math.round((res.pct || 0) * 100);
+      document.getElementById('preSumStats').innerHTML = `
+        <div class="stat-box"><div class="num">${res.score} / ${res.total}</div><div class="lbl">Pre-Test Score</div></div>
+        <div class="stat-box"><div class="num">${pct}%</div><div class="lbl">Starting Level</div></div>
+      `;
+      document.getElementById('preSumFeedback').innerHTML =
+        `<strong>What to Focus On:</strong><br/>${escapeHtml(res.feedback || '')}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startLessonsAfterPre() {
+      state.lessonIdx = 0;
+      if ((state.moduleData.lessons || []).length > 0) renderLesson();
+      else renderQuiz('POST');
+    }
+
+    /* ==================== LESSON VIEWER ==================== */
+    function toggleFrameHeight(btn) {
+      const frame = document.getElementById('lessonIframe');
+      if (!frame) return;
+      const isTall = frame.classList.toggle('tall');
+      btn.textContent = isTall ? 'Standard Height' : 'Expand Frame';
     }
 
     function renderLesson() {
@@ -541,12 +1138,13 @@ async function apiCall(payload) {
       if (lesson.contentType === 'IFRAME_ARTICLE') {
         mediaEl.innerHTML = `
           <div class="frame-toolbar">
-            <span>Lesson Source: <strong>${escapeHtml(lesson.mediaUrl)}</strong></span>
-            <a href="${escapeAttr(lesson.mediaUrl)}" target="_blank" rel="noopener noreferrer" style="font-weight:600; color:var(--accent);">
-              Open Article in New Tab ↗
-            </a>
+            <span><strong>Lesson ${state.lessonIdx + 1} of ${lessons.length}</strong> — Interactive Lesson View</span>
+            <div class="frame-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleFrameHeight(this)">Expand Frame</button>
+              <a href="${escapeAttr(lesson.mediaUrl)}" target="_blank" rel="noopener noreferrer">Open in New Tab ↗</a>
+            </div>
           </div>
-          <iframe class="article-frame" src="${escapeAttr(lesson.mediaUrl)}" title="${escapeAttr(lesson.title)}"></iframe>
+          <iframe id="lessonIframe" class="article-frame" src="${escapeAttr(lesson.mediaUrl)}" title="${escapeAttr(lesson.title)}"></iframe>
         `;
       } else if (lesson.contentType === 'VIDEO_EMBED') {
         const embedUrl = toEmbedVideoUrl(lesson.mediaUrl);
@@ -569,17 +1167,26 @@ async function apiCall(payload) {
 
       document.getElementById('btnPrevLesson').style.visibility = state.lessonIdx === 0 ? 'hidden' : 'visible';
       const isLast = state.lessonIdx === lessons.length - 1;
-      document.getElementById('btnNextLesson').textContent = isLast ? 'Proceed to Post-Test →' : 'Next Lesson →';
+      const alreadyFinished = !!(state.moduleData.scoreRecord && state.moduleData.scoreRecord.postDone);
 
-      // Sync current lesson to backend quietly
-      apiCall({
-        action: 'saveProgress',
-        studentId: state.studentId,
-        moduleId: state.selectedModuleId,
-        status: 'In Progress',
-        currentStep: `Lesson ${state.lessonIdx + 1} of ${lessons.length}`,
-        lessonIndex: state.lessonIdx + 1
-      }).catch(() => {});
+      if (isLast) {
+        document.getElementById('btnNextLesson').textContent = alreadyFinished
+          ? 'Back to My Results →'
+          : 'Proceed to Post-Test →';
+      } else {
+        document.getElementById('btnNextLesson').textContent = 'Next Lesson →';
+      }
+
+      if (!alreadyFinished) {
+        apiCall({
+          action: 'saveProgress',
+          studentId: state.studentId,
+          moduleId: state.selectedModuleId,
+          status: 'In Progress',
+          currentStep: `Lesson ${state.lessonIdx + 1} of ${lessons.length}`,
+          lessonIndex: state.lessonIdx + 1
+        }).catch(() => {});
+      }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -593,9 +1200,12 @@ async function apiCall(payload) {
 
     function nextLesson() {
       const lessons = state.moduleData.lessons;
+      const alreadyFinished = !!(state.moduleData.scoreRecord && state.moduleData.scoreRecord.postDone);
       if (state.lessonIdx < lessons.length - 1) {
         state.lessonIdx++;
         renderLesson();
+      } else if (alreadyFinished && state.lastResult) {
+        renderResults(state.lastResult);
       } else {
         apiCall({
           action: 'saveProgress',
@@ -609,12 +1219,15 @@ async function apiCall(payload) {
       }
     }
 
+    /* ==================== RESULTS VIEW ==================== */
     function renderResults(res) {
       state.phase = 'DONE';
       renderStepper();
       showOnlyView('viewResults');
 
-      const badgeClass = res.readiness === 'Ready' ? 'ready' : (res.readiness === 'Needs Review' ? 'review' : 'coaching');
+      const badgeClass = res.readiness === 'Ready'
+        ? 'ready'
+        : (res.readiness === 'Needs Review' ? 'review' : 'coaching');
       document.getElementById('resultBadgeWrap').innerHTML =
         `<span class="badge ${badgeClass}">${escapeHtml(res.readiness || 'Completed')}</span>`;
 
@@ -638,7 +1251,7 @@ async function apiCall(payload) {
     }
 
     function reviewLessons() {
-      if (state.moduleData.lessons.length > 0) {
+      if ((state.moduleData.lessons || []).length > 0) {
         state.lessonIdx = 0;
         renderLesson();
       }
@@ -647,22 +1260,16 @@ async function apiCall(payload) {
     function goHome() {
       document.getElementById('screenWorkspace').classList.add('hidden');
       document.getElementById('screenEntry').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toEmbedVideoUrl(url) {
       if (!url) return '';
-      // YouTube watch or youtu.be links
       let m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       if (m) return `https://www.youtube.com/embed/${m[1]}`;
-      // Google Drive file link -> /preview
       m = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
       if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
       return url;
-    }
-
-    function showError(el, msg) {
-      el.textContent = toEnglishErrorMessage(msg);
-      el.classList.remove('hidden');
     }
 
     function escapeHtml(s) {
