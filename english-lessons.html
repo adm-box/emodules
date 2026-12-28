@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge Basic English Lessons &amp; Practice</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --gold: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-tx: #166534;
+      --bad-bg: #fee2e2;
+      --bad-tx: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .toolbar select {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      max-width: 100%;
+    }
+    .hero {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+    .hero h1 { margin: 4px 0 6px; font-size: 1.32rem; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+
+    /* Video area */
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px 14px;
+      margin-bottom: 14px;
+    }
+    .video-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+    .video-head a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .video-head a:hover { text-decoration: underline; }
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #0f172a;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .video-placeholder {
+      background: #eff6ff;
+      border: 1px dashed #93c5fd;
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+    }
+
+    /* Progress bar */
+    .prog-bar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .prog-label { font-size: 0.88rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .prog-track {
+      flex: 1;
+      min-width: 140px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.25s ease;
+    }
+    .prog-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .box h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--primary); }
+    .formula {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin: 10px 0;
+    }
+    .svg-wrap {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .mistake-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .col-bad, .col-ok { border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; }
+    .col-bad { background: var(--bad-bg); color: var(--bad-tx); border: 1px solid #fecaca; }
+    .col-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid #bbf7d0; }
+    .col-bad strong, .col-ok strong { display: block; margin-bottom: 4px; }
+
+    details.example {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    details.example summary { cursor: pointer; font-weight: 600; color: var(--primary); list-style: none; }
+    details.example summary::-webkit-details-marker { display: none; }
+    details.example summary::after { content: "  [Show notes]"; font-weight: 500; font-size: 0.85rem; color: var(--accent); }
+    details.example[open] summary::after { content: "  [Hide notes]"; }
+    .steps { margin: 8px 0 0; padding-left: 18px; font-size: 0.93rem; }
+    .steps li { margin-bottom: 4px; }
+
+    /* Interactive Tool 1: Word-Tile Builder */
+    .drill-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+    .drill-title { font-weight: 600; margin-bottom: 6px; font-size: 0.94rem; }
+    .drill-hint { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+    .drop-zone {
+      min-height: 46px;
+      background: #fff;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .drop-zone.has-tiles { border-style: solid; border-color: var(--accent); }
+    .end-mark {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      padding: 0 4px;
+      margin-left: auto;
+    }
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tile-btn {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .tile-btn:hover { background: #eff6ff; border-color: var(--accent); }
+    .tile-btn.placed { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tile-btn.used { opacity: 0.28; pointer-events: none; }
+
+    /* Interactive Tool 2: Fix-the-Sentence Input */
+    .fix-input {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 0.94rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .bad-sentence {
+      display: inline-block;
+      background: var(--bad-bg);
+      color: var(--bad-tx);
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sm {
+      padding: 6px 13px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-sm:hover { opacity: 0.92; }
+    .btn-sm.alt { background: #e2e8f0; color: var(--text); }
+
+    /* Interactive Tool 3: Quick Practice Check */
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .opt-btn {
+      padding: 7px 14px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+    }
+    .opt-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .opt-btn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .opt-btn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      padding: 7px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.right { background: var(--ok-bg); color: var(--ok-tx); }
+    .feedback.wrong { background: var(--bad-bg); color: var(--bad-tx); }
+
+    .takeaway {
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+    }
+    ul.clean { margin: 6px 0 0; padding-left: 18px; }
+    ul.clean li { margin-bottom: 4px; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="pickerBar" class="toolbar" style="display:none;">
+      <strong>Jump to Lesson:</strong>
+      <select id="lessonSelect" aria-label="Select English Lesson"></select>
+    </div>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    // Optional fallback map: paste YouTube URLs/IDs here OR pass ?lesson=1&v=URL from the Lessons sheet.
+    // Query parameter ?v=... always takes priority over this map.
+    const VIDEO_LINKS = {
+      1: '', 2: '', 3: '', 4: '', 5: '',
+      6: '', 7: '', 8: '', 9: '', 10: ''
+    };
+
+    const LESSONS = [
+      {
+        num: 1,
+        title: "What Makes a Complete Sentence? (Subject + Verb)",
+        goal: "Distinguish complete sentences from incomplete fragments and build basic sentences using a Subject and a Verb.",
+        formula: "Subject (who/what) + Verb (action/state) + Complete Thought = Complete Sentence",
+        concept: `<p>Every complete English sentence needs three elements:</p>
+          <ul class="clean">
+            <li><strong>Subject:</strong> who or what the sentence is about (person, place, thing, or idea).</li>
+            <li><strong>Verb:</strong> the action the subject does, or its state of being.</li>
+            <li><strong>Complete Thought:</strong> makes sense on its own, starts with a capital letter, and ends with <code>.</code>, <code>?</code>, or <code>!</code>.</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 600 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="15" width="160" height="64" rx="10" fill="#1e3a5f"/>
+          <text x="90" y="42" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">SUBJECT</text>
+          <text x="90" y="63" fill="#fff" font-size="12" text-anchor="middle">Who or what?</text>
+          <text x="188" y="54" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">+</text>
+          <rect x="206" y="15" width="160" height="64" rx="10" fill="#2563eb"/>
+          <text x="286" y="42" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">VERB</text>
+          <text x="286" y="63" fill="#dbeafe" font-size="12" text-anchor="middle">Action or state</text>
+          <text x="384" y="54" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">=</text>
+          <rect x="402" y="15" width="188" height="64" rx="10" fill="#166534"/>
+          <text x="496" y="42" fill="#bbf7d0" font-size="14" font-weight="700" text-anchor="middle">COMPLETE THOUGHT</text>
+          <text x="496" y="63" fill="#fff" font-size="12" text-anchor="middle">“Maria reads.”</text>
+        </svg>`,
+        examples: [
+          {
+            q: "Three types of fragments and how to fix them",
+            steps: [
+              "Missing subject: <em>Walked to the classroom.</em> → <strong>He</strong> walked to the classroom.",
+              "Missing verb: <em>The new student in the front row.</em> → The new student in the front row <strong>listens carefully</strong>.",
+              "Incomplete thought: <em>Because the exam started early.</em> → Because the exam started early, <strong>we arrived at seven o'clock</strong>."
+            ]
+          }
+        ],
+        bad: "Is very hot today.  /  The teacher explaining the lesson.",
+        ok: "<strong>It</strong> is very hot today.  /  The teacher <strong>is</strong> explaining the lesson.",
+        builders: [
+          {
+            prompt: "1. Build a complete weather sentence (use the dummy subject).",
+            hint: "Weather and time sentences need 'it' as the subject.",
+            pool: ["outside", "raining", "it", "is"],
+            endMark: ".",
+            accept: ["it is raining outside"],
+            model: "It is raining outside."
+          },
+          {
+            prompt: "2. Build a complete sentence with a helping verb + -ing.",
+            hint: "Pattern: Subject + is + -ing verb + Object.",
+            pool: ["lesson", "explaining", "the", "is", "teacher", "the"],
+            endMark: ".",
+            accept: ["the teacher is explaining the lesson"],
+            model: "The teacher is explaining the lesson."
+          }
+        ],
+        fixes: [
+          {
+            bad: "Is very hot today.",
+            hint: "Add the missing dummy subject for weather.",
+            accept: ["it is very hot today", "it's very hot today"],
+            model: "It is very hot today."
+          },
+          {
+            bad: "The teacher explaining the lesson.",
+            hint: "Add the missing helping verb before 'explaining'.",
+            accept: ["the teacher is explaining the lesson", "the teacher was explaining the lesson"],
+            model: "The teacher is explaining the lesson."
+          }
+        ],
+        checks: [
+          { q: "1. Complete or Fragment? \"Waiting outside the library.\"", opts: ["Complete sentence", "Fragment"], ans: 1, exp: "It is missing a subject and helping verb (e.g., They are waiting outside the library)." },
+          { q: "2. Complete or Fragment? \"The bell rang.\"", opts: ["Complete sentence", "Fragment"], ans: 0, exp: "Subject: The bell; Verb: rang; expresses a complete thought." },
+          { q: "3. Which fixes \"Is raining outside.\"?", opts: ["Raining outside is.", "It is raining outside.", "Outside raining."], ans: 1, exp: "Weather statements need the dummy subject 'It'." }
+        ],
+        takeaway: "Before putting a period, always ask: Who or what is this about? (Subject) and What happens or is true about them? (Verb)."
+      },
+      {
+        num: 2,
+        title: "Basic Sentence Word Order (Subject–Verb–Object)",
+        goal: "Arrange English statements in natural SVO order, put adjectives before nouns, and place location before time.",
+        formula: "Subject → Verb → Object → Place → Time  |  Adjective + Noun",
+        concept: `<p>Unlike Tagalog, where the verb often comes first, standard English statements stay steady with the <strong>Subject first</strong>, followed by the <strong>Verb</strong> and the <strong>Object</strong>.</p>
+          <ul class="clean">
+            <li><strong>Adjectives before nouns:</strong> <em>a blue notebook</em> (not <em>a notebook blue</em>).</li>
+            <li><strong>Place before Time:</strong> <em>at home</em> (Place) <em>every night</em> (Time).</li>
+            <li><strong>Keep Verb &amp; Object together:</strong> <em>I drink coffee every morning</em> (not <em>I drink every morning coffee</em>).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 600 84" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          ${[
+            {lbl:"SUBJECT", ex:"The students", x:8, w:108, c:"#1e3a5f", tc:"#fff"},
+            {lbl:"VERB", ex:"review", x:126, w:96, c:"#2563eb", tc:"#fff"},
+            {lbl:"OBJECT", ex:"their notes", x:232, w:106, c:"#0284c7", tc:"#fff"},
+            {lbl:"PLACE", ex:"in the library", x:348, w:118, c:"#d97706", tc:"#fff"},
+            {lbl:"TIME", ex:"every Friday", x:476, w:116, c:"#0f766e", tc:"#fff"}
+          ].map(b=>`
+            <rect x="${b.x}" y="12" width="${b.w}" height="60" rx="8" fill="${b.c}"/>
+            <text x="${b.x+b.w/2}" y="35" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">${b.lbl}</text>
+            <text x="${b.x+b.w/2}" y="57" fill="${b.tc}" font-size="12" font-weight="600" text-anchor="middle">${b.ex}</text>
+          `).join('')}
+        </svg>`,
+        examples: [
+          {
+            q: "Comparing Tagalog order vs. English SVO order",
+            steps: [
+              "Tagalog often starts with the verb: <em>Kumakain si Ana ng mansanas.</em>",
+              "English starts with the subject: <strong>Ana</strong> (S) <strong>eats</strong> (V) <strong>an apple</strong> (O)."
+            ]
+          }
+        ],
+        bad: "Submitted Marco the form.  /  a bag red  /  I drink every morning coffee.",
+        ok: "<strong>Marco submitted</strong> the form.  /  a <strong>red bag</strong>  /  I drink <strong>coffee</strong> every morning.",
+        builders: [
+          {
+            prompt: "1. Arrange these words into a natural statement.",
+            hint: "Order: Subject + Verb + Object + Time.",
+            pool: ["day", "English", "practices", "every", "Carlo"],
+            endMark: ".",
+            accept: ["carlo practices english every day", "every day carlo practices english"],
+            model: "Carlo practices English every day."
+          },
+          {
+            prompt: "2. Put Object, Place, and Time in standard order.",
+            hint: "Order: Subject + Verb + Object + Place + Time.",
+            pool: ["noon", "eat", "cafeteria", "we", "in", "lunch", "at", "the"],
+            endMark: ".",
+            accept: ["we eat lunch in the cafeteria at noon"],
+            model: "We eat lunch in the cafeteria at noon."
+          }
+        ],
+        fixes: [
+          {
+            bad: "She bought a bag red yesterday.",
+            hint: "Move the describing adjective directly before the noun.",
+            accept: ["she bought a red bag yesterday"],
+            model: "She bought a red bag yesterday."
+          },
+          {
+            bad: "Submitted Marco the form.",
+            hint: "Start the statement with the Subject, not the Verb.",
+            accept: ["marco submitted the form"],
+            model: "Marco submitted the form."
+          }
+        ],
+        checks: [
+          { q: "1. Arrange: every day / English / practices / Carlo", opts: ["Practices Carlo English every day.", "Carlo practices English every day.", "Carlo English practices every day."], ans: 1, exp: "Follow Subject → Verb → Object → Time." },
+          { q: "2. Fix: \"She bought a bag red yesterday.\"", opts: ["She bought a red bag yesterday.", "She red bought a bag yesterday.", "She bought yesterday a bag red."], ans: 0, exp: "Single adjectives come before the noun in English." },
+          { q: "3. Fix: \"We eat at noon lunch in the cafeteria.\"", opts: ["We eat lunch at noon in the cafeteria.", "We eat in the cafeteria lunch at noon.", "We eat lunch in the cafeteria at noon."], ans: 2, exp: "Keep Verb + Object together, then Place before Time." }
+        ],
+        takeaway: "Keep your English statements steady: Subject → Verb → Object → Place → Time, with adjectives directly in front of the noun."
+      },
+      {
+        num: 3,
+        title: "Using “Be” Verbs Correctly (Am, Is, Are)",
+        goal: "Match am, is, and are with the right subject and avoid mixing “be” verbs with plain base action verbs.",
+        formula: "I → am  |  He / She / It / Singular → is  |  You / We / They / Plural → are",
+        concept: `<p>The verb <strong>be</strong> links a subject to an <strong>identity</strong> (noun), a <strong>description</strong> (adjective), or a <strong>location</strong> (place). It does <em>not</em> go directly before a plain base action verb.</p>`,
+        svg: `<svg viewBox="0 0 580 112" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="166" height="84" rx="10" fill="#1e3a5f"/>
+          <text x="93" y="42" fill="#fbbf24" font-size="18" font-weight="700" text-anchor="middle">I → AM</text>
+          <text x="93" y="68" fill="#fff" font-size="12" text-anchor="middle">“I am a student.”</text>
+          <text x="93" y="86" fill="#cbd5e1" font-size="11" text-anchor="middle">(Identity)</text>
+          <rect x="196" y="14" width="188" height="84" rx="10" fill="#2563eb"/>
+          <text x="290" y="42" fill="#fef08a" font-size="16" font-weight="700" text-anchor="middle">HE / SHE / IT → IS</text>
+          <text x="290" y="68" fill="#fff" font-size="12" text-anchor="middle">“The library is upstairs.”</text>
+          <text x="290" y="86" fill="#dbeafe" font-size="11" text-anchor="middle">(Location)</text>
+          <rect x="404" y="14" width="166" height="84" rx="10" fill="#0f766e"/>
+          <text x="487" y="42" fill="#fde68a" font-size="16" font-weight="700" text-anchor="middle">YOU/WE/THEY → ARE</text>
+          <text x="487" y="68" fill="#fff" font-size="12" text-anchor="middle">“The notes are clear.”</text>
+          <text x="487" y="86" fill="#ccfbf1" font-size="11" text-anchor="middle">(Description)</text>
+        </svg>`,
+        examples: [
+          {
+            q: "When CAN you put am/is/are before an action verb?",
+            steps: [
+              "Only when the action verb ends in <strong>-ing</strong> for an action happening right now: <em>She <strong>is studying</strong> right now.</em>",
+              "For habits or facts, drop the “be” verb: <em>She <strong>lives</strong> in Quezon City</em> (not <em>is live</em>)."
+            ]
+          }
+        ],
+        bad: "She is live in Quezon City.  /  The lesson very easy.  /  You is my partner.",
+        ok: "She <strong>lives</strong> in Quezon City.  /  The lesson <strong>is</strong> very easy.  /  You <strong>are</strong> my partner.",
+        builders: [
+          {
+            prompt: "1. Build a location sentence using a 'be' verb.",
+            hint: "Singular noun 'library' takes 'is'.",
+            pool: ["floor", "on", "the", "library", "second", "is", "the"],
+            endMark: ".",
+            accept: ["the library is on the second floor"],
+            model: "The library is on the second floor."
+          },
+          {
+            prompt: "2. Build a sentence matching 'you' with the right 'be' verb.",
+            hint: "'You' always takes 'are', even for one person.",
+            pool: ["partner", "are", "study", "my", "you"],
+            endMark: ".",
+            accept: ["you are my study partner"],
+            model: "You are my study partner."
+          }
+        ],
+        fixes: [
+          {
+            bad: "He is work at the office every Monday.",
+            hint: "Remove 'is' and add the right ending to the simple present verb.",
+            accept: ["he works at the office every monday"],
+            model: "He works at the office every Monday."
+          },
+          {
+            bad: "I ready for the quiz.",
+            hint: "Add the missing 'be' verb before the adjective 'ready'.",
+            accept: ["i am ready for the quiz", "i'm ready for the quiz"],
+            model: "I am ready for the quiz."
+          }
+        ],
+        checks: [
+          { q: "1. The new modules ___ very helpful.", opts: ["am", "is", "are"], ans: 2, exp: "'Modules' is plural, so use 'are'." },
+          { q: "2. Fix: \"He is work at the office every Monday.\"", opts: ["He works at the office every Monday.", "He are work at the office every Monday.", "He work at the office every Monday."], ans: 0, exp: "Do not pair 'is' with a plain base action verb." },
+          { q: "3. Fix: \"I ready for the quiz.\"", opts: ["I is ready for the quiz.", "I am ready for the quiz.", "I be ready for the quiz."], ans: 1, exp: "Every adjective needs a 'be' verb; 'I' pairs with 'am'." }
+        ],
+        takeaway: "Use am / is / are to link a subject to a noun, adjective, or place—never before a plain base action verb."
+      },
+      {
+        num: 4,
+        title: "Simple Present Tense & Subject–Verb Agreement",
+        goal: "Use simple present verbs for daily habits and facts while matching singular and plural subjects correctly.",
+        formula: "I / You / We / They / Plural → Base Verb  |  He / She / It / Singular → Verb + -s / -es / -ies",
+        concept: `<p>Use Simple Present for <strong>daily habits</strong>, <strong>general truths</strong>, and <strong>fixed schedules</strong>. Notice the spelling rules for singular subjects (he / she / it):</p>
+          <ul class="clean">
+            <li>Most verbs: add <strong>-s</strong> (<em>read → reads</em>)</li>
+            <li>Ending in <strong>-ch, -sh, -s, -x, -o</strong>: add <strong>-es</strong> (<em>go → goes, watch → watches</em>)</li>
+            <li>Ending in <strong>consonant + y</strong>: change y to <strong>-ies</strong> (<em>study → studies</em>)</li>
+            <li>Irregular: <strong>have → has</strong></li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 98" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="12" y="12" width="268" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="146" y="38" fill="#1e3a8a" font-size="14" font-weight="700" text-anchor="middle">SINGULAR SUBJECT (1)</text>
+          <text x="146" y="62" fill="#1e3a5f" font-size="14" text-anchor="middle">The teacher <tspan font-weight="700" fill="#2563eb">explains</tspan> clearly.</text>
+          <text x="146" y="79" fill="#64748b" font-size="11" text-anchor="middle">→ Add -s / -es / -ies to verb</text>
+          <rect x="300" y="12" width="268" height="74" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="434" y="38" fill="#166534" font-size="14" font-weight="700" text-anchor="middle">PLURAL SUBJECT (2+)</text>
+          <text x="434" y="62" fill="#1e3a5f" font-size="14" text-anchor="middle">The <tspan font-weight="700" fill="#16a34a">teachers</tspan> explain clearly.</text>
+          <text x="434" y="79" fill="#64748b" font-size="11" text-anchor="middle">→ Keep base verb (no -s)</text>
+        </svg>`,
+        examples: [
+          {
+            q: "The 'Single S' trick & ignoring distracting words",
+            steps: [
+              "Usually either the noun ends in <strong>-s</strong> (<em>teachers explain</em>) OR the verb ends in <strong>-s</strong> (<em>teacher explains</em>)—not both.",
+              "In <em>The <strong>box</strong> of books <strong>is</strong> heavy</em>, ignore 'of books'—the true subject is singular <strong>box</strong>."
+            ]
+          }
+        ],
+        bad: "My brother work near here.  /  The teachers explains clearly.  /  The box of books are heavy.",
+        ok: "My brother <strong>works</strong> near here.  /  The teachers <strong>explain</strong> clearly.  /  The box of books <strong>is</strong> heavy.",
+        builders: [
+          {
+            prompt: "1. Build a sentence with a singular subject and '-es' verb.",
+            hint: "Remember: go → goes for he/she/it.",
+            pool: ["after", "library", "Liza", "the", "lunch", "goes", "to"],
+            endMark: ".",
+            accept: ["liza goes to the library after lunch"],
+            model: "Liza goes to the library after lunch."
+          },
+          {
+            prompt: "2. Build the sentence focusing on the TRUE subject ('box').",
+            hint: "'Box' is singular, even though 'of books' is next to it.",
+            pool: ["heavy", "of", "the", "is", "box", "books"],
+            endMark: ".",
+            accept: ["the box of books is heavy"],
+            model: "The box of books is heavy."
+          }
+        ],
+        fixes: [
+          {
+            bad: "My brother work near our house.",
+            hint: "'My brother' is one person (he). Adjust the verb.",
+            accept: ["my brother works near our house"],
+            model: "My brother works near our house."
+          },
+          {
+            bad: "The teachers explains the lesson clearly.",
+            hint: "'Teachers' is plural—remove the extra -s on the verb.",
+            accept: ["the teachers explain the lesson clearly"],
+            model: "The teachers explain the lesson clearly."
+          }
+        ],
+        checks: [
+          { q: "1. Liza (go / goes) to the library after lunch.", opts: ["go", "goes"], ans: 1, exp: "Singular subject 'Liza' adds -es to verbs ending in -o." },
+          { q: "2. The students (review / reviews) before the test.", opts: ["review", "reviews"], ans: 0, exp: "Plural subject 'students' takes the base verb with no -s." },
+          { q: "3. He (have / has) two notebooks.", opts: ["have", "has"], ans: 1, exp: "Irregular singular form: have → has." }
+        ],
+        takeaway: "Check who is doing the action: one person/thing (he/she/it) adds -s/-es/-ies; I/you/we/they/plural uses the base verb."
+      },
+      {
+        num: 5,
+        title: "Simple Past Tense (Regular & Common Irregular Verbs)",
+        goal: "Describe completed past actions using regular -ed verbs, high-frequency irregular verbs, and was/were.",
+        formula: "Regular: verb + -ed / -d / -ied  |  Irregular: change form (went, wrote, took)  |  Be: was / were",
+        concept: `<p>Time signals like <strong>yesterday, last night, last week, two days ago</strong> call for the Simple Past. Action verbs keep the <strong>exact same past form</strong> for every subject.</p>
+          <ul class="clean">
+            <li><strong>High-frequency irregulars:</strong> go→went, eat→ate, see→saw, write→wrote, take→took, make→made, have→had, come→came, give→gave.</li>
+            <li><strong>Past of “be”:</strong> I/He/She/It/Singular → <strong>was</strong>; You/We/They/Plural → <strong>were</strong>.</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 96" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <line x1="30" y1="62" x2="550" y2="62" stroke="#1e3a5f" stroke-width="3"/>
+          <polygon points="554,62 544,56 544,68" fill="#1e3a5f"/>
+          <circle cx="170" cy="62" r="9" fill="#d97706"/>
+          <rect x="64" y="14" width="212" height="32" rx="6" fill="#fef3c7" stroke="#d97706"/>
+          <text x="170" y="34" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">FINISHED PAST (yesterday, last week)</text>
+          <text x="170" y="84" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">studied · went · wrote · took · was/were</text>
+          <circle cx="420" cy="62" r="7" fill="#2563eb"/>
+          <text x="420" y="42" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">NOW</text>
+        </svg>`,
+        examples: [
+          {
+            q: "Regular spelling patterns for -ed",
+            steps: [
+              "Most verbs add <strong>-ed</strong>: <em>walk → walked, finish → finished</em>.",
+              "Ending in <strong>-e</strong>, add <strong>-d</strong>: <em>decide → decided</em>.",
+              "Ending in <strong>consonant + y</strong>, change to <strong>-ied</strong>: <em>study → studied</em>."
+            ]
+          }
+        ],
+        bad: "She goed to class.  /  He writed the answer.  /  I submit my assignment yesterday.",
+        ok: "She <strong>went</strong> to class.  /  He <strong>wrote</strong> the answer.  /  I <strong>submitted</strong> my assignment yesterday.",
+        builders: [
+          {
+            prompt: "1. Build a past-tense sentence using the irregular verb 'wrote'.",
+            hint: "Place the time phrase 'last night' at the end.",
+            pool: ["night", "short", "wrote", "a", "she", "last", "essay"],
+            endMark: ".",
+            accept: ["she wrote a short essay last night"],
+            model: "She wrote a short essay last night."
+          },
+          {
+            prompt: "2. Build a past-tense sentence using 'took'.",
+            hint: "Subject + irregular past verb + Object + Time.",
+            pool: ["Monday", "took", "exam", "they", "the", "last"],
+            endMark: ".",
+            accept: ["they took the exam last monday"],
+            model: "They took the exam last Monday."
+          }
+        ],
+        fixes: [
+          {
+            bad: "She goed to class yesterday.",
+            hint: "'Go' is irregular—never add -ed.",
+            accept: ["she went to class yesterday"],
+            model: "She went to class yesterday."
+          },
+          {
+            bad: "I submit my assignment yesterday.",
+            hint: "Notice 'yesterday'—shift 'submit' to simple past (double the t + ed).",
+            accept: ["i submitted my assignment yesterday"],
+            model: "I submitted my assignment yesterday."
+          }
+        ],
+        checks: [
+          { q: "1. They (take) the exam last Monday.", opts: ["taked", "took", "takes"], ans: 1, exp: "The irregular past form of 'take' is 'took'." },
+          { q: "2. Ana (study) for two hours last night.", opts: ["studyed", "studies", "studied"], ans: 2, exp: "Consonant + y changes to -ied: studied." },
+          { q: "3. We (was / were) happy with our scores.", opts: ["was", "were"], ans: 1, exp: "'We' is plural, so use 'were'." }
+        ],
+        takeaway: "Whenever a sentence points to a finished time in the past, shift the verb to -ed, its irregular past form, or was/were."
+      },
+      {
+        num: 6,
+        title: "Making Negative Sentences (Don’t, Doesn’t, Didn’t, Isn’t)",
+        goal: "Form accurate negative statements in present and past tense without double-marking the main verb.",
+        formula: "Be Verb + not   |   do not (don't) / does not (doesn't) / did not (didn't) + BASE VERB",
+        concept: `<p>Use the <strong>One-Change Rule</strong>: once <em>doesn't</em> carries the singular <strong>-s</strong> or <em>didn't</em> carries the <strong>past tense</strong>, the main action verb MUST reset to its plain base form.</p>`,
+        svg: `<svg viewBox="0 0 580 102" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="12" y="14" width="224" height="74" rx="10" fill="#1e3a5f"/>
+          <text x="124" y="38" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle">WITH “BE” VERBS</text>
+          <text x="124" y="60" fill="#fff" font-size="13" text-anchor="middle">am / is / are / was / were + NOT</text>
+          <text x="124" y="78" fill="#cbd5e1" font-size="11" text-anchor="middle">“She is not (isn't) late.”</text>
+          <rect x="256" y="14" width="312" height="74" rx="10" fill="#2563eb"/>
+          <text x="412" y="38" fill="#fef08a" font-size="13" font-weight="700" text-anchor="middle">WITH ACTION VERBS (ONE-CHANGE RULE)</text>
+          <text x="412" y="60" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">don't / doesn't / didn't + BASE VERB</text>
+          <text x="412" y="78" fill="#dbeafe" font-size="11" text-anchor="middle">“She didn't go.” (NOT didn't went!)</text>
+        </svg>`,
+        examples: [
+          {
+            q: "Seeing the One-Change Rule in action",
+            steps: [
+              "He <strong>doesn't like</strong> math. (NOT <em>doesn't likes</em>)",
+              "She <strong>didn't go</strong> to school. (NOT <em>didn't went</em>)",
+              "We <strong>didn't finish</strong> early. (NOT <em>didn't finished</em>)"
+            ]
+          }
+        ],
+        bad: "I no understand.  /  He is not live here.  /  They didn't saw the email.",
+        ok: "I <strong>do not</strong> understand.  /  He <strong>does not</strong> live here.  /  They <strong>didn't see</strong> the email.",
+        builders: [
+          {
+            prompt: "1. Build a present-tense negative sentence about coffee.",
+            hint: "'He' uses 'does not' + base verb.",
+            pool: ["coffee", "does", "like", "not", "he"],
+            endMark: ".",
+            accept: ["he does not like coffee"],
+            model: "He does not like coffee."
+          },
+          {
+            prompt: "2. Build a past-tense negative sentence.",
+            hint: "Use 'did not' + base verb 'go'.",
+            pool: ["school", "go", "she", "to", "not", "did"],
+            endMark: ".",
+            accept: ["she did not go to school"],
+            model: "She did not go to school."
+          }
+        ],
+        fixes: [
+          {
+            bad: "They didn't saw the email.",
+            hint: "Reset 'saw' back to its base form after didn't (either didn't or did not works).",
+            accept: ["they didn't see the email", "they did not see the email"],
+            model: "They didn't see the email."
+          },
+          {
+            bad: "Paolo doesn't plays basketball.",
+            hint: "Drop the -s on 'plays' because doesn't already carries it.",
+            accept: ["paolo doesn't play basketball", "paolo does not play basketball"],
+            model: "Paolo doesn't play basketball."
+          }
+        ],
+        checks: [
+          { q: "1. Negative of \"Paolo plays basketball.\"", opts: ["Paolo doesn't plays basketball.", "Paolo doesn't play basketball.", "Paolo is not play basketball."], ans: 1, exp: "After doesn't, reset the main verb to 'play'." },
+          { q: "2. Fix: \"They didn't saw the email.\"", opts: ["They didn't see the email.", "They didn't seen the email.", "They not saw the email."], ans: 0, exp: "After didn't, always use the base verb 'see'." },
+          { q: "3. Fix: \"The room not is open.\"", opts: ["The room doesn't open.", "The room is not open.", "The room no is open."], ans: 1, exp: "Place 'not' directly after the 'be' verb 'is'." }
+        ],
+        takeaway: "For “be” verbs, add not after am/is/are/was/were. For action verbs, use don't/doesn't/didn't and reset the verb to base form."
+      },
+      {
+        num: 7,
+        title: "Forming Yes/No Questions with “Be” Verbs",
+        goal: "Flip am, is, are, was, or were in front of the subject to form clean Yes/No questions and short answers.",
+        formula: "Statement: Subject + Be  →  Question: Be Verb + Subject + Rest ?",
+        concept: `<p>When a sentence uses <strong>am, is, are, was, or were</strong>, never add <em>do</em> or <em>does</em>. Simply swap the “be” verb to the front! Also avoid contractions in positive short answers (say <strong>Yes, I am</strong>, never <em>Yes, I'm</em>).</p>`,
+        svg: `<svg viewBox="0 0 560 98" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="20" y="20" width="110" height="46" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="75" y="49" fill="#1e3a8a" font-size="16" font-weight="700" text-anchor="middle">You</text>
+          <rect x="142" y="20" width="100" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="192" y="49" fill="#92400e" font-size="16" font-weight="700" text-anchor="middle">are</text>
+          <text x="276" y="49" fill="#1e3a5f" font-size="15" font-weight="600" text-anchor="middle">ready.</text>
+          <text x="322" y="49" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">→</text>
+          <rect x="344" y="20" width="90" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="389" y="49" fill="#92400e" font-size="16" font-weight="700" text-anchor="middle">Are</text>
+          <rect x="444" y="20" width="84" height="46" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="486" y="49" fill="#1e3a8a" font-size="16" font-weight="700" text-anchor="middle">you</text>
+          <text x="436" y="86" fill="#166534" font-size="12" font-weight="700" text-anchor="middle">Just swap them! Add “ready?”</text>
+          <text x="134" y="86" fill="#64748b" font-size="12" text-anchor="middle">Statement</text>
+        </svg>`,
+        examples: [
+          {
+            q: "Clean positive & negative short answers",
+            steps: [
+              "<em>Are you a new student?</em> → <strong>Yes, I am.</strong> / <strong>No, I'm not.</strong>",
+              "<em>Is the library open?</em> → <strong>Yes, it is.</strong> / <strong>No, it isn't.</strong>",
+              "<em>Were the instructions clear?</em> → <strong>Yes, they were.</strong> / <strong>No, they weren't.</strong>"
+            ]
+          }
+        ],
+        bad: "Do you are ready?  /  You are ready? (in writing)  /  Yes, I'm.",
+        ok: "<strong>Are you</strong> ready?  /  <strong>Yes, I am.</strong>",
+        builders: [
+          {
+            prompt: "1. Turn this into a question: \"The classroom is on the third floor.\"",
+            hint: "Move 'is' to the very front.",
+            pool: ["third", "on", "the", "classroom", "is", "the", "floor"],
+            endMark: "?",
+            accept: ["is the classroom on the third floor"],
+            model: "Is the classroom on the third floor?"
+          },
+          {
+            prompt: "2. Turn this into a question: \"They were late for the seminar.\"",
+            hint: "Move 'were' before 'they'.",
+            pool: ["seminar", "they", "for", "were", "the", "late"],
+            endMark: "?",
+            accept: ["were they late for the seminar"],
+            model: "Were they late for the seminar?"
+          }
+        ],
+        fixes: [
+          {
+            bad: "Do you are a freshman?",
+            hint: "Remove 'Do' and just swap 'are' before 'you'.",
+            accept: ["are you a freshman"],
+            model: "Are you a freshman?"
+          },
+          {
+            bad: "She is your classmate?",
+            hint: "Swap the subject and the 'be' verb for written English.",
+            accept: ["is she your classmate"],
+            model: "Is she your classmate?"
+          }
+        ],
+        checks: [
+          { q: "1. Question form of \"The classroom is on the third floor.\"", opts: ["Does the classroom is on the third floor?", "Is the classroom on the third floor?", "The classroom is on the third floor?"], ans: 1, exp: "Move 'is' directly in front of 'the classroom'." },
+          { q: "2. Question form of \"They were late for the seminar.\"", opts: ["Did they were late for the seminar?", "Was they late for the seminar?", "Were they late for the seminar?"], ans: 2, exp: "Swap 'were' before 'they'—no 'did' needed." },
+          { q: "3. Fix: \"Do you are a freshman?\"", opts: ["Are you a freshman?", "Do you be a freshman?", "Is you a freshman?"], ans: 0, exp: "Never combine 'do' with am/is/are." }
+        ],
+        takeaway: "With am, is, are, was, or were, just flip the “be” verb in front of the subject—no do or does needed."
+      },
+      {
+        num: 8,
+        title: "Forming Yes/No Questions with Do, Does, and Did",
+        goal: "Form present and past Yes/No questions for action verbs using Do, Does, or Did + Base Verb.",
+        formula: "Do / Does / Did + Subject + BASE VERB + Rest ?",
+        concept: `<p>Action verbs cannot jump to the front on their own. Put <strong>Do</strong> (I/you/we/they/plural), <strong>Does</strong> (he/she/it/singular), or <strong>Did</strong> (past, all subjects) at the front, and keep the main verb in its plain <strong>base form</strong>.</p>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="12" y="16" width="166" height="62" rx="10" fill="#d97706"/>
+          <text x="95" y="42" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">DO / DOES / DID</text>
+          <text x="95" y="62" fill="#fef3c7" font-size="11" text-anchor="middle">Carries tense / -s</text>
+          <text x="194" y="53" fill="#2563eb" font-size="20" font-weight="700" text-anchor="middle">+</text>
+          <rect x="210" y="16" width="120" height="62" rx="10" fill="#1e3a5f"/>
+          <text x="270" y="42" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">SUBJECT</text>
+          <text x="270" y="62" fill="#cbd5e1" font-size="11" text-anchor="middle">Maria / they</text>
+          <text x="346" y="53" fill="#2563eb" font-size="20" font-weight="700" text-anchor="middle">+</text>
+          <rect x="362" y="16" width="206" height="62" rx="10" fill="#166534"/>
+          <text x="465" y="42" fill="#bbf7d0" font-size="14" font-weight="700" text-anchor="middle">BASE VERB ... ?</text>
+          <text x="465" y="62" fill="#fff" font-size="11" text-anchor="middle">live / submit / finish</text>
+        </svg>`,
+        examples: [
+          {
+            q: "Matching short answers",
+            steps: [
+              "<em>Do you have a pen?</em> → <strong>Yes, I do.</strong> / <strong>No, I don't.</strong>",
+              "<em>Does he study here?</em> → <strong>Yes, he does.</strong> / <strong>No, he doesn't.</strong>",
+              "<em>Did she pass the quiz?</em> → <strong>Yes, she did.</strong> / <strong>No, she didn't.</strong>"
+            ]
+          }
+        ],
+        bad: "Does she works here?  /  Did they went home?  /  Did you received my message?",
+        ok: "Does she <strong>work</strong> here?  /  Did they <strong>go</strong> home?  /  Did you <strong>receive</strong> my message?",
+        builders: [
+          {
+            prompt: "1. Ask if Maria lives in Quezon City.",
+            hint: "'Does' + Subject + Base Verb 'live'.",
+            pool: ["live", "in", "does", "Quezon City", "Maria"],
+            endMark: "?",
+            accept: ["does maria live in quezon city"],
+            model: "Does Maria live in Quezon City?"
+          },
+          {
+            prompt: "2. Ask in the past tense if Marco submitted his form yesterday.",
+            hint: "'Did' + Subject + Base Verb 'submit'.",
+            pool: ["form", "did", "yesterday", "his", "Marco", "submit"],
+            endMark: "?",
+            accept: ["did marco submit his form yesterday"],
+            model: "Did Marco submit his form yesterday?"
+          }
+        ],
+        fixes: [
+          {
+            bad: "Did you finished the reading?",
+            hint: "Reset 'finished' to base form after 'Did'.",
+            accept: ["did you finish the reading"],
+            model: "Did you finish the reading?"
+          },
+          {
+            bad: "Does she works here?",
+            hint: "Remove -s from 'works' because 'Does' already carries it.",
+            accept: ["does she work here"],
+            model: "Does she work here?"
+          }
+        ],
+        checks: [
+          { q: "1. ___ your brother play guitar?", opts: ["Do", "Does", "Is"], ans: 1, exp: "'Your brother' is singular (he), and 'play' is an action verb → Does." },
+          { q: "2. Fix: \"Did you finished the reading?\"", opts: ["Did you finish the reading?", "Do you finished the reading?", "Were you finish the reading?"], ans: 0, exp: "Always use base verb 'finish' after 'Did'." },
+          { q: "3. Question form of \"They study in the afternoon.\"", opts: ["Are they study in the afternoon?", "Does they study in the afternoon?", "Do they study in the afternoon?"], ans: 2, exp: "Plural 'they' + action verb uses 'Do'." }
+        ],
+        takeaway: "Put Do, Does, or Did before the subject for action-verb questions, and keep the main verb in its plain base form."
+      },
+      {
+        num: 9,
+        title: "Forming Wh- Questions (Who, What, Where, When, Why, How)",
+        goal: "Ask accurate information questions using Wh- words paired with the right helper or inverted “be” verb.",
+        formula: "Wh- + do/does/did + Subject + Base Verb ?   |   Wh- + am/is/are/was/were + Subject ?",
+        concept: `<p>Match each question word to what you want to know: <strong>Who</strong> (person), <strong>What</strong> (thing/action), <strong>Where</strong> (place), <strong>When</strong> (time/date), <strong>Why</strong> (reason), <strong>How</strong> (method/condition/amount). Exception: when <em>Who</em> or <em>What</em> IS the subject, skip do/does/did (<em>Who wrote this note?</em>).</p>`,
+        svg: `<svg viewBox="0 0 580 100" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="560" height="32" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="290" y="35" fill="#1e3a8a" font-size="13" font-weight="700" text-anchor="middle">Action:  Wh- Word  +  do / does / did  +  Subject  +  Base Verb ?   (“Where do you live?”)</text>
+          <rect x="10" y="54" width="560" height="32" rx="7" fill="#fef3c7" stroke="#d97706"/>
+          <text x="290" y="75" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">Be Verb:  Wh- Word  +  am / is / are / was / were  +  Subject ?   (“Where is the library?”)</text>
+        </svg>`,
+        examples: [
+          {
+            q: "Subject-question exception with Who / What",
+            steps: [
+              "When <strong>Who</strong> or <strong>What</strong> IS doing the action, do NOT add do/does/did.",
+              "Correct: <strong>Who wrote</strong> this note?  /  <strong>What happened</strong> yesterday?"
+            ]
+          }
+        ],
+        bad: "Where you live?  /  Where the library is?  /  When did the exam started?",
+        ok: "Where <strong>do</strong> you live?  /  Where <strong>is</strong> the library?  /  When did the exam <strong>start</strong>?",
+        builders: [
+          {
+            prompt: "1. Ask what time the class starts.",
+            hint: "Pattern: What time + does + Subject + Base Verb.",
+            pool: ["start", "class", "what", "does", "the", "time"],
+            endMark: "?",
+            accept: ["what time does the class start"],
+            model: "What time does the class start?"
+          },
+          {
+            prompt: "2. Ask in the past tense why she left early.",
+            hint: "Pattern: Why + did + Subject + Base Verb.",
+            pool: ["early", "she", "did", "leave", "why"],
+            endMark: "?",
+            accept: ["why did she leave early"],
+            model: "Why did she leave early?"
+          }
+        ],
+        fixes: [
+          {
+            bad: "Where you live?",
+            hint: "Add the missing helping verb for 'you' + action verb.",
+            accept: ["where do you live"],
+            model: "Where do you live?"
+          },
+          {
+            bad: "Why the office is closed?",
+            hint: "Invert the 'be' verb directly after 'Why'.",
+            accept: ["why is the office closed"],
+            model: "Why is the office closed?"
+          }
+        ],
+        checks: [
+          { q: "1. Fix: \"Where you go after class?\"", opts: ["Where do you go after class?", "Where are you go after class?", "Where does you go after class?"], ans: 0, exp: "Add 'do' before 'you' with the action verb 'go'." },
+          { q: "2. Fix: \"What does she wants to read?\"", opts: ["What do she want to read?", "What does she want to read?", "What she wants to read?"], ans: 1, exp: "Reset 'wants' to base verb 'want' after 'does'." },
+          { q: "3. Fix: \"Why the office is closed?\"", opts: ["Why does the office is closed?", "Why is the office closed?", "Why the office closed?"], ans: 1, exp: "Place 'is' right after 'Why' and before 'the office'." }
+        ],
+        takeaway: "Lock in the pattern: Wh- + helper (do/does/did) + Subject + Base Verb, or Wh- + Be Verb + Subject."
+      },
+      {
+        num: 10,
+        title: "Connecting Ideas Clearly (And, But, Because, So)",
+        goal: "Combine short sentences smoothly using and, but, because, and so without creating run-ons or double connectors.",
+        formula: "AND (add)  |  BUT (contrast)  |  BECAUSE (reason)  |  SO (result)",
+        concept: `<p>Place a <strong>comma</strong> before <em>and, but, or so</em> when joining two complete sentences. Usually no comma is needed before a mid-sentence <em>because</em>—and never use <strong>because</strong> and <strong>so</strong> together in the same sentence.</p>`,
+        svg: `<svg viewBox="0 0 580 86" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          ${[
+            {w:"AND", d:"Adds similar idea", x:8, c:"#1e3a5f"},
+            {w:"BUT", d:"Shows contrast", x:152, c:"#d97706"},
+            {w:"BECAUSE", d:"Gives the reason", x:296, c:"#2563eb"},
+            {w:"SO", d:"Shows the result", x:440, c:"#0f766e"}
+          ].map(b=>`
+            <rect x="${b.x}" y="12" width="132" height="62" rx="10" fill="${b.c}"/>
+            <text x="${b.x+66}" y="38" fill="#fef08a" font-size="15" font-weight="700" text-anchor="middle">${b.w}</text>
+            <text x="${b.x+66}" y="58" fill="#fff" font-size="11.5" text-anchor="middle">${b.d}</text>
+          `).join('')}
+        </svg>`,
+        examples: [
+          {
+            q: "Punctuation & fixing comma splices",
+            steps: [
+              "Comma before <em>so / but / and</em>: <em>Marco finished Lesson 9<strong>, so</strong> he started Lesson 10.</em>",
+              "No comma mid-sentence <em>because</em>: <em>He started Lesson 10 <strong>because</strong> he finished Lesson 9.</em>",
+              "Run-on fix: <em>I finished the module, I felt proud.</em> → <em>I finished the module<strong>, and</strong> I felt proud.</em>"
+            ]
+          }
+        ],
+        bad: "Because I was tired, so I went to sleep early.  /  I studied hard, because I got a high score.",
+        ok: "<strong>Because</strong> I was tired, I went to sleep early.  /  I studied hard, <strong>so</strong> I got a high score.",
+        builders: [
+          {
+            prompt: "1. Connect the cause and result using 'so'.",
+            hint: "Start with what happened first (the rain).",
+            pool: ["stayed", "so", "rained", "inside", "heavily", "we", "it"],
+            endMark: ".",
+            accept: ["it rained heavily so we stayed inside"],
+            model: "It rained heavily, so we stayed inside."
+          },
+          {
+            prompt: "2. Connect the outcome and reason using 'because'.",
+            hint: "Result first → 'because' → reason.",
+            pool: ["every", "she", "because", "lesson", "reviewed", "passed", "she"],
+            endMark: ".",
+            accept: ["she passed because she reviewed every lesson"],
+            model: "She passed because she reviewed every lesson."
+          }
+        ],
+        fixes: [
+          {
+            bad: "Because I was tired, so I went to sleep early.",
+            hint: "Pick ONLY ONE connector—either 'because' OR 'so', never both.",
+            accept: [
+              "because i was tired i went to sleep early",
+              "i went to sleep early because i was tired",
+              "i was tired so i went to sleep early"
+            ],
+            model: "Because I was tired, I went to sleep early. (OR: I was tired, so I went to sleep early.)"
+          },
+          {
+            bad: "I studied hard, because I got a high score.",
+            hint: "Swap 'because' for 'so' to show the result (or rearrange with 'because').",
+            accept: [
+              "i studied hard so i got a high score",
+              "because i studied hard i got a high score",
+              "i got a high score because i studied hard"
+            ],
+            model: "I studied hard, so I got a high score."
+          }
+        ],
+        checks: [
+          { q: "1. She wanted to attend, ___ she had a fever.", opts: ["and", "but", "so"], ans: 1, exp: "Shows contrast between wanting to go and being sick." },
+          { q: "2. The bus was late, ___ I arrived ten minutes after the bell.", opts: ["because", "but", "so"], ans: 2, exp: "Shows the result of the late bus." },
+          { q: "3. Fix: \"Because the lesson was clear, so everyone understood it.\"", opts: ["Because the lesson was clear, everyone understood it.", "The lesson was clear because everyone understood it.", "The lesson was clear, because so everyone understood it."], ans: 0, exp: "Never use 'because' and 'so' together in the same sentence." }
+        ],
+        takeaway: "Use and to add, but to contrast, because to explain why, and so to show the result—never combine because and so in one sentence."
+      }
+    ];
+
+    /* ==================== HELPERS ==================== */
+    function norm(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[.,!?;:"()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+
+    function parseVideoUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s || /PASTE_YOUTUBE|PASTE_VIDEO/i.test(s)) return null;
+      // Direct 11-char YouTube ID
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) {
+        return { embed: `https://www.youtube.com/embed/${s}?rel=0`, watch: `https://www.youtube.com/watch?v=${s}`, type: 'YouTube' };
+      }
+      // YouTube URLs
+      const yt = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (yt) {
+        return { embed: `https://www.youtube.com/embed/${yt[1]}?rel=0`, watch: `https://www.youtube.com/watch?v=${yt[1]}`, type: 'YouTube' };
+      }
+      // Google Drive video link
+      const gd = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (gd) {
+        return { embed: `https://drive.google.com/file/d/${gd[1]}/preview`, watch: s, type: 'Google Drive' };
+      }
+      return null;
+    }
+
+    /* ==================== STATE ==================== */
+    let currentLessonNum = 1;
+    let builderPlaced = {};  // key "bi" -> [poolIdx, ...]
+    let solvedKeys = new Set();
+    let totalTasks = 0;
+
+    function updateProgress() {
+      const done = solvedKeys.size;
+      const pct = totalTasks ? Math.round((done / totalTasks) * 100) : 0;
+      const fill = document.getElementById('progFill');
+      const cnt = document.getElementById('progCount');
+      if (fill) fill.style.width = `${pct}%`;
+      if (cnt) cnt.textContent = done === totalTasks
+        ? `${done} / ${totalTasks} done — Ready for Next Lesson!`
+        : `${done} / ${totalTasks} completed`;
+    }
+
+    function renderLesson(num, videoParam) {
+      currentLessonNum = num;
+      const L = LESSONS.find(x => x.num === num) || LESSONS[0];
+      builderPlaced = {};
+      solvedKeys = new Set();
+      totalTasks = L.builders.length + L.fixes.length + L.checks.length;
+
+      const rawVid = (videoParam !== undefined && videoParam !== '') ? videoParam : (VIDEO_LINKS[L.num] || '');
+      const vid = parseVideoUrl(rawVid);
+
+      const videoHtml = vid
+        ? `<div class="video-card">
+             <div class="video-head">
+               <strong>Lesson ${L.num} Video (${vid.type})</strong>
+               <a href="${escapeHtml(vid.watch)}" target="_blank" rel="noopener noreferrer">Open Video in New Tab ↗</a>
+             </div>
+             <div class="video-wrap">
+               <iframe src="${escapeHtml(vid.embed)}" title="${escapeHtml(L.title)}"
+                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+             </div>
+           </div>`
+        : `<div class="video-card">
+             <div class="video-placeholder">
+               <strong>Video Lesson Slot Ready:</strong> When this lesson's YouTube link is added to the <em>Lessons</em> sheet (or <code>VIDEO_LINKS[${L.num}]</code>), the video will appear right here above the interactive practice tools. Use the visual guide and exercises below to learn and practice now.
+             </div>
+           </div>`;
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <span class="badge">ENGLISH LESSON ${L.num} OF 10</span>
+          <h1>${escapeHtml(L.title)}</h1>
+          <p><strong>Goal:</strong> ${escapeHtml(L.goal)}</p>
+        </div>
+
+        ${videoHtml}
+
+        <div class="prog-bar-card">
+          <span class="prog-label">Practice Progress</span>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <span class="prog-count" id="progCount">0 / ${totalTasks} completed</span>
+        </div>
+
+        <div class="box">
+          <h2>Core Formula &amp; Visual Guide</h2>
+          ${L.concept}
+          <div class="formula">${escapeHtml(L.formula)}</div>
+          <div class="svg-wrap">${L.svg}</div>
+          ${L.examples.map(ex => `
+            <details class="example">
+              <summary>${escapeHtml(ex.q)}</summary>
+              <ol class="steps">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            </details>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2>Common Mistakes to Avoid</h2>
+          <div class="mistake-grid">
+            <div class="col-bad"><strong>✗ Avoid This</strong>${L.bad}</div>
+            <div class="col-ok"><strong>✓ Do This Instead</strong>${L.ok}</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 1</span>Sentence Builder (Tap Tiles in Order)</h2>
+          <p style="margin:0 0 10px; font-size:0.89rem; color:var(--muted);">
+            Tap the word tiles below to build the sentence or question. Tap a dark blue placed tile to move it back.
+          </p>
+          ${L.builders.map((b, bi) => `
+            <div class="drill-card">
+              <div class="drill-title">${escapeHtml(b.prompt)}</div>
+              <div class="drill-hint">Hint: ${escapeHtml(b.hint)}</div>
+              <div class="drop-zone" id="dz_${bi}"><span class="end-mark">${b.endMark}</span></div>
+              <div class="tile-bank" id="tb_${bi}"></div>
+              <div class="action-row">
+                <button class="btn-sm" onclick="checkBuilder(${bi})">Check Sentence</button>
+                <button class="btn-sm alt" onclick="resetBuilder(${bi})">Reset</button>
+                <button class="btn-sm alt" onclick="revealBuilder(${bi})">Show Answer</button>
+              </div>
+              <div class="feedback" id="bfb_${bi}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 2</span>Fix the Mistake (Type the Correct Sentence)</h2>
+          ${L.fixes.map((f, fi) => `
+            <div class="drill-card">
+              <div class="bad-sentence">✗ ${escapeHtml(f.bad)}</div>
+              <div class="drill-hint">Hint: ${escapeHtml(f.hint)}</div>
+              <input type="text" class="fix-input" id="fin_${fi}" placeholder="Type the corrected sentence here..." autocomplete="off" />
+              <div class="action-row">
+                <button class="btn-sm" onclick="checkFix(${fi})">Check Correction</button>
+                <button class="btn-sm alt" onclick="revealFix(${fi})">Show Answer</button>
+              </div>
+              <div class="feedback" id="ffb_${fi}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 3</span>Quick Practice Check</h2>
+          ${L.checks.map((c, qi) => `
+            <div class="drill-card" id="cq_${qi}">
+              <div class="drill-title">${escapeHtml(c.q)}</div>
+              <div class="opts">
+                ${c.opts.map((opt, oi) => `
+                  <button class="opt-btn" onclick="gradeCheck(${qi}, ${oi}, this)">${escapeHtml(opt)}</button>
+                `).join('')}
+              </div>
+              <div class="feedback" id="cfb_${qi}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="takeaway"><strong>Key Takeaway:</strong> ${escapeHtml(L.takeaway)}</div>
+      `;
+
+      L.builders.forEach((_, bi) => {
+        builderPlaced[bi] = [];
+        drawBuilder(bi);
+      });
+      updateProgress();
+    }
+
+    /* ==================== TOOL 1: BUILDER ==================== */
+    function drawBuilder(bi) {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const b = L.builders[bi];
+      const placed = builderPlaced[bi] || [];
+
+      const dz = document.getElementById(`dz_${bi}`);
+      dz.classList.toggle('has-tiles', placed.length > 0);
+      dz.innerHTML =
+        placed.map((pIdx, pos) =>
+          `<button class="tile-btn placed" onclick="removeTile(${bi}, ${pos})" title="Tap to remove">${escapeHtml(b.pool[pIdx])}</button>`
+        ).join('') +
+        `<span class="end-mark">${b.endMark}</span>`;
+
+      const tb = document.getElementById(`tb_${bi}`);
+      tb.innerHTML = b.pool.map((word, pIdx) => {
+        const used = placed.includes(pIdx);
+        return `<button class="tile-btn ${used ? 'used' : ''}" onclick="placeTile(${bi}, ${pIdx})">${escapeHtml(word)}</button>`;
+      }).join('');
+    }
+
+    function placeTile(bi, pIdx) {
+      if (!builderPlaced[bi].includes(pIdx)) {
+        builderPlaced[bi].push(pIdx);
+        drawBuilder(bi);
+      }
+    }
+
+    function removeTile(bi, pos) {
+      builderPlaced[bi].splice(pos, 1);
+      drawBuilder(bi);
+    }
+
+    function resetBuilder(bi) {
+      builderPlaced[bi] = [];
+      const fb = document.getElementById(`bfb_${bi}`);
+      fb.className = 'feedback';
+      drawBuilder(bi);
+    }
+
+    function checkBuilder(bi) {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const b = L.builders[bi];
+      const fb = document.getElementById(`bfb_${bi}`);
+      const placed = builderPlaced[bi] || [];
+      if (placed.length === 0) {
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Tap the word tiles first to build your sentence.';
+        return;
+      }
+      const attempt = norm(placed.map(i => b.pool[i]).join(' '));
+      const matched = b.accept.some(a => norm(a) === attempt);
+      if (matched) {
+        fb.className = 'feedback show right';
+        fb.textContent = `Correct! Model sentence: "${b.model}"`;
+        solvedKeys.add(`b_${bi}`);
+        updateProgress();
+      } else {
+        fb.className = 'feedback show wrong';
+        fb.textContent = `Not quite yet (${placed.length}/${b.pool.length} tiles placed). Hint: ${b.hint}`;
+      }
+    }
+
+    function revealBuilder(bi) {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const b = L.builders[bi];
+      const fb = document.getElementById(`bfb_${bi}`);
+      fb.className = 'feedback show right';
+      fb.textContent = `Model answer: "${b.model}"`;
+    }
+
+    /* ==================== TOOL 2: FIX THE MISTAKE ==================== */
+    function checkFix(fi) {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const f = L.fixes[fi];
+      const input = document.getElementById(`fin_${fi}`).value;
+      const fb = document.getElementById(`ffb_${fi}`);
+      const attempt = norm(input);
+      if (!attempt) {
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Type your corrected sentence in the box first.';
+        return;
+      }
+      if (f.accept.some(a => norm(a) === attempt)) {
+        fb.className = 'feedback show right';
+        fb.textContent = `Correct! "${f.model}"`;
+        solvedKeys.add(`f_${fi}`);
+        updateProgress();
+      } else {
+        fb.className = 'feedback show wrong';
+        fb.textContent = `Check carefully — Hint: ${f.hint}`;
+      }
+    }
+
+    function revealFix(fi) {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const f = L.fixes[fi];
+      const fb = document.getElementById(`ffb_${fi}`);
+      fb.className = 'feedback show right';
+      fb.textContent = `Answer: "${f.model}"`;
+    }
+
+    /* ==================== TOOL 3: QUICK CHECK ==================== */
+    function gradeCheck(qi, chosen, btn) {
+      const L = LESSONS.find(x => x.num === currentLessonNum);
+      const item = L.checks[qi];
+      const box = document.getElementById(`cq_${qi}`);
+      box.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`cfb_${qi}`);
+      if (chosen === item.ans) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + item.exp;
+        solvedKeys.add(`c_${qi}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — ' + item.exp;
+      }
+    }
+
+    /* ==================== BOOT ==================== */
+    const params = new URLSearchParams(window.location.search);
+    const reqLesson = Number(params.get('lesson'));
+    const vidParam = params.get('v') || '';
+
+    if (reqLesson >= 1 && reqLesson <= 10) {
+      renderLesson(reqLesson, vidParam);
+    } else {
+      const bar = document.getElementById('pickerBar');
+      const sel = document.getElementById('lessonSelect');
+      bar.style.display = 'flex';
+      sel.innerHTML = LESSONS.map(l => `<option value="${l.num}">Lesson ${l.num}: ${escapeHtml(l.title)}</option>`).join('');
+      sel.onchange = () => renderLesson(Number(sel.value), '');
+      renderLesson(1, vidParam);
+    }
+  </script>
+</body>
+</html>
