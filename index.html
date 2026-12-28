@@ -324,19 +324,53 @@
       });
     }
 
-    async function apiCall(payload) {
-      if (!API_URL || API_URL.includes('PASTE_YOUR_WEB_APP_URL')) {
-        throw new Error('Portal API_URL is not configured yet. Paste your Apps Script Web App URL in index.html.');
-      }
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || 'Server error.');
-      return json;
+    function toEnglishErrorMessage(msg) {
+  const raw = String(msg || '').trim();
+  const lower = raw.toLowerCase();
+  if (lower.includes('naka-lock') || lower.includes('lock') || lower.includes('hinahawakan')) {
+    return 'The server is busy right now. Please wait a few seconds and try again.';
+  }
+  if (lower.includes('failed to fetch') || lower.includes('networkerror')) {
+    return 'Connection error. Please check your internet connection and try again.';
+  }
+  if (/\b(ang|mga|sa|ng|na|hindi|ibang|proseso|prosesong|matagal|mali|paki|subukan|nagkaroon|walang|maaari|pahintulot|nang)\b/i.test(raw)) {
+    return 'A temporary server error occurred. Please wait a few seconds and try again.';
+  }
+  return raw || 'An unexpected error occurred. Please try again.';
+}
+
+async function apiCall(payload) {
+  if (!API_URL || API_URL.includes('PASTE_YOUR_WEB_APP_URL')) {
+    throw new Error('Portal API_URL is not configured yet. Paste your Apps Script Web App URL in index.html.');
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    const text = await res.text();
+    let json;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      throw new Error('Server returned an unexpected page instead of data. Set Apps Script access to "Anyone" and use the /exec URL.');
     }
+    if (!json.ok) throw new Error(toEnglishErrorMessage(json.error));
+    return json;
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      throw new Error('Request timed out after 20 seconds. Please try again.');
+    }
+    throw new Error(toEnglishErrorMessage(err.message));
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
     async function openSelectedModule() {
       const id = document.getElementById('studentIdInput').value.trim();
@@ -627,7 +661,7 @@
     }
 
     function showError(el, msg) {
-      el.textContent = msg;
+      el.textContent = toEnglishErrorMessage(msg);
       el.classList.remove('hidden');
     }
 
