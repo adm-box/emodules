@@ -770,7 +770,7 @@
           ]
         },
         checks: [
-          { q: "1. Bakit tinawag na 'kabalintunaan' (irony) ng may-akda ang pagbanggit sa pariralang 'pananampalataya lamang'?", opts: ["Dahil wala raw itong kahulugan sa Latin", "Dahil ginamit ito ng Biblia upang pabulaanan, hindi upang ituro ang sola fide", "Dahil mahaba itong basahin"], ans: 1, exp: "Ipinakita sa teksto ang salitang 'hindi' bago ang pariralang iyon sa Santiago 2:24." },
+          { q: "1. Bakit tinawag na 'kabalintunaan' (irony) ng may-akda ang pagbanggit sa pariralang 'pananampalataya lamang'?", opts: ["Dahil wala raw itong kahulugan sa Latin", "Dahil ginamit ito ng Biblia upang pabulaanan, hindi upang ituro ang sola fide", "Dahil mahaba itong basahin"], ans: 1, exp: "Ipinakita sa artikulo ang salitang 'hindi' bago ang pariralang iyon sa Santiago 2:24." },
           { q: "2. Ano ang tinutukoy ng artikulong 'ikalawang kamatayan'?", opts: ["Pagkasira ng computer", "Pagkalimot sa nabasang aralin", "Walang hanggang parusa sa dagat-dagatang apoy at asupre"], ans: 2, exp: "Ipinaliwanag ito sa bahagi kung bakit mabuting balita ang kaligtasan." },
           { q: "3. Sino ang binibigyang-diin ng artikulo na may karapatang mangaral ng ebanghelyo?", opts: ["Mga sugo ng Diyos na binigyan Niya ng karapatan", "Sinumang gumawa ng webpage", "Mga sikat na gumagawa ng clickbait"], ans: 0, exp: "Tinukoy na hindi kahit sino lamang ang maaaring magturo ng salita ng Diyos." }
         ],
@@ -785,7 +785,7 @@
         skill: "Mga Suportang Detalye",
         goal: "Masuri ang mga paliwanag ng iskolar at talatang ginamit upang suportahan ang pangunahing pahayag.",
         formula: "Pahayag + Sipi ng Iskolar / Kaugnay na Talata = Mapanindigang Patunay",
-        concept: `<p>Kapag may iba't ibang katawagang nababasa sa isang teksto (gaya ng <em>ng mga banal</em> o <em>sa Efeso</em>), suriin ang <strong>paliwanag ng suportang detalye</strong> upang makita kung alin ang opisyal na pangalan at alin ang paglalarawan lamang sa tao o lugar.</p>`,
+        concept: `<p>Kapag may iba't ibang katawagang nababasa sa isang artikulo (gaya ng <em>ng mga banal</em> o <em>sa Efeso</em>), suriin ang <strong>paliwanag ng suportang detalye</strong> upang makita kung alin ang opisyal na pangalan at alin ang paglalarawan lamang sa tao o lugar.</p>`,
         svg: `<svg viewBox="0 0 580 112" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
           <rect x="14" y="14" width="176" height="84" rx="9" fill="#1e3a5f"/>
           <text x="102" y="42" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">OPISYAL NA PANGALAN</text>
@@ -882,7 +882,7 @@
         checks: [
           { q: "1. Bakit inihambing ang biglaang pagdating ng wakas sa isdang nahuhuli sa lambat?", opts: ["Upang magbigay ng tip sa pangingisda", "Upang ilarawan ang libangan noon", "Upang ipakita na hindi inaasahan ng tao kung kailan darating ang kaniyang oras"], ans: 2, exp: "Ipinapakita ng tayutay na walang nakakaalam ng eksaktong panahon." },
           { q: "2. Anong yugto ng buhay ang hinihikayat ng artikulo upang simulang alalahanin ang Lumikha?", opts: ["Sa panahon ng kabataan", "Kapag tapos na ang lahat ng trabaho", "Kapag huli na at wala nang lakas"], ans: 0, exp: "Sinasabi sa araling dapat gawin ito bago dumating ang mahihirap na taon." },
-          { q: "3. Ano ang pangkalahatang tono ng pangwakas na talata?", opts: ["Malungkot at walang solusyon", "May pag-asa at nagbibigay-inspirasyon", "Mapanuya at galit"], ans: 1, exp: "Nagtapos ito sa katiyakang hindi masasayang ang tapat na paglilingkod." }
+          { q: "3. Ano ang pangkalahatang tono ng pangwakas na sanaysay?", opts: ["Malungkot at walang solusyon", "May pag-asa at nagbibigay-inspirasyon", "Mapanuya at galit"], ans: 1, exp: "Nagtapos ito sa katiyakang hindi masasayang ang tapat na paglilingkod." }
         ],
         sumPrompt: "Ibuod ang Aralin 8 sa isang pangungusap sa Filipino.",
         sumSample: "Ipinapaalala ng artikulo na maikli at walang katiyakan ang buhay sa lupa, kaya magiging tunay lamang itong makabuluhan kung susundin natin ang kalooban ng Diyos sa pamamagitan ng pag-anib at tapat na paglilingkod sa Iglesia Ni Cristo."
@@ -971,7 +971,7 @@
           "Bahagi 3: Hindi ipinagbabawal ang pagtustos sa pang-araw-araw, ngunit pinapayuhang huwag magpakalabis at unahin ang Bayang Banal."
         ],
         bad: "Pagbuo ng sobrang eksaktong/ekstremong kongklusyon gaya ng 'bawal na raw magtrabaho o mag-aral'.",
-        ok: "Isama ang lahat ng kondisyon at paalala sa teksto upang maging balanse at tapat ang kongklusyon.",
+        ok: "Isama ang lahat ng kondisyon at paalala sa artikulo upang maging balanse at tapat ang kongklusyon.",
         seq: [
           { text: "Hinimok tayong unahin ang mga bagay na naghahatid sa Bayang Banal kaysa sa mga bagay na lumilipas.", order: 3 },
           { text: "Ipinaliwanag na pansamantala lamang ang lupa, buhay, karangalan, at kayamanan dahil lumilipas ito.", order: 0 },
@@ -991,7 +991,7 @@
         checks: [
           { q: "1. Sa paghahambing sa Mateo 7, bakit inilarawang 'makipot' at 'makitid' ang daan patungo sa tunay na buhay?", opts: ["Dahil malapad ang kalsada sa lungsod", "Dahil hindi ito ang karaniwang dinaraanan ng nakararami", "Dahil walang sinumang makakapasok"], ans: 1, exp: "Tinutukoy ng paghahambing na kakaunti lamang ang nakasusumpong kumpara sa maluwag na daan." },
           { q: "2. Ano ang ipinapahiwatig ng pagtulad sa tao bilang 'dayuhan at manlalakbay' sa daigdig?", opts: ["Wala nang tahanan ang lahat ng tao", "Pansamantala lamang ang pananatili natin sa mundong ito", "Mahilig magbiyahe ang lahat ng mananampalataya"], ans: 1, exp: "Binibigyang-diin nitong hindi permanenteng tahanan ang lupa." },
-          { q: "3. Paano dapat dalhin ng mananampalataya ang pansamantalang pamumuhay sa mundo?", opts: ["Nang may pagpipigil at hindi nagpapakalabis", "Nang buong pagmamahal sa kayamanan", "Nang pinababayaan ang tungkulin sa Diyos"], ans: 0, exp: "Sinasabi ng teksto na tustusan ang buhay ngunit huwag magpakalabis o malihis sa pag-asa." }
+          { q: "3. Paano dapat dalhin ng mananampalataya ang pansamantalang pamumuhay sa mundo?", opts: ["Nang may pagpipigil at hindi nagpapakalabis", "Nang buong pagmamahal sa kayamanan", "Nang pinababayaan ang tungkulin sa Diyos"], ans: 0, exp: "Sinasabi ng artikulo na tustusan ang buhay ngunit huwag magpakalabis o malihis sa pag-asa." }
         ],
         sumPrompt: "Ibuod ang pangunahing kongklusyon ng Aralin 10 sa isang pangungusap sa Filipino.",
         sumSample: "Bagaman tungkulin nating tustusan ang pang-araw-araw na pangangailangan, hindi dapat magpakalabis o ipagpalit ang walang hanggang buhay na matatamo sa pamamagitan ng pag-anib sa Iglesia Ni Cristo."
@@ -1024,6 +1024,17 @@
       const cnt = document.getElementById('progCount');
       if (fill) fill.style.width = `${pct}%`;
       if (cnt) cnt.textContent = t.doneMsg(done, totalTasks);
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'LESSON_PROGRESS',
+          module: 'RC_BRIDGE',
+          lesson: currentLessonNum,
+          done: done,
+          total: totalTasks,
+          completed: totalTasks > 0 && done >= totalTasks
+        }, '*');
+      }
     }
 
     function toggleFrame(btn) {
