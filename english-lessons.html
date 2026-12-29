@@ -1110,6 +1110,17 @@
       if (cnt) cnt.textContent = done === totalTasks
         ? `${done} / ${totalTasks} done — Ready for Next Lesson!`
         : `${done} / ${totalTasks} completed`;
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'LESSON_PROGRESS',
+          module: 'ENG_BASIC',
+          lesson: currentLessonNum,
+          done: done,
+          total: totalTasks,
+          completed: totalTasks > 0 && done >= totalTasks
+        }, '*');
+      }
     }
 
     function renderLesson(num, videoParam) {
