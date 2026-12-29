@@ -705,8 +705,33 @@
       }
     ];
 
+    let mathSolved = new Set();
+    let mathTotal = 0;
+
+    function notifyMathProgress(lessonNum) {
+      const done = mathSolved.size;
+      const el = document.getElementById('mathProgCount');
+      if (el) {
+        el.textContent = done === mathTotal
+          ? `${done} / ${mathTotal} done — Ready for Next Lesson!`
+          : `${done} / ${mathTotal} completed`;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'LESSON_PROGRESS',
+          module: 'MATH_BASIC',
+          lesson: lessonNum,
+          done: done,
+          total: mathTotal,
+          completed: mathTotal > 0 && done >= mathTotal
+        }, '*');
+      }
+    }
+
     function renderLesson(num) {
       const L = LESSONS.find(x => x.num === num) || LESSONS[0];
+      mathSolved = new Set();
+      mathTotal = L.checks.length;
       const app = document.getElementById('app');
       app.innerHTML = `
         <div class="hero">
@@ -741,7 +766,10 @@
         </div>
 
         <div class="box">
-          <h2>Quick Practice Check</h2>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h2 style="margin:0;">Quick Practice Check</h2>
+            <span id="mathProgCount" style="font-size:0.86rem; font-weight:700; color:var(--accent);">0 / ${mathTotal} completed</span>
+          </div>
           ${L.checks.map((c, qi) => `
             <div class="check-q" id="cq_${qi}">
               <div class="check-prompt">${c.q}</div>
@@ -757,6 +785,7 @@
 
         <div class="takeaway"><strong>Key Takeaway:</strong> ${L.takeaway}</div>
       `;
+      notifyMathProgress(L.num);
     }
 
     function grade(lessonNum, qi, chosen, btn) {
@@ -769,6 +798,8 @@
         btn.classList.add('right');
         fb.className = 'feedback show right';
         fb.textContent = 'Correct! ' + item.exp;
+        mathSolved.add(qi);
+        notifyMathProgress(lessonNum);
       } else {
         btn.classList.add('wrong');
         fb.className = 'feedback show wrong';
