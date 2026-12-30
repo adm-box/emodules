@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabay sa Pagbigkas sa Filipino — Mga Aralin at Pagsasanay</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --gold: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-tx: #166534;
+      --bad-bg: #fee2e2;
+      --bad-tx: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55; font-size: 15px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    }
+    .toolbar select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; max-width: 100%; }
+    .hero { background: var(--primary); color: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block; background: #f59e0b; color: #111827; font-weight: 700;
+      font-size: 12px; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.3px; margin-bottom: 6px;
+    }
+    .hero h1 { margin: 4px 0 6px; font-size: 1.3rem; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 0.92rem; opacity: 0.93; }
+
+    .prog-bar-card, .box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .prog-bar-card { padding: 10px 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .prog-label { font-size: 0.88rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .prog-track { flex: 1; min-width: 140px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: #16a34a; transition: width 0.25s ease; }
+    .prog-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .box h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--primary); }
+    .formula {
+      background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 10px 14px;
+      border-radius: 6px; font-weight: 600; color: #115e59; margin: 10px 0;
+    }
+    .mistake-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .col-bad, .col-ok { border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; }
+    .col-bad { background: var(--bad-bg); color: var(--bad-tx); border: 1px solid #fecaca; }
+    .col-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid #bbf7d0; }
+    .col-bad strong, .col-ok strong { display: block; margin-bottom: 4px; }
+
+    /* Hear & See Word Deck */
+    .word-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px; margin-top: 8px;
+    }
+    .word-card {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      background: #f8fafc; display: flex; flex-direction: column; gap: 5px;
+    }
+    .word-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .word-term { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
+    .word-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: #ccfbf1; color: #115e59; white-space: nowrap;
+    }
+    .word-phon {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem; font-weight: 700; color: #b45309; background: #fef3c7;
+      padding: 4px 8px; border-radius: 6px; display: inline-block; align-self: flex-start;
+    }
+    .word-tip { font-size: 0.85rem; color: var(--muted); }
+    .audio-row { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+    .play-btn {
+      padding: 5px 10px; border: 1px solid #99f6e4; background: #fff; color: #0f766e;
+      border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .play-btn:hover { background: #f0fdfa; border-color: #0f766e; }
+    .play-btn.slow { color: #1e3a5f; border-color: #cbd5e1; }
+    .play-btn.slow:hover { background: #eff6ff; border-color: #2563eb; }
+    .audio-note { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; }
+
+    /* Optional Local Voice Mirror */
+    .mirror-box {
+      background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 12px 14px;
+    }
+    .mirror-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .btn-sm {
+      padding: 7px 14px; border: none; border-radius: 7px; font-size: 0.86rem;
+      font-weight: 700; cursor: pointer; background: var(--primary); color: #fff;
+    }
+    .btn-sm.rec { background: #dc2626; }
+    .btn-sm.alt { background: #e2e8f0; color: var(--text); }
+    .btn-sm:disabled { opacity: 0.45; cursor: not-allowed; }
+    .privacy-pill {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; color: #166534;
+      background: #dcfce7; padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+    }
+
+    /* Interactive Tools */
+    .section-tag {
+      display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+      font-weight: 700; background: #ccfbf1; color: #115e59; padding: 2px 8px;
+      border-radius: 4px; margin-right: 6px; vertical-align: middle;
+    }
+    .drill-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; background: #f8fafc; }
+    .drill-title { font-weight: 600; margin-bottom: 8px; font-size: 0.94rem; }
+    .syl-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 6px; }
+    .syl-btn {
+      padding: 8px 14px; border: 2px solid #cbd5e1; background: #fff; border-radius: 8px;
+      font-size: 0.98rem; font-weight: 800; color: var(--primary); cursor: pointer;
+    }
+    .syl-btn:hover { background: #f0fdfa; border-color: var(--accent); }
+    .syl-btn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .syl-btn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+    .syl-dot { color: #94a3b8; font-weight: 800; }
+
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .opts.stack { flex-direction: column; }
+    .opt-btn {
+      padding: 7px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px;
+      cursor: pointer; font-size: 0.91rem; font-weight: 600; color: var(--text); text-align: left;
+    }
+    .opt-btn:hover { background: #f0fdfa; border-color: var(--accent); }
+    .opt-btn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .opt-btn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+
+    .feedback { margin-top: 8px; font-size: 0.88rem; padding: 7px 10px; border-radius: 6px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.right { background: var(--ok-bg); color: var(--ok-tx); }
+    .feedback.wrong { background: var(--bad-bg); color: var(--bad-tx); }
+    .takeaway { background: #fefce8; border-left: 4px solid #eab308; padding: 10px 14px; border-radius: 6px; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="pickerBar" class="toolbar" style="display:none;">
+      <strong>Pumili ng Aralin:</strong>
+      <select id="lessonSelect" aria-label="Piliin ang Aralin sa Pagbigkas"></select>
+    </div>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const LESSONS = [
+      {
+        num: 1,
+        title: "Purong Patinig sa Filipino (a, e, i, o, u)",
+        goal: "Mabigkas nang buo, malinaw, at walang sobrang pahaba ang limang patinig sa pormal na pagbasa.",
+        formula: "A (ah) · E (eh) · I (ih) · O (oh) · U (uh) — Malinaw at hindi nagpapalit-palit sa pormal na pagbigkas",
+        concept: `<p>Sa Filipino, ang bawat patinig ay <strong>puro at iisang tunog lamang</strong>. Sa pormal na pagbabasa, iwasang pagpalitin ang <em>e/i</em> at <em>o/u</em> lalo na sa mga salitang nagbabago ang kahulugan (<em>mesa/misa, tela/tila</em>) at sa mga salitang hiram at pormal (<em>ebanghelyo, apostol, espiritu</em>).</p>`,
+        bad: "Pagpapalit ng 'e' sa 'i' o 'o' sa 'u' (hal. 'ibanghelyo', 'apustol', 'ispiritu').",
+        ok: "Panatilihing buo ang bawat patinig: <strong>e-bang-HEL-yo</strong>, <strong>a-pos-TOL</strong>, <strong>es-PI-ri-tu</strong>.",
+        words: [
+          { word: "ebanghelyo", slug: "ebanghelyo", phon: "e-bang-HEL-yo", tag: "4 pantig", tip: "Simulan sa malinaw na 'e', hindi 'i'." },
+          { word: "apostol", slug: "apostol", phon: "a-pos-TOL", tag: "3 pantig", tip: "Panatilihing 'o' sa parehong huling pantig." },
+          { word: "espiritu", slug: "espiritu", phon: "es-PI-ri-tu", tag: "4 pantig", tip: "Malinaw ang 'es-' sa unahan at 'tu' sa dulo." },
+          { word: "mesa / misa", slug: "mesa-misa", phon: "ME-sa / MI-sa", tag: "Pares", tip: "Nag-iiba ang kahulugan kapag nagkapalit ang e at i." },
+          { word: "tela / tila", slug: "tela-tila", phon: "TE-la / TI-la", tag: "Pares", tip: "Tela (kasuotan) vs. Tila (parang)." },
+          { word: "kalooban", slug: "kalooban", phon: "ka-lo-O-ban", tag: "4 pantig", tip: "Bigkasin nang hiwalay ang dalawang 'o' (lo-O)." }
+        ],
+        stressDrills: [
+          { word: "ebanghelyo", syls: ["e", "bang", "hel", "yo"], ansIdx: 2, exp: "Ang diin ay nasa ikatlong pantig: e-bang-HEL-yo." },
+          { word: "espiritu", syls: ["es", "pi", "ri", "tu"], ansIdx: 1, exp: "Ang diin ay nasa ikalawang pantig: es-PI-ri-tu." }
+        ],
+        sorter: {
+          title: "Suriin ang Patinig (Wasto vs. Iwasan)",
+          cats: ["Wastong Pormal na Bigkas", "Iwasan sa Pormal na Pagbasa"],
+          items: [
+            { text: "e-bang-HEL-yo (malinaw na 'e')", catIdx: 0, exp: "Wasto—malinaw ang simulang patinig na 'e'." },
+            { text: "a-pus-TUL (napalitan ang 'o' ng 'u')", catIdx: 1, exp: "Iwasan—dapat ay a-pos-TOL." },
+            { text: "ka-lo-O-ban (hiwalay ang dalawang 'o')", catIdx: 0, exp: "Wasto—naririnig nang malinaw ang dalawang 'o'." }
+          ]
+        },
+        checks: [
+          { q: "1. Paano dapat bigkasin ang limang patinig sa Filipino?", opts: ["Buo, malinaw, at walang dagdag na glide", "Pinagpapalit ang e at i kahit kailan", "Pinapahaba tulad ng Ingles"], ans: 0, exp: "Puro at malinaw ang patinig ng Filipino." },
+          { q: "2. Aling pares ang nag-iiba ang kahulugan dahil sa e at i?", opts: ["araw / ilaw", "tela / tila", "bayan / bansa"], ans: 1, exp: "Ang 'tela' ay kasuotan; ang 'tila' ay parang." },
+          { q: "3. Ilang pantig ang 'kalooban' kapag malinaw ang dalawang 'o'?", opts: ["3 pantig", "4 pantig (ka-lo-O-ban)", "5 pantig"], ans: 1, exp: "Apat na malinaw na pantig: ka-lo-O-ban." }
+        ],
+        takeaway: "Kapag puro at malinaw ang a, e, i, o, u, agad na nagiging pormal, malinis, at madaling maunawaan ang iyong pagbasa."
+      },
+      {
+        num: 2,
+        title: "Ang Apat na Uri ng Diin (Malumay, Malumi, Mabilis, Maragsa)",
+        goal: "Mapag-iba ang apat na pangunahing diin sa Filipino at ang pagbabago ng kahulugan ng salita.",
+        formula: "Malumay (BA-sa) · Malumi (TA-là + impit) · Mabilis (bu-HÁY) · Maragsa (ba-SÂ + impit)",
+        concept: `<p>Sa Filipino, ang <strong>diin</strong> (stress) at <strong>impit</strong> (glottal stop) ang nagtatakda ng kahulugan:</p>
+          <ul>
+            <li><strong>Malumay:</strong> nasa ikalawang pantig mula sa dulo, walang impit (<em>BU-hay</em> = pamumuhay; <em>BA-sa</em> = pagbasa).</li>
+            <li><strong>Malumi:</strong> nasa ikalawang pantig mula sa dulo, may impit sa dulo (<em>TA-là</em> = bituin; <em>lu-wal-HA-tì</em>).</li>
+            <li><strong>Mabilis:</strong> nasa huling pantig, walang impit (<em>bu-HÁY</em> = may hininga; <em>ta-LÁ</em> = listahan).</li>
+            <li><strong>Maragsa:</strong> nasa huling pantig, may impit sa dulo (<em>ba-SÂ</em> = may tubig; <em>pa-SÔ</em> = napaso).</li>
+          </ul>`,
+        bad: "Pagbabasa ng 'buhay' at 'buháy' o 'basa' at 'basâ' nang pareho lamang ang diin.",
+        ok: "Sundin ang konteksto ng pangungusap upang itama ang diin at impit.",
+        words: [
+          { word: "buhay (pangngalan)", slug: "buhay-noun", phon: "BU-hay", tag: "Malumay", tip: "Diin sa unang pantig; pamumuhay." },
+          { word: "buháy (pang-uri)", slug: "buhay-adj", phon: "bu-HÁY", tag: "Mabilis", tip: "Diin sa dulo; may hininga o umiiral." },
+          { word: "basa (pagbasa)", slug: "basa-read", phon: "BA-sa", tag: "Malumay", tip: "Banayad, walang impit sa dulo." },
+          { word: "basâ (may tubig)", slug: "basa-wet", phon: "ba-SÂ (impit)", tag: "Maragsa", tip: "Mabilis at may biglang hinto sa dulo." },
+          { word: "talà (bituin)", slug: "tala-star", phon: "TA-là (impit)", tag: "Malumi", tip: "Diin sa 'TA', may impit sa huling 'a'." },
+          { word: "talá (listahan)", slug: "tala-list", phon: "ta-LÁ", tag: "Mabilis", tip: "Diretso sa dulo, walang impit." }
+        ],
+        stressDrills: [
+          { word: "buháy (may hininga)", syls: ["bu", "hay"], ansIdx: 1, exp: "Mabilis ang 'buháy' — nasa ikalawang pantig ang diin." },
+          { word: "luwalhatì", syls: ["lu", "wal", "ha", "ti"], ansIdx: 2, exp: "Malumi: nasa ikatlong pantig (HA) ang diin at may impit sa dulo." }
+        ],
+        sorter: {
+          title: "Uriin ang Diin ng Salita",
+          cats: ["Malumay / Malumi (2nd to last)", "Mabilis / Maragsa (Huling pantig)"],
+          items: [
+            { text: "BA-sa (pagbasa ng aklat)", catIdx: 0, exp: "Malumay — nasa ikalawang pantig mula sa dulo." },
+            { text: "ba-SÂ (nabasa ng ulan)", catIdx: 1, exp: "Maragsa — nasa huling pantig na may impit." },
+            { text: "bu-HÁY (may hininga pa)", catIdx: 1, exp: "Mabilis — nasa huling pantig." }
+          ]
+        },
+        checks: [
+          { q: "1. Aling uri ng diin ang may impit sa dulo at nasa huling pantig ang diin (tulad ng 'basâ')?", opts: ["Malumay", "Maragsa", "Malumi"], ans: 1, exp: "Maragsa = mabilis sa huling pantig + impit sa dulo." },
+          { q: "2. Sa 'Buháy pa ang pag-asa,' paano binibigkas ang 'buháy'?", opts: ["bu-HÁY (Mabilis)", "BU-hay (Malumay)", "bu-HÂ (Maragsa)"], ans: 0, exp: "Bilang pang-uri ('alive'), mabilis ang bigkas: bu-HÁY." },
+          { q: "3. Aling salita ang Malumi (may impit sa dulo, nasa ikalawa mula sa dulo ang diin)?", opts: ["talá (listahan)", "talà (bituin)", "buháy"], ans: 1, exp: "Ang 'talà' ay Malumi (TA-là)." }
+        ],
+        takeaway: "Kapag nagkamali ang diin sa Filipino, nagbabago ang salita—laging ibatay sa kahulugan ng pangungusap."
+      },
+      {
+        num: 3,
+        title: "Impit (Glottal Stop) at mga Salitang May Gitling",
+        goal: "Mabigkas nang malinaw ang impit sa mga salitang may gitling, dulo ng patinig, at magkatabing patinig.",
+        formula: "Gitling (-) = Maikling hinto sa lalamunan (pag-ibig ≠ pa-gi-big)  |  Magkatabing patinig = Hiwalay (ti-is ≠ tis)",
+        concept: `<p>Ang <strong>impit</strong> ay mabilis na pagsasara ng lalamunan bago o pagkatapos ng patinig. Kapag nawala ang gitling sa bigkas, nagiging malabo ang salita (hal. <em>pag-ibig</em> ay nagiging maling <em>pa-gi-big</em>). Kailangan din ng malinaw na pagitan sa magkatabing patinig tulad ng <strong>-ti-is</strong> sa <em>pagtitiis</em>.</p>`,
+        bad: "Pagdudugtong ng unlapi sa patinig ('pa-gi-big', 'ma-ya-ri') o pagpapaikli ng 'ti-is' ('pagtitis').",
+        ok: "Bigyan ng malinis na impit: <strong>pag-I-big</strong>, <strong>may-A-ri</strong>, <strong>pag-A-nib</strong>, <strong>PAG-ti-ti-is</strong>.",
+        words: [
+          { word: "pag-ibig", slug: "pag-ibig", phon: "pag · I-big", tag: "May gitling", tip: "Huwag gawing 'pa-gi-big'; may malinaw na hinto bago ang 'i'." },
+          { word: "may-ari", slug: "may-ari", phon: "may · A-rì", tag: "May gitling", tip: "May impit pagkatapos ng 'may' at sa huling 'i'." },
+          { word: "pag-anib", slug: "pag-anib", phon: "pag · A-nib", tag: "May gitling", tip: "Huwag gawing 'pa-ga-nib'; itigil nang bahagya sa gitling." },
+          { word: "mag-aral", slug: "mag-aral", phon: "mag · A-ral", tag: "May gitling", tip: "Malinaw ang 'g' bago ang 'a'." },
+          { word: "luwalhatì", slug: "luwalhati", phon: "lu-wal-HA-tì", tag: "Huling impit", tip: "May mabilis na impit sa dulong 'i'." },
+          { word: "pagtitiis", slug: "pagtitiis-l3", phon: "PAG-ti-ti-is", tag: "Hiwalay na patinig", tip: "Apat na pantig: huwag pagdikitin ang 'ti' at 'is'." }
+        ],
+        stressDrills: [
+          { word: "pag-ibig", syls: ["pag", "i", "big"], ansIdx: 1, exp: "May hinto pagkatapos ng 'pag-' at diin sa 'I': pag · I-big." },
+          { word: "pag-anib", syls: ["pag", "a", "nib"], ansIdx: 1, exp: "May impit sa gitling at diin sa 'A': pag · A-nib." }
+        ],
+        sorter: {
+          title: "Suriin ang Uri ng Impit / Paghihiwalay",
+          cats: ["Impit sa Gitling (-)", "Hiwalay na Patinig / Huling Impit"],
+          items: [
+            { text: "may-ari (may · A-rì)", catIdx: 0, exp: "May gitling sa pagitan ng 'may' at 'ari'." },
+            { text: "pagtitiis (hiwalay na ti-is)", catIdx: 1, exp: "Magkatabing patinig na 'i' at 'i' na may pagitan." },
+            { text: "pag-anib (pag · A-nib)", catIdx: 0, exp: "May gitling pagkatapos ng unlaping 'pag-'." }
+          ]
+        },
+        checks: [
+          { q: "1. Bakit may gitling sa 'pag-ibig' at 'pag-anib'?", opts: ["Nagpapakita ng impit sa pagitan ng katinig at patinig", "Upang alisin ang patinig", "Upang pabilisin ang pagbasa"], ans: 0, exp: "Pinaghihiwalay ng impit ang unlapi at ugat na nagsisimula sa patinig." },
+          { q: "2. Ano ang maling bigkas na dapat iwasan sa 'pag-anib'?", opts: ["pag · A-nib", "pa-ga-nib", "Malinaw na hinto sa gitling"], ans: 1, exp: "Kung walang hinto, nagiging 'pa-ga-nib' ang tunog." },
+          { q: "3. Ilang pantig ang 'pagtitiis' kapag malinaw ang pagitan ng 'ti' at 'is'?", opts: ["3 pantig", "4 pantig (PAG-ti-ti-is)", "2 pantig"], ans: 1, exp: "Apat na malinaw na pantig: PAG-ti-ti-is." }
+        ],
+        takeaway: "Huwag kalimutan ang mabilis na hinto sa gitling at sa magkatabing patinig—dito nakikita ang malinis na pagbigkas sa Filipino."
+      },
+      {
+        num: 4,
+        title: "Diptonggo, Kambal-Katinig (Klaster), at Simulang 'Ng'",
+        goal: "Mabigkas nang banayad ang mga diptonggo, ang panimulang 'ng-', at ang malinaw na kambal-katinig.",
+        formula: "Diptonggo (-ay, -oy, -aw, -iw)  |  Unang NG- (ngayon, ngunit)  |  Klaster (KRIS-to, pro-PE-ta, TRO-no)",
+        concept: `<p>Tatlong tunog ang madalas mapagkamalian sa mabilisang pagbasa: (1) <strong>Diptonggo</strong> sa iisang pantig (<em>bu-hay, ka-hoy, a-raw</em>), (2) panimulang <strong>ng-</strong> (<em>ngayon, ngunit</em> — nasa likod ng dila, hindi <em>n-</em>), at (3) <strong>klaster</strong> (<em>Cristo, propeta, trono</em> — hindi <em>Ki-ris-to</em> o <em>po-ro-pe-ta</em>).</p>`,
+        bad: "Paglalagay ng dagdag na patinig sa klaster ('Ki-ris-to') o pagbigkas ng 'ngunit' na parang 'nunit'.",
+        ok: "Panatilihing magkadikit ang klaster (<strong>KRIS-to</strong>, <strong>TRO-no</strong>) at malinis ang tunog ng <strong>ng-</strong>.",
+        words: [
+          { word: "ngayon", slug: "ngayon", phon: "nga-YON", tag: "Simulang ng-", tip: "Itaas ang likod ng dila; huwag gawing 'nayon'." },
+          { word: "ngunit", slug: "ngunit", phon: "NGU-nit", tag: "Simulang ng-", tip: "Malinaw ang tunog na 'ng' sa umpisa." },
+          { word: "Cristo", slug: "cristo", phon: "KRIS-to", tag: "Klaster kr-", tip: "Dalawang pantig lamang; huwag gawing 'Ki-ris-to'." },
+          { word: "propeta", slug: "propeta", phon: "pro-PE-ta", tag: "Klaster pr-", tip: "Magkadikit ang 'p' at 'r' sa unang pantig." },
+          { word: "trono", slug: "trono", phon: "TRO-no", tag: "Klaster tr-", tip: "Malinaw ang 'tr-' nang walang dagdag na patinig." },
+          { word: "buhay / araw", slug: "buhay-araw", phon: "BU-hay / A-raw", tag: "Diptonggo", tip: "Isang padulas na pantig ang '-hay' at '-raw'." }
+        ],
+        stressDrills: [
+          { word: "propeta", syls: ["pro", "pe", "ta"], ansIdx: 1, exp: "Ang diin ay nasa ikalawang pantig: pro-PE-ta." },
+          { word: "ngayon", syls: ["nga", "yon"], ansIdx: 1, exp: "Mabilis ang 'ngayon': nga-YON." }
+        ],
+        sorter: {
+          title: "Uriin ang Tunog sa Salita",
+          cats: ["Simulang NG-", "Klaster (Kambal-Katinig)", "Diptonggo"],
+          items: [
+            { text: "ngunit", catIdx: 0, exp: "Nagsisimula sa tunog na 'ng-'." },
+            { text: "trono", catIdx: 1, exp: "May kambal-katinig na 'tr-' sa unahan." },
+            { text: "buhay", catIdx: 2, exp: "Nagtatapos sa diptonggong '-ay'." }
+          ]
+        },
+        checks: [
+          { q: "1. Aling salita ang may klaster sa unahan?", opts: ["propeta", "bayan", "araw"], ans: 0, exp: "Ang 'pr-' sa propeta ay kambal-katinig." },
+          { q: "2. Paano binibigkas nang wasto ang 'Cristo'?", opts: ["Ki-ris-to (3 pantig)", "KRIS-to (2 pantig, magkadikit ang kr-)", "Kis-to"], ans: 1, exp: "Magkadikit at malinaw ang 'kr' sa unang pantig." },
+          { q: "3. Aling salita ang nagsisimula sa tunog na 'ng-'?", opts: ["ngunit", "gabi", "nangyari"], ans: 0, exp: "Ang 'ngunit' ay nagsisimula sa tunog na 'ng'." }
+        ],
+        takeaway: "Huwag singitan ng patinig ang klaster, at panatilihing malinaw ang simulang 'ng-' sa bawat pangungusap."
+      },
+      {
+        num: 5,
+        title: "Mahahabang Salita, Pag-uulit at Pares na PAG- vs. mag-",
+        goal: "Mabigkas nang wasto ang paglipat ng diin sa pares na PAG- (pangngalan) at mag- (pandiwa) nang walang kaltas na pantig.",
+        formula: "Pangngalan: PAG-li-ling-kod · PAG-li-lig-tas · PAG-ti-ti-is  |  Pandiwa: mag-LI-ling-kod · mag-LI-lig-tas · mag-TI-ti-is",
+        concept: `<p>Isa sa pinakamahalagang tuntunin sa pormal na Filipino ang <strong>paglipat ng diin</strong> sa pagitan ng pangngalang <strong>PAG-</strong> at pandiwang panghinaharap na <strong>mag-</strong>:</p>
+          <ul>
+            <li><strong>Pangngalan (PAG-):</strong> nasa unlaping <strong>PAG-</strong> ang diin (<em>PAG-li-ling-kod, PAG-li-lig-tas, PAG-ti-ti-is</em>).</li>
+            <li><strong>Pandiwa (mag-):</strong> magaan ang <em>mag-</em> at nasa <strong>inulit na pantig</strong> ang diin (<em>mag-LI-ling-kod, mag-LI-lig-tas, mag-TI-ti-is</em>).</li>
+            <li><strong>Huwag magkaltas ng pantig</strong> sa mahahabang salita: <em>pa-na-nam-pa-la-TA-ya</em> (7 pantig) at <em>ma-na-nam-BA</em> (4 pantig).</li>
+          </ul>`,
+        bad: "Pagkakaltas ng pantig ('paglingkod', 'pagligtas', 'pagtitis', 'panampalataya', 'manamba') o maling diin ('MAG-lilingkod').",
+        ok: "Malinaw ang bawat pantig at tamang diin: <strong>PAG-li-ling-kod</strong> / <strong>mag-LI-ling-kod</strong> · <strong>pa-na-nam-pa-la-TA-ya</strong> · <strong>ma-na-nam-BA</strong>.",
+        words: [
+          { word: "paglilingkod", slug: "paglilingkod", phon: "PAG-li-ling-kod", tag: "Pangngalan (4)", tip: "Diin sa PAG-; huwag kaltasin ang 'li'." },
+          { word: "maglilingkod", slug: "maglilingkod", phon: "mag-LI-ling-kod", tag: "Pandiwa (4)", tip: "Lumilipat ang diin sa inulit na 'LI-'." },
+          { word: "pagliligtas", slug: "pagliligtas", phon: "PAG-li-lig-tas", tag: "Pangngalan (4)", tip: "Diin sa PAG-; malinaw ang 'li-lig'." },
+          { word: "magliligtas", slug: "magliligtas", phon: "mag-LI-lig-tas", tag: "Pandiwa (4)", tip: "Magaan ang 'mag-', nasa 'LI-' ang diin." },
+          { word: "pagtitiis", slug: "pagtitiis", phon: "PAG-ti-ti-is", tag: "Pangngalan (4)", tip: "Diin sa PAG- at malinaw ang 'ti-ti-is'." },
+          { word: "magtitiis", slug: "magtitiis", phon: "mag-TI-ti-is", tag: "Pandiwa (4)", tip: "Diin sa unang 'TI-' at hiwalay ang '-is'." },
+          { word: "pananampalataya", slug: "pananampalataya", phon: "pa-na-nam-pa-la-TA-ya", tag: "7 pantig", tip: "Pantay-pantay ang 7 pantig; diin sa 'TA'." },
+          { word: "mananamba", slug: "mananamba", phon: "ma-na-nam-BA", tag: "4 pantig", tip: "Huwag gawing 'manamba'; diin sa huling 'BA'." }
+        ],
+        stressDrills: [
+          { word: "paglilingkod (pangngalan)", syls: ["pag", "li", "ling", "kod"], ansIdx: 0, exp: "Tama! Sa pangngalan, nasa PAG- ang pangunahing diin: PAG-li-ling-kod." },
+          { word: "maglilingkod (pandiwa)", syls: ["mag", "li", "ling", "kod"], ansIdx: 1, exp: "Tama! Sa pandiwang panghinaharap, nasa inulit na pantig ang diin: mag-LI-ling-kod." },
+          { word: "magtitiis (pandiwa)", syls: ["mag", "ti", "ti", "is"], ansIdx: 1, exp: "Tama! mag-TI-ti-is — malinaw ang apat na pantig at diin sa unang TI-." },
+          { word: "pananampalataya", syls: ["pa", "na", "nam", "pa", "la", "ta", "ya"], ansIdx: 5, exp: "Tama! Malumay na 7 pantig: pa-na-nam-pa-la-TA-ya." }
+        ],
+        sorter: {
+          title: "Pares na PAG- (Diin sa Unlapi) vs. mag- (Diin sa Inulit na Pantig)",
+          cats: ["Diin sa 1st pantig (PAG-)", "Diin sa 2nd pantig (Inulit)"],
+          items: [
+            { text: "pagliligtas (pangngalan)", catIdx: 0, exp: "PAG-li-lig-tas — nasa PAG- ang diin." },
+            { text: "magliligtas (pandiwa)", catIdx: 1, exp: "mag-LI-lig-tas — nasa inulit na LI- ang diin." },
+            { text: "pagtitiis (pangngalan)", catIdx: 0, exp: "PAG-ti-ti-is — nasa PAG- ang diin." },
+            { text: "magtitiis (pandiwa)", catIdx: 1, exp: "mag-TI-ti-is — nasa inulit na TI- ang diin." }
+          ]
+        },
+        checks: [
+          { q: "1. Alin ang tamang pares ng diin para sa 'lingkod'?", opts: ["PAG-li-ling-kod at mag-LI-ling-kod", "pag-LI-ling-kod at MAG-li-ling-kod", "pag-ling-kod at mag-ling-kod"], ans: 0, exp: "Pangngalan = PAG-; pandiwang panghinaharap = inulit na pantig (LI-)." },
+          { q: "2. Ilang pantig ang dapat marinig sa 'pananampalataya' at 'mananamba'?", opts: ["5 at 3 pantig", "7 at 4 pantig", "6 at 3 pantig"], ans: 1, exp: "pa-na-nam-pa-la-TA-ya (7) at ma-na-nam-BA (4)." },
+          { q: "3. Alin ang tamang bigkas sa 'pagliligtas' at 'magliligtas'?", opts: ["PAG-li-lig-tas at mag-LI-lig-tas", "pag-lig-tas at mag-lig-tas", "PAG-li-lig-tas at MAG-li-lig-tas"], ans: 0, exp: "Nasa PAG- ang pangngalan at nasa LI- ang pandiwa." }
+        ],
+        takeaway: "Tandaan ang ritmo: PAG-lilingkod, mag-LI-lingkod; PAG-liligtas, mag-LI-ligtas; PAG-titiis, mag-TI-tiis—at huwag kakaltasin ang mga inulit na pantig."
+      },
+      {
+        num: 6,
+        title: "Mga Aklat ng Lumang Tipan sa Filipino",
+        goal: "Mabigkas nang malinaw at may tamang diin ang karaniwang mga aklat ng Lumang Tipan sa Filipino.",
+        formula: "HE-ne-sis · EK-so-do · le-BI-ti-ko · de-u-te-ro-NO-myo · i-sa-I-yas · he-re-MI-yas · ma-la-KI-yas",
+        concept: `<p>Karamihan sa pangalan ng mga aklat ng Biblia sa Filipino ay sumusunod sa baybay at diin na hango sa Kastila. Basahin ang bawat patinig nang malinaw at iwasang ilipat ang diin sa maling pantig.</p>`,
+        bad: "Pagbabasa ng Filipino Bible books gamit ang diin sa Ingles (hal. 'Deu-te-RO-no-myo' o 'I-SA-yas').",
+        ok: "Sundin ang pormal na diin sa Filipino: <strong>de-u-te-ro-NO-myo</strong>, <strong>le-BI-ti-ko</strong>, <strong>i-sa-I-yas</strong>.",
+        words: [
+          { word: "Genesis", slug: "genesis-fil", phon: "HE-ne-sis", tag: "3 pantig", tip: "Simulang 'H' ang tunog ng 'G' sa Filipino." },
+          { word: "Exodo", slug: "exodo", phon: "EK-so-do", tag: "3 pantig", tip: "Nasa unang pantig (EK-) ang diin." },
+          { word: "Levitico", slug: "levitico", phon: "le-BI-ti-ko", tag: "4 pantig", tip: "Nasa ikalawang pantig (-BI-) ang diin." },
+          { word: "Deuteronomio", slug: "deuteronomio", phon: "de-u-te-ro-NO-myo", tag: "6 pantig", tip: "Nasa '-NO-' ang pangunahing diin." },
+          { word: "Isaias", slug: "isaias", phon: "i-sa-I-yas", tag: "4 pantig", tip: "Diin sa ikatlong pantig (-I-)." },
+          { word: "Jeremias / Malakias", slug: "jeremias-malakias", phon: "he-re-MI-yas / ma-la-KI-yas", tag: "4 pantig", tip: "Parehong nasa ikatlong pantig (-MI-, -KI-) ang diin." }
+        ],
+        stressDrills: [
+          { word: "Deuteronomio", syls: ["de", "u", "te", "ro", "no", "myo"], ansIdx: 4, exp: "Tama! de-u-te-ro-NO-myo." },
+          { word: "Levitico", syls: ["le", "bi", "ti", "ko"], ansIdx: 1, exp: "Tama! le-BI-ti-ko." },
+          { word: "Isaias", syls: ["i", "sa", "i", "yas"], ansIdx: 2, exp: "Tama! i-sa-I-yas." }
+        ],
+        sorter: {
+          title: "Saan Nakalagay ang Diin?",
+          cats: ["Unang Pantig", "Ikalawang Pantig", "Ikatlo o Ikalimang Pantig"],
+          items: [
+            { text: "Exodo (EK-so-do)", catIdx: 0, exp: "Nasa unang pantig: EK-so-do." },
+            { text: "Levitico (le-BI-ti-ko)", catIdx: 1, exp: "Nasa ikalawang pantig: le-BI-ti-ko." },
+            { text: "Jeremias (he-re-MI-yas)", catIdx: 2, exp: "Nasa ikatlong pantig: he-re-MI-yas." }
+          ]
+        },
+        checks: [
+          { q: "1. Alin ang tamang bigkas ng 'Deuteronomio' sa Filipino?", opts: ["de-u-te-ro-NO-myo", "de-u-te-RO-no-myo", "DE-u-te-ro-no-myo"], ans: 0, exp: "Nasa ikalimang pantig (-NO-) ang diin." },
+          { q: "2. Alin ang tamang bigkas ng 'Exodo'?", opts: ["ek-so-DO", "EK-so-do", "ek-SO-do"], ans: 1, exp: "Nasa unang pantig ang diin: EK-so-do." },
+          { q: "3. Alin ang tamang bigkas ng 'Isaias'?", opts: ["I-sa-yas", "i-sa-I-yas", "i-sa-i-YAS"], ans: 1, exp: "Nasa ikatlong pantig (-I-) ang diin." }
+        ],
+        takeaway: "Kapag nagbabasa sa Filipino, manatili sa purong patinig at diin ng Filipino sa mga aklat ng Lumang Tipan."
+      },
+      {
+        num: 7,
+        title: "Mga Aklat ng Bagong Tipan sa Filipino",
+        goal: "Mabigkas nang malinaw ang mga aklat at sulat sa Bagong Tipan sa Filipino nang walang pag-aalinlangan.",
+        formula: "ko-RIN-to · ga-LA-sya · E-fe-so · fi-LI-pos · ko-LO-sas · te-sa-LO-ni-ka · a-po-ka-LIP-sis",
+        concept: `<p>Pansinin ang karaniwang pagkakamali sa <strong>Efeso</strong> (nasa unang pantig: <em>E-fe-so</em>, hindi <em>e-FE-so</em>) at sa <strong>Tesalonica</strong> (nasa ikatlong pantig: <em>te-sa-LO-ni-ka</em>).</p>`,
+        bad: "Pagbigkas ng 'e-FE-so' o 'te-sa-lo-ni-KA'.",
+        ok: "Bigkasin nang wasto: <strong>E-fe-so</strong>, <strong>te-sa-LO-ni-ka</strong>, <strong>ga-LA-sya</strong>, <strong>a-po-ka-LIP-sis</strong>.",
+        words: [
+          { word: "Corinto", slug: "corinto", phon: "ko-RIN-to", tag: "3 pantig", tip: "Nasa gitnang pantig (-RIN-) ang diin." },
+          { word: "Galacia", slug: "galacia", phon: "ga-LA-sya", tag: "3 pantig", tip: "Diin sa '-LA-'." },
+          { word: "Efeso", slug: "efeso", phon: "E-fe-so", tag: "3 pantig", tip: "Nasa unang pantig (E-) ang diin!" },
+          { word: "Filipos", slug: "filipos", phon: "fi-LI-pos", tag: "3 pantig", tip: "Nasa gitna (-LI-) ang diin." },
+          { word: "Colosas", slug: "colosas", phon: "ko-LO-sas", tag: "3 pantig", tip: "Nasa gitna (-LO-) ang diin." },
+          { word: "Tesalonica", slug: "tesalonica", phon: "te-sa-LO-ni-ka", tag: "5 pantig", tip: "Nasa ikatlong pantig (-LO-) ang diin." },
+          { word: "Apocalipsis", slug: "apocalipsis", phon: "a-po-ka-LIP-sis", tag: "5 pantig", tip: "Nasa ikaapat na pantig (-LIP-) ang diin." }
+        ],
+        stressDrills: [
+          { word: "Tesalonica", syls: ["te", "sa", "lo", "ni", "ka"], ansIdx: 2, exp: "Tama! te-sa-LO-ni-ka." },
+          { word: "Efeso", syls: ["e", "fe", "so"], ansIdx: 0, exp: "Tama! Nasa unang pantig ang diin: E-fe-so." },
+          { word: "Apocalipsis", syls: ["a", "po", "ka", "lip", "sis"], ansIdx: 3, exp: "Tama! a-po-ka-LIP-sis." }
+        ],
+        sorter: {
+          title: "Piliin ang Tamang Diin",
+          cats: ["Wastong Bigkas", "Maling Diin"],
+          items: [
+            { text: "E-fe-so", catIdx: 0, exp: "Wasto — nasa unang pantig ang diin." },
+            { text: "te-sa-lo-ni-KA", catIdx: 1, exp: "Mali — dapat ay te-sa-LO-ni-ka." },
+            { text: "a-po-ka-LIP-sis", catIdx: 0, exp: "Wasto — nasa ikaapat na pantig (-LIP-) ang diin." }
+          ]
+        },
+        checks: [
+          { q: "1. Alin ang tamang bigkas ng 'Efeso' sa Filipino?", opts: ["e-FE-so", "E-fe-so", "e-fe-SO"], ans: 1, exp: "Nasa unang pantig (E-) ang diin." },
+          { q: "2. Sa 'Tesalonica', aling pantig ang may diin?", opts: ["te-sa-LO-ni-ka", "TE-sa-lo-ni-ka", "te-sa-lo-ni-KA"], ans: 0, exp: "Nasa ikatlong pantig (-LO-) ang diin." },
+          { q: "3. Alin ang tamang bigkas ng 'Galacia'?", opts: ["GA-la-sya", "ga-la-SYA", "ga-LA-sya"], ans: 2, exp: "Nasa ikalawang pantig (-LA-) ang diin." }
+        ],
+        takeaway: "Magsanay nang paulit-ulit sa Efeso (E-fe-so), Tesalonica (te-sa-LO-ni-ka), at Apocalipsis (a-po-ka-LIP-sis) upang maging natural ang pagbasa."
+      },
+      {
+        num: 8,
+        title: "Mga Pangalan ng Tao sa Biblia (Filipino)",
+        goal: "Mabigkas nang malinaw ang mga pangunahing pangalan sa Biblia sa wikang Filipino.",
+        formula: "moy-SES · e-LI-yas · e-li-SE-o · e-se-KYEL · ne-he-MI-yas · sa-ka-RI-yas · ti-mo-TE-o",
+        concept: `<p>Sa Filipino, ang mga letrang <em>z</em> at <em>c</em> (bago ang e/i) ay binibigkas nang malambot na <strong>s</strong> (<em>Ezequiel → e-se-KYEL</em>, <em>Zacarias → sa-ka-RI-yas</em>), at hiwalay ang magkatabing patinig sa dulo gaya ng <strong>-te-o</strong> sa <em>Timoteo</em> at <strong>-se-o</strong> sa <em>Eliseo</em>.</p>`,
+        bad: "Pagbigkas ng 'TI-mo-te-o' (diin sa una) o 'E-se-ki-el' (parang Ingles).",
+        ok: "Bigkasin nang wasto: <strong>ti-mo-TE-o</strong>, <strong>e-se-KYEL</strong>, <strong>ne-he-MI-yas</strong>, <strong>sa-ka-RI-yas</strong>.",
+        words: [
+          { word: "Moises", slug: "moises", phon: "moy-SES", tag: "2 pantig", tip: "Mabilis ang diin sa ikalawang pantig (-SES)." },
+          { word: "Elias", slug: "elias", phon: "e-LI-yas", tag: "3 pantig", tip: "Diin sa gitna (-LI-)." },
+          { word: "Eliseo", slug: "eliseo", phon: "e-li-SE-o", tag: "4 pantig", tip: "Hiwalay ang 'SE' at 'o'." },
+          { word: "Ezequiel", slug: "ezequiel", phon: "e-se-KYEL", tag: "3 pantig", tip: "Malambot na 's' at diin sa huli (-KYEL)." },
+          { word: "Nehemias", slug: "nehemias", phon: "ne-he-MI-yas", tag: "4 pantig", tip: "Diin sa ikatlong pantig (-MI-)." },
+          { word: "Zacarias", slug: "zacarias", phon: "sa-ka-RI-yas", tag: "4 pantig", tip: "Diin sa ikatlong pantig (-RI-)." },
+          { word: "Timoteo", slug: "timoteo", phon: "ti-mo-TE-o", tag: "4 pantig", tip: "Diin sa '-TE-', hiwalay ang 'o'." }
+        ],
+        stressDrills: [
+          { word: "Timoteo", syls: ["ti", "mo", "te", "o"], ansIdx: 2, exp: "Tama! ti-mo-TE-o." },
+          { word: "Zacarias", syls: ["sa", "ka", "ri", "yas"], ansIdx: 2, exp: "Tama! sa-ka-RI-yas." },
+          { word: "Ezequiel", syls: ["e", "se", "kyel"], ansIdx: 2, exp: "Tama! e-se-KYEL." }
+        ],
+        sorter: {
+          title: "Suriin ang Tamang Pagbigkas",
+          cats: ["Wastong Bigkas sa Filipino", "Maling Diin"],
+          items: [
+            { text: "ne-he-MI-yas", catIdx: 0, exp: "Wasto — diin sa ikatlong pantig (-MI-)." },
+            { text: "TI-mo-te-o", catIdx: 1, exp: "Mali — dapat ay ti-mo-TE-o." },
+            { text: "e-li-SE-o", catIdx: 0, exp: "Wasto — diin sa '-SE-'." }
+          ]
+        },
+        checks: [
+          { q: "1. Alin ang tamang bigkas ng 'Ezequiel' sa Filipino?", opts: ["e-se-KYEL", "E-se-ki-el", "e-SE-kyel"], ans: 0, exp: "Nasa huling pantig ang diin: e-se-KYEL." },
+          { q: "2. Alin ang tamang bigkas ng 'Timoteo'?", opts: ["TI-mo-te-o", "ti-mo-TE-o", "ti-MO-te-o"], ans: 1, exp: "Nasa ikatlong pantig (-TE-) ang diin." },
+          { q: "3. Alin ang tamang bigkas ng 'Zacarias'?", opts: ["SA-ka-ri-yas", "sa-KA-ri-yas", "sa-ka-RI-yas"], ans: 2, exp: "Nasa ikatlong pantig (-RI-) ang diin." }
+        ],
+        takeaway: "Bigkasin nang hiwalay ang dulong '-e-o' (Eliseo, Timoteo) at ilagay ang diin sa '-I-yas' (Nehemias, Zacarias)."
+      },
+      {
+        num: 9,
+        title: "Mga Lugar at Pormal na Katawagan sa Biblia (Filipino)",
+        goal: "Mabigkas nang malinis ang mga pangalan ng lugar at pormal na katawagan sa pagbasa ng Filipino.",
+        formula: "he-ru-sa-LEM · ga-li-LE-a · hu-DE-a · na-sa-RET · bet-le-HEM · si-na-GO-ga · pa-ri-SE-o",
+        concept: `<p>Pansinin ang mabilis na diin sa huling pantig ng mga lugar na nagtatapos sa katinig (<strong>Herusalem, Nazaret, Betlehem</strong>) at ang malinaw na paghihiwalay ng patinig sa <strong>Galilea</strong>, <strong>Judea</strong>, at <strong>pariseo</strong>.</p>`,
+        bad: "Pagbasa ng 'Herusalem' sa diin ng Ingles ('he-RU-sa-lem') kapag nagbabasa ng pangungusap na Filipino.",
+        ok: "Panatilihing Filipino ang diin: <strong>he-ru-sa-LEM</strong>, <strong>na-sa-RET</strong>, <strong>si-na-GO-ga</strong>, <strong>pa-ri-SE-o</strong>.",
+        words: [
+          { word: "Herusalem", slug: "herusalem", phon: "he-ru-sa-LEM", tag: "4 pantig", tip: "Mabilis sa huling pantig (-LEM) sa Filipino." },
+          { word: "Galilea", slug: "galilea", phon: "ga-li-LE-a", tag: "4 pantig", tip: "Diin sa '-LE-', hiwalay ang '-a'." },
+          { word: "Judea", slug: "judea", phon: "hu-DE-a", tag: "3 pantig", tip: "Tunog 'H' ang 'J'; diin sa '-DE-'." },
+          { word: "Nazaret", slug: "nazaret", phon: "na-sa-RET", tag: "3 pantig", tip: "Mabilis sa dulo (-RET)." },
+          { word: "Betlehem", slug: "betlehem", phon: "bet-le-HEM", tag: "3 pantig", tip: "Mabilis sa dulo (-HEM)." },
+          { word: "sinagoga", slug: "sinagoga", phon: "si-na-GO-ga", tag: "4 pantig", tip: "Diin sa ikatlong pantig (-GO-)." },
+          { word: "pariseo", slug: "pariseo", phon: "pa-ri-SE-o", tag: "4 pantig", tip: "Diin sa '-SE-', malinaw ang huling '-o'." }
+        ],
+        stressDrills: [
+          { word: "Herusalem", syls: ["he", "ru", "sa", "lem"], ansIdx: 3, exp: "Tama! Sa Filipino, nasa huling pantig ang diin: he-ru-sa-LEM." },
+          { word: "sinagoga", syls: ["si", "na", "go", "ga"], ansIdx: 2, exp: "Tama! si-na-GO-ga." },
+          { word: "pariseo", syls: ["pa", "ri", "se", "o"], ansIdx: 2, exp: "Tama! pa-ri-SE-o." }
+        ],
+        sorter: {
+          title: "Diin sa Huling Pantig vs. Ikalawa Mula sa Dulo",
+          cats: ["Huling Pantig (Mabilis)", "Ikalawa Mula sa Dulo (Malumay)"],
+          items: [
+            { text: "Herusalem (he-ru-sa-LEM)", catIdx: 0, exp: "Nasa huling pantig (-LEM)." },
+            { text: "sinagoga (si-na-GO-ga)", catIdx: 1, exp: "Nasa ikalawang pantig mula sa dulo (-GO-)." },
+            { text: "Nazaret (na-sa-RET)", catIdx: 0, exp: "Nasa huling pantig (-RET)." }
+          ]
+        },
+        checks: [
+          { q: "1. Alin ang tamang bigkas ng 'Herusalem' sa Filipino?", opts: ["HE-ru-sa-lem", "he-ru-sa-LEM", "he-RU-sa-lem"], ans: 1, exp: "Mabilis sa huling pantig: he-ru-sa-LEM." },
+          { q: "2. Alin ang tamang bigkas ng 'sinagoga'?", opts: ["si-na-GO-ga", "SI-na-go-ga", "si-NA-go-ga"], ans: 0, exp: "Nasa ikatlong pantig (-GO-) ang diin." },
+          { q: "3. Paano binibigkas ang simulang letra ng 'Judea' sa Filipino?", opts: ["Tunog 'H' (hu-DE-a)", "Tunog 'Y'", "Tahimik"], ans: 0, exp: "Sa Filipino, binibigkas ito bilang 'hu-DE-a'." }
+        ],
+        takeaway: "Kapag nagbabasa sa Filipino, panatilihing iisa ang himig at diin ng mga lugar (he-ru-sa-LEM, na-sa-RET, si-na-GO-ga)."
+      },
+      {
+        num: 10,
+        title: "Tamang Paghinga, Hinto, at Pagbasa ng Sipi sa Filipino",
+        goal: "Mapagsama ang tamang paghinga sa bantas at pormal na pagbasa ng kabanata at talata.",
+        formula: "Kuwit (,) = Maikling hinto (/)  |  Tuldok (.) = Buong paghinto (//)  |  Sipi: Aklat, kabanata ___, talatang ___",
+        concept: `<p>Ang malinaw na pagbabasa ay hindi tungkol sa bilis kundi sa <strong>tamang paghinto at pagpangkat ng kaisipan</strong>. Sa pormal na pagbasa ng sipi (hal. <em>I Cor. 7:31</em>), binabanggit nang buo ang bilang, aklat, kabanata, at talata.</p>`,
+        bad: "Mabilisang pagbabasa nang walang hinto sa kuwit, o pagbigkas ng 'I Cor. 7:31' na parang 'Uno Cor pito tatlo isa'.",
+        ok: "Huminto nang maikli sa kuwit, buo sa tuldok, at bigkasin nang buo: <strong>'Unang Corinto, kabanata pito, talatang tatlumpu't isa.'</strong>",
+        words: [
+          { word: "I Cor. 7:31", slug: "sipi-1cor", phon: "U-nang ko-RIN-to, ka-ba-NA-ta pi-TO, ta-LA-tang tat-lum-PU'T i-SA", tag: "Pormal na sipi", tip: "May maikling hinto sa bawat kuwit." },
+          { word: "II Tim. 3:16", slug: "sipi-2tim", phon: "I-ka-la-WANG ti-mo-TE-o, ka-ba-NA-ta tat-LO, ta-LA-tang la-bing-A-nim", tag: "Pormal na sipi", tip: "Iwasang sabihing 'Dos Timoteo'." },
+          { word: "Gawa 20:28", slug: "sipi-gawa", phon: "MGA ga-WA, ka-ba-NA-ta da-la-wam-PU, ta-LA-tang da-la-wam-PU'T wa-LO", tag: "Pormal na sipi", tip: "Malinaw ang 'dalawampu't walo'." },
+          { word: "kabanata", slug: "kabanata", phon: "ka-ba-NA-ta", tag: "4 pantig", tip: "Diin sa ikatlong pantig (-NA-)." },
+          { word: "talata", slug: "talata", phon: "ta-LA-tà", tag: "3 pantig", tip: "Malumi — diin sa -LA- na may impit sa dulo." }
+        ],
+        stressDrills: [
+          { word: "kabanata", syls: ["ka", "ba", "na", "ta"], ansIdx: 2, exp: "Tama! ka-ba-NA-ta." },
+          { word: "talata", syls: ["ta", "la", "ta"], ansIdx: 1, exp: "Tama! ta-LA-tà." }
+        ],
+        sorter: {
+          title: "Wastong Pagbasa ng Sipi vs. Impormal / Mali",
+          cats: ["Pormal at Malinaw", "Impormal / Iwasan"],
+          items: [
+            { text: "Unang Corinto, kabanata pito, talatang tatlumpu't isa", catIdx: 0, exp: "Kumpleto, magalang, at pormal." },
+            { text: "I-Corinto pito punto tatlo isa", catIdx: 1, exp: "Impormal at nakakalito sa nakikinig." },
+            { text: "Ikalawang Timoteo, kabanata tatlo, talatang labing-anim", catIdx: 0, exp: "Wasto at malinaw ang pagkakapangkat." }
+          ]
+        },
+        checks: [
+          { q: "1. Paano binibigkas ang 'I Cor. 7:31' sa pormal na Filipino?", opts: ["Uno Cor pito tatlo isa", "Unang Corinto, kabanata pito, talatang tatlumpu't isa", "I-Cor pito hanggang tatlumpu't isa"], ans: 1, exp: "Buong binabanggit ang bilang, aklat, kabanata, at talata." },
+          { q: "2. Ano ang gamit ng kuwit (,) kapag nagbabasa nang malakas?", opts: ["Maikling paghinga o hinto upang maging malinaw ang kaisipan", "Bibilisan ang susunod na salita", "Wala itong epekto"], ans: 0, exp: "Nagbibigay ito ng natural na paghinto sa pagitan ng mga parirala." },
+          { q: "3. Paano dapat basahin ang 'II Tim. 3:16'?", opts: ["Ikalawang Timoteo, kabanata tatlo, talatang labing-anim", "Two Tim three sixteen", "Dos Timoteo tatlo isa anim"], ans: 0, exp: "Panatilihing buo sa Filipino ang buong sipi." }
+        ],
+        takeaway: "Kapag pinagsama ang malinaw na patinig, tamang diin, at maayos na paghinga, nagiging mabisa at kaaya-aya ang pagbabasa sa Filipino."
+      }
+    ];
+
+    /* ==================== HYBRID AUDIO ENGINE (MP3 FIRST, WEB SPEECH FALLBACK) ==================== */
+    let activeAudio = null;
+    function playModel(slug, text, rate) {
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      const mp3Path = `audio/fil/${slug}.mp3`;
+      const audio = new Audio(mp3Path);
+      audio.playbackRate = rate;
+      activeAudio = audio;
+
+      let fellBack = false;
+      const fallbackSpeak = () => {
+        if (fellBack) return;
+        fellBack = true;
+        if (!('speechSynthesis' in window)) return;
+        const clean = String(text).replace(/\s*\([^)]*\)/g, '').replace(/\s*\/.*$/, '');
+        const u = new SpeechSynthesisUtterance(clean);
+        const voices = window.speechSynthesis.getVoices();
+        const filVoice = voices.find(v => /^(fil|tl)/i.test(v.lang)) || voices.find(v => /es-PH|en-PH/i.test(v.lang));
+        if (filVoice) u.voice = filVoice;
+        u.lang = filVoice ? filVoice.lang : 'fil-PH';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      };
+
+      audio.onerror = fallbackSpeak;
+      audio.play().catch(fallbackSpeak);
+    }
+
+    /* ==================== OPTIONAL LOCAL VOICE MIRROR (NEVER UPLOADED) ==================== */
+    let mediaRecorder = null;
+    let recChunks = [];
+    let recBlobUrl = '';
+
+    async function startMirrorRec() {
+      const status = document.getElementById('mirrorStatus');
+      const btnStart = document.getElementById('btnRecStart');
+      const btnStop = document.getElementById('btnRecStop');
+      const player = document.getElementById('mirrorAudio');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'Hindi suportado ng browser ang mikropono. Maaari ka pa ring magpatuloy nang hindi gumagamit nito.';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(tr => tr.stop());
+          if (recBlobUrl) URL.revokeObjectURL(recBlobUrl);
+          const blob = new Blob(recChunks, { type: 'audio/webm' });
+          recBlobUrl = URL.createObjectURL(blob);
+          player.src = recBlobUrl;
+          player.style.display = 'block';
+          status.textContent = 'Handa nang pakinggan! Ihambing ang iyong bigkas sa modelo sa itaas.';
+        };
+        mediaRecorder.start();
+        btnStart.disabled = true;
+        btnStop.disabled = false;
+        status.textContent = 'Nagre-record... Bigkasin nang malinaw ang salita, saka pindutin ang Itigil.';
+      } catch {
+        status.textContent = 'Walang pahintulot sa mikropono. Opsyonal lamang ito—magpatuloy sa Gawain 1–3 sa ibaba.';
+      }
+    }
+
+    function stopMirrorRec() {
+      const btnStart = document.getElementById('btnRecStart');
+      const btnStop = document.getElementById('btnRecStop');
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+    }
+
+    /* ==================== STATE & GRADING ==================== */
+    let currentLessonNum = 1;
+    let solvedKeys = new Set();
+    let totalTasks = 0;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function updateProgress() {
+      const done = solvedKeys.size;
+      const pct = totalTasks ? Math.round((done / totalTasks) * 100) : 0;
+      const fill = document.getElementById('progFill');
+      const cnt = document.getElementById('progCount');
+      if (fill) fill.style.width = `${pct}%`;
+      if (cnt) cnt.textContent = done === totalTasks
+        ? `${done} / ${totalTasks} tapos — Handa na sa Susunod na Aralin!`
+        : `${done} / ${totalTasks} tapos`;
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'LESSON_PROGRESS',
+          module: 'FIL_PRON',
+          lesson: currentLessonNum,
+          done: done,
+          total: totalTasks,
+          completed: totalTasks > 0 && done >= totalTasks
+        }, '*');
+      }
+    }
+
+    function renderLesson(num) {
+      currentLessonNum = num;
+      const L = LESSONS.find(x => x.num === num) || LESSONS[0];
+      solvedKeys = new Set();
+      totalTasks = L.stressDrills.length + L.sorter.items.length + L.checks.length;
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <span class="badge">GABAY SA PAGBIGKAS SA FILIPINO • ARALIN ${L.num} SA 10</span>
+          <h1>${esc(L.title)}</h1>
+          <p><strong>Layunin:</strong> ${esc(L.goal)}</p>
+        </div>
+
+        <div class="prog-bar-card">
+          <span class="prog-label">Progreso sa Pagsasanay</span>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <span class="prog-count" id="progCount">0 / ${totalTasks} tapos</span>
+        </div>
+
+        <div class="box">
+          <h2>Gabay sa Pagbigkas</h2>
+          ${L.concept}
+          <div class="formula">${esc(L.formula)}</div>
+        </div>
+
+        <div class="box">
+          <h2>Pakinggan at Suriin (Gabay sa Bawat Salita)</h2>
+          <div class="word-grid">
+            ${L.words.map((w, i) => `
+              <div class="word-card">
+                <div class="word-head">
+                  <span class="word-term">${esc(w.word)}</span>
+                  <span class="word-tag">${esc(w.tag)}</span>
+                </div>
+                <span class="word-phon">${esc(w.phon)}</span>
+                <div class="word-tip">${esc(w.tip)}</div>
+                <div class="audio-row">
+                  <button type="button" class="play-btn" onclick="playModel('${esc(w.slug)}', '${esc(w.word)}', 1.0)">▶ Normal (1.0×)</button>
+                  <button type="button" class="play-btn slow" onclick="playModel('${esc(w.slug)}', '${esc(w.word)}', 0.75)">🐢 Mabagal (0.75×)</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <p class="audio-note">Paalala: Ang mga pantig na naka-<strong>MALAKING TITIK</strong> ang may pangunahing diin.</p>
+        </div>
+
+        <div class="box">
+          <h2>Karaniwang Pagkakamali na Dapat Iwasan</h2>
+          <div class="mistake-grid">
+            <div class="col-bad"><strong>✗ Iwasan Ito</strong>${L.bad}</div>
+            <div class="col-ok"><strong>✓ Gawin Ito</strong>${L.ok}</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Gawain 1</span>Pindutin ang Pantig na May Pangunahing Diin</h2>
+          ${L.stressDrills.map((d, di) => `
+            <div class="drill-card" id="sd_${di}">
+              <div class="drill-title">${di + 1}. Pindutin ang pantig na may diin sa: <strong>${esc(d.word)}</strong></div>
+              <div class="syl-row">
+                ${d.syls.map((sy, si) => `
+                  ${si > 0 ? '<span class="syl-dot">·</span>' : ''}
+                  <button type="button" class="syl-btn" onclick="gradeStress(${di}, ${si}, this)">${esc(sy)}</button>
+                `).join('')}
+              </div>
+              <div class="feedback" id="sdfb_${di}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Gawain 2</span>${esc(L.sorter.title)}</h2>
+          ${L.sorter.items.map((item, i) => `
+            <div class="drill-card" id="cl_${i}">
+              <div class="drill-title">${i + 1}. ${esc(item.text)}</div>
+              <div class="opts">
+                ${L.sorter.cats.map((c, ci) => `<button type="button" class="opt-btn" onclick="gradeSort(${i}, ${ci}, this)">${esc(c)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="clfb_${i}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Gawain 3</span>Maikling Pagsasanay</h2>
+          ${L.checks.map((c, qi) => `
+            <div class="drill-card" id="cq_${qi}">
+              <div class="drill-title">${esc(c.q)}</div>
+              <div class="opts stack">
+                ${c.opts.map((o, oi) => `<button type="button" class="opt-btn" onclick="gradeCheck(${qi}, ${oi}, this)">${esc(o)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="cfb_${qi}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2>Opsyonal: Pagsasanay sa Sariling Boses <span class="privacy-pill">Lokal lamang — hindi sine-save</span></h2>
+          <div class="mirror-box">
+            <div style="font-size:0.89rem; color:var(--muted);">Pakinggan muna ang salita sa itaas, mag-record ng maikling bigkas, at pakinggan ang iyong sarili upang maihambing. Mananatili lamang ang audio sa iyong browser at awtomatikong mawawala kapag lumipat ng pahina.</div>
+            <div class="mirror-row">
+              <button type="button" id="btnRecStart" class="btn-sm rec" onclick="startMirrorRec()">● Mag-record</button>
+              <button type="button" id="btnRecStop" class="btn-sm alt" onclick="stopMirrorRec()" disabled>■ Itigil</button>
+              <span id="mirrorStatus" style="font-size:0.86rem; color:var(--primary); font-weight:600;"></span>
+            </div>
+            <audio id="mirrorAudio" controls style="display:none; margin-top:10px; width:100%;"></audio>
+          </div>
+        </div>
+
+        <div class="takeaway"><strong>Mahalagang Aral:</strong> ${esc(L.takeaway)}</div>
+      `;
+      updateProgress();
+    }
+
+    function gradeStress(di, chosen, btn) {
+      const d = LESSONS.find(x => x.num === currentLessonNum).stressDrills[di];
+      document.querySelectorAll(`#sd_${di} .syl-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`sdfb_${di}`);
+      if (chosen === d.ansIdx) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = d.exp;
+        solvedKeys.add(`sd_${di}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Subukan muli — bigkasin nang dahan-dahan at pakinggan kung aling pantig ang mas may bigat.';
+      }
+    }
+
+    function gradeSort(idx, chosen, btn) {
+      const item = LESSONS.find(x => x.num === currentLessonNum).sorter.items[idx];
+      document.querySelectorAll(`#cl_${idx} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`clfb_${idx}`);
+      if (chosen === item.catIdx) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Tama! ' + item.exp;
+        solvedKeys.add(`cl_${idx}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Subukan muli — ' + item.exp;
+      }
+    }
+
+    function gradeCheck(qi, chosen, btn) {
+      const item = LESSONS.find(x => x.num === currentLessonNum).checks[qi];
+      document.querySelectorAll(`#cq_${qi} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`cfb_${qi}`);
+      if (chosen === item.ans) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Tama! ' + item.exp;
+        solvedKeys.add(`c_${qi}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Subukan muli — ' + item.exp;
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const reqLesson = Number(params.get('lesson'));
+    if (reqLesson >= 1 && reqLesson <= 10) {
+      renderLesson(reqLesson);
+    } else {
+      const bar = document.getElementById('pickerBar');
+      const sel = document.getElementById('lessonSelect');
+      bar.style.display = 'flex';
+      sel.innerHTML = LESSONS.map(l => `<option value="${l.num}">Aralin ${l.num}: ${esc(l.title)}</option>`).join('');
+      sel.onchange = () => renderLesson(Number(sel.value));
+      renderLesson(1);
+    }
+  </script>
+</body>
+</html>
