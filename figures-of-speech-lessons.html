@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge Figures of Speech Lessons &amp; Practice</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --gold: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-tx: #166534;
+      --bad-bg: #fee2e2;
+      --bad-tx: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    }
+    .toolbar select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; max-width: 100%; }
+    .hero { background: var(--primary); color: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block; background: #f59e0b; color: #111827; font-weight: 700;
+      font-size: 12px; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.3px; margin-bottom: 6px;
+    }
+    .hero h1 { margin: 4px 0 6px; font-size: 1.32rem; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+
+    .video-card, .box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .video-card { padding: 12px 14px 14px; }
+    .video-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 0.9rem; color: var(--primary);
+    }
+    .video-head a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .video-head a:hover { text-decoration: underline; }
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #0f172a; }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .video-placeholder {
+      background: #eff6ff; border: 1px dashed #93c5fd; border-radius: 8px;
+      padding: 13px 15px; color: #1e3a8a; font-size: 0.9rem;
+    }
+
+    .prog-bar-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .prog-label { font-size: 0.88rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .prog-track { flex: 1; min-width: 140px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: #16a34a; transition: width 0.25s ease; }
+    .prog-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .box h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--primary); }
+    .formula {
+      background: #eff6ff; border-left: 4px solid var(--accent); padding: 10px 14px;
+      border-radius: 6px; font-weight: 600; color: #1e3a8a; margin: 10px 0;
+    }
+    .svg-wrap { background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px; margin: 10px 0; overflow-x: auto; }
+    .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .mistake-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .col-bad, .col-ok { border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; }
+    .col-bad { background: var(--bad-bg); color: var(--bad-tx); border: 1px solid #fecaca; }
+    .col-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid #bbf7d0; }
+    .col-bad strong, .col-ok strong { display: block; margin-bottom: 4px; }
+
+    details.example { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: #f8fafc; }
+    details.example summary { cursor: pointer; font-weight: 600; color: var(--primary); list-style: none; }
+    details.example summary::-webkit-details-marker { display: none; }
+    details.example summary::after { content: "  [Show examples]"; font-weight: 500; font-size: 0.85rem; color: var(--accent); }
+    details.example[open] summary::after { content: "  [Hide examples]"; }
+    .steps { margin: 8px 0 0; padding-left: 18px; font-size: 0.93rem; }
+    .steps li { margin-bottom: 4px; }
+
+    .section-tag {
+      display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+      font-weight: 700; background: #dbeafe; color: #1e40af; padding: 2px 8px;
+      border-radius: 4px; margin-right: 6px; vertical-align: middle;
+    }
+    .drill-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; background: #f8fafc; }
+    .drill-title { font-weight: 600; margin-bottom: 8px; font-size: 0.94rem; }
+    .quote-chip {
+      display: block; background: #fff; border-left: 3px solid var(--gold);
+      padding: 7px 11px; border-radius: 5px; margin-bottom: 8px; font-style: italic; color: var(--primary);
+    }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .opts.stack { flex-direction: column; }
+    .opt-btn {
+      padding: 7px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px;
+      cursor: pointer; font-size: 0.91rem; font-weight: 600; color: var(--text); text-align: left;
+    }
+    .opt-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .opt-btn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .opt-btn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+
+    .feedback { margin-top: 8px; font-size: 0.88rem; padding: 7px 10px; border-radius: 6px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.right { background: var(--ok-bg); color: var(--ok-tx); }
+    .feedback.wrong { background: var(--bad-bg); color: var(--bad-tx); }
+    .takeaway { background: #fefce8; border-left: 4px solid #eab308; padding: 10px 14px; border-radius: 6px; font-size: 0.94rem; }
+    ul.clean { margin: 6px 0 0; padding-left: 18px; }
+    ul.clean li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="pickerBar" class="toolbar" style="display:none;">
+      <strong>Jump to Lesson:</strong>
+      <select id="lessonSelect" aria-label="Select Figures of Speech Lesson"></select>
+    </div>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const VIDEO_LINKS = {
+      1: 'https://www.youtube.com/watch?v=QcLuFHdiCs0', 2: '', 3: '', 4: '', 5: '',
+      6: '', 7: '', 8: '', 9: '', 10: ''
+    };
+
+    const LESSONS = [
+      {
+        num: 1,
+        title: "Literal vs. Figurative Language & Imagery",
+        goal: "Distinguish literal facts from figurative expressions and recognize sensory imagery.",
+        formula: "Literal = Exact dictionary meaning  |  Figurative = Creative / deeper meaning  |  Imagery = Appeals to the 5 senses",
+        concept: `<p>Writers use <strong>literal language</strong> to state exact facts (<em>The bell rang at 8:00 AM</em>) and <strong>figurative language</strong> to create vivid pictures, comparisons, or emotions (<em>Time slipped quietly through our fingers</em>). <strong>Imagery</strong> paints scenes using sight, sound, smell, taste, or touch.</p>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="268" height="66" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+          <text x="144" y="38" fill="#334155" font-size="13" font-weight="700" text-anchor="middle">LITERAL (Exact Fact)</text>
+          <text x="144" y="61" fill="#475569" font-size="12" text-anchor="middle">“The clock struck 8:00 AM.”</text>
+          <rect x="302" y="14" width="268" height="66" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="436" y="38" fill="#1e3a8a" font-size="13" font-weight="700" text-anchor="middle">FIGURATIVE (Creative Meaning)</text>
+          <text x="436" y="61" fill="#1e3a5f" font-size="12" text-anchor="middle">“Time slipped through our fingers.”</text>
+        </svg>`,
+        examples: [
+          "Visual imagery (sight): <em>Golden sunlight spilled across the polished desks.</em>",
+          "Auditory imagery (sound): <em>Dry autumn leaves crunched beneath our shoes.</em>"
+        ],
+        bad: "Reading figurative lines word-for-word (thinking time literally has physical shape slipping through fingers).",
+        ok: "Ask: 'What real idea, feeling, or sensory picture is the author helping me experience?'",
+        classifier: {
+          title: "Literal vs. Figurative",
+          cats: ["Literal Statement", "Figurative Language"],
+          items: [
+            { text: "The room has twenty wooden chairs.", catIdx: 0, exp: "States a plain, measurable fact." },
+            { text: "Time slipped quietly through our fingers.", catIdx: 1, exp: "Creatively shows time passing quickly." },
+            { text: "Hope bloomed again after the long wait.", catIdx: 1, exp: "Compares hope to a flowering plant." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "The crisp autumn leaves crunched beneath our shoes.",
+            q: "Which sense does this imagery appeal to most strongly?",
+            opts: ["Hearing (Auditory)", "Taste (Gustatory)", "Smell (Olfactory)"],
+            ans: 0, exp: "'crunched' creates a clear sound image."
+          },
+          {
+            quote: "Her encouraging words lifted a heavy weight off his shoulders.",
+            q: "What is the real meaning behind this figurative line?",
+            opts: ["He dropped a physical box.", "She helped relieve his stress and worry.", "He walked out of the room."],
+            ans: 1, exp: "'weight' represents emotional stress or burden." }
+        ],
+        checks: [
+          { q: "1. Which sentence is purely LITERAL?", opts: ["His words cut like glass.", "The library closes at 5:00 PM.", "My mind raced at light speed."], ans: 1, exp: "Gives an exact factual schedule." },
+          { q: "2. What is sensory imagery?", opts: ["Language appealing to the five senses", "A list of dates", "A math formula"], ans: 0, exp: "Imagery helps readers see, hear, feel, smell, or taste a scene." },
+          { q: "3. Why do writers use figurative language?", opts: ["To confuse readers", "To express ideas vividly and evoke deeper meaning", "To avoid punctuation"], ans: 1, exp: "Figurative expressions add clarity, vividness, and impact." }
+        ],
+        takeaway: "Literal language tells exact facts; figurative language and sensory imagery make ideas vivid, memorable, and deeply felt."
+      },
+      {
+        num: 2,
+        title: "Simile (Comparisons Using Like or As)",
+        goal: "Identify similes accurately, separate them from literal 'like/as' statements, and interpret the shared quality.",
+        formula: "Simile = Comparing TWO UNLIKE THINGS using LIKE or AS",
+        concept: `<p>A <strong>simile</strong> explicitly compares two different things using <strong>like</strong> or <strong>as</strong> to highlight one striking quality (<em>quiet as a sleeping forest</em>, <em>clear as crystal</em>). Watch out: not every sentence with 'like' is a simile!</p>`,
+        svg: `<svg viewBox="0 0 580 90" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="12" y="16" width="166" height="58" rx="9" fill="#1e3a5f"/>
+          <text x="95" y="50" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Her explanation</text>
+          <rect x="196" y="23" width="108" height="44" rx="22" fill="#f59e0b"/>
+          <text x="250" y="50" fill="#111827" font-size="13" font-weight="700" text-anchor="middle">AS ... AS</text>
+          <rect x="322" y="16" width="246" height="58" rx="9" fill="#2563eb"/>
+          <text x="445" y="50" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">clear crystal (Shared: clarity)</text>
+        </svg>`,
+        examples: [
+          "True simile (2 unlike things): <em>The library was <strong>as quiet as</strong> a sleeping forest.</em>",
+          "NOT a simile (just preference or similar things): <em>I like apples</em> or <em>Ana looks like her sister.</em>"
+        ],
+        bad: "Calling 'I like reading' or 'Carlo looks like his brother' a simile just because it contains the word 'like'.",
+        ok: "Verify TWO UNLIKE things are being compared imaginatively using 'like' or 'as'.",
+        classifier: {
+          title: "True Simile vs. Not a Simile",
+          cats: ["True Simile", "Not a Simile"],
+          items: [
+            { text: "Her smile was as bright as the morning sun.", catIdx: 0, exp: "Compares a smile to the sun using 'as...as'." },
+            { text: "Paolo looks like his older brother.", catIdx: 1, exp: "Literal family resemblance between two similar people." },
+            { text: "He swam like a dolphin through the waves.", catIdx: 0, exp: "Compares a person's swimming to a dolphin using 'like'." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "The exam room was as quiet as a sleeping forest.",
+            q: "What quality is highlighted by this simile?",
+            opts: ["Deep, peaceful stillness", "Loud animal noises", "Cold weather"],
+            ans: 0, exp: "A sleeping forest emphasizes complete silence."
+          },
+          {
+            quote: "Her notes were organized like clockwork.",
+            q: "What does this simile suggest about her notes?",
+            opts: ["They were messy and late.", "They were precise and neatly structured.", "They had pictures of clocks."],
+            ans: 1, exp: "Clockwork stands for precision and order."
+          }
+        ],
+        checks: [
+          { q: "1. Which words typically signal a simile?", opts: ["like and as", "and and but", "very and too"], ans: 0, exp: "Similes make comparisons explicit with 'like' or 'as'." },
+          { q: "2. Identify the simile:", opts: ["The sun smiled at us.", "His explanation was clear as crystal.", "Time is a thief."], ans: 1, exp: "Uses 'as' to compare an explanation to crystal." },
+          { q: "3. Which sentence is NOT a simile?", opts: ["She ran like the wind.", "The desk was as smooth as glass.", "We like quiet mornings."], ans: 2, exp: "Here 'like' is simply a verb meaning 'enjoy'." }
+        ],
+        takeaway: "A true simile compares two unlike things using 'like' or 'as' to spotlight a shared trait."
+      },
+      {
+        num: 3,
+        title: "Metaphor (Direct & Extended Comparisons)",
+        goal: "Recognize direct metaphors and extended metaphors, and distinguish them cleanly from similes.",
+        formula: "Metaphor: A IS B (no 'like' or 'as')  |  Extended Metaphor: Developed across several lines",
+        concept: `<p>A <strong>metaphor</strong> makes a bold, direct comparison by stating one thing <em>is</em> another—without using <em>like</em> or <em>as</em>. When a writer carries that same comparison across several sentences (e.g., comparing college study to sailing a ship with compass, crew, and storms), it is an <strong>extended metaphor</strong>.</p>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="268" height="66" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="144" y="38" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">SIMILE (Uses like / as)</text>
+          <text x="144" y="61" fill="#1e3a5f" font-size="12" text-anchor="middle">“The classroom was <tspan font-weight="700">like</tspan> a beehive.”</text>
+          <rect x="302" y="14" width="268" height="66" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="436" y="38" fill="#166534" font-size="12.5" font-weight="700" text-anchor="middle">METAPHOR (Direct A = B)</text>
+          <text x="436" y="61" fill="#1e3a5f" font-size="12" text-anchor="middle">“The classroom <tspan font-weight="700">became a beehive</tspan>.”</text>
+        </svg>`,
+        examples: [
+          "Direct metaphor: <em>Classroom discipline is the <strong>backbone</strong> of learning.</em>",
+          "Extended metaphor: <em>This bridge program is your launchpad; every lesson fuels your engines for lift-off in First Year.</em>"
+        ],
+        bad: "Calling 'She ran like a cheetah' a metaphor.",
+        ok: "If it uses 'like' or 'as' to compare, it is a <strong>simile</strong>; if it states A is B directly, it is a <strong>metaphor</strong>.",
+        classifier: {
+          title: "Metaphor vs. Simile",
+          cats: ["Metaphor", "Simile"],
+          items: [
+            { text: "Classroom discipline is the backbone of learning.", catIdx: 0, exp: "Directly equates discipline with a backbone—no 'like' or 'as'." },
+            { text: "He runs like the wind.", catIdx: 1, exp: "Uses 'like' → Simile." },
+            { text: "Time is a quiet thief when we procrastinate.", catIdx: 0, exp: "Directly states 'Time is a thief'." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "The classroom became a beehive of busy workers before the deadline.",
+            q: "What does the metaphor 'beehive' emphasize?",
+            opts: ["The room was filled with insects.", "Everyone was actively buzzing with focused energy.", "The class was completely empty."],
+            ans: 1, exp: "Beehives symbolize lively, purposeful teamwork."
+          },
+          {
+            quote: "This semester is a marathon, not a sprint; pace your energy and keep a steady stride to the finish line.",
+            q: "Because the running comparison continues across multiple phrases, this is:",
+            opts: ["An extended metaphor", "An onomatopoeia", "A euphemism"],
+            ans: 0, exp: "Sustaining one comparison across multiple phrases creates an extended metaphor."
+          }
+        ],
+        checks: [
+          { q: "1. How does a metaphor differ from a simile?", opts: ["It compares directly without 'like' or 'as'.", "It only describes sound.", "It is always literal."], ans: 0, exp: "Metaphors drop 'like' and 'as' for a direct equation." },
+          { q: "2. Which sentence is a metaphor?", opts: ["Books are doorways to new worlds.", "Books are like windows.", "Books sat on the table."], ans: 0, exp: "Equates books directly with doorways." },
+          { q: "3. What is an extended metaphor?", opts: ["A metaphor developed across several sentences or a passage", "A two-word contradiction", "A polite substitute"], ans: 0, exp: "An extended metaphor builds one image across multiple lines." }
+        ],
+        takeaway: "Metaphors state that one thing IS another without 'like' or 'as'—making comparisons sharper and more vivid."
+      },
+      {
+        num: 4,
+        title: "Personification (Human Traits in Non-Human Things)",
+        goal: "Identify the non-human subject being personified and the human action, feeling, or quality attributed to it.",
+        formula: "Personification = Non-Human Subject (object / nature / idea) + Human Trait or Action",
+        concept: `<p><strong>Personification</strong> brings objects, nature, or abstract ideas to life by giving them human actions, choices, or emotions (<em>The wind whispered</em>, <em>Opportunity knocked</em>, <em>The tired streetlamp blinked</em>).</p>`,
+        svg: `<svg viewBox="0 0 580 90" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="12" y="16" width="196" height="58" rx="9" fill="#1e3a5f"/>
+          <text x="110" y="40" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">NON-HUMAN SUBJECT</text>
+          <text x="110" y="60" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">The old alarm clock</text>
+          <text x="228" y="51" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle">+</text>
+          <rect x="248" y="16" width="320" height="58" rx="9" fill="#2563eb"/>
+          <text x="408" y="40" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">HUMAN ACTION / FEELING</text>
+          <text x="408" y="60" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">screamed at me to wake up!</text>
+        </svg>`,
+        examples: [
+          "Abstract idea personified: <em><strong>Opportunity</strong> knocked softly on his door.</em>",
+          "Nature personified: <em>The <strong>angry wind</strong> howled through the narrow alley.</em>"
+        ],
+        bad: "Calling 'The dog barked loudly' personification (dogs naturally bark—that is literal!).",
+        ok: "Check that the trait is specifically HUMAN and given to something non-human (objects, weather, time, ideas).",
+        classifier: {
+          title: "Personification vs. Literal / Other Figure",
+          cats: ["Personification", "Not Personification"],
+          items: [
+            { text: "The tired streetlamp blinked before dawn.", catIdx: 0, exp: "A streetlamp cannot literally feel tired or blink." },
+            { text: "The puppy barked at the gate.", catIdx: 1, exp: "Literal animal behavior, not human traits." },
+            { text: "Opportunity knocked softly on his door.", catIdx: 0, exp: "Gives the abstract idea 'opportunity' a human action." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "The angry wind howled through the alley all night.",
+            q: "What human emotion and action are given to the wind?",
+            opts: ["Anger and howling", "Speed and temperature", "Weight and color"],
+            ans: 0, exp: "Wind cannot literally feel angry."
+          },
+          {
+            quote: "My notebook stared back at me, begging to be reviewed.",
+            q: "What is being personified here?",
+            opts: ["The notebook", "The student", "The review"],
+            ans: 0, exp: "The notebook is given human actions (staring and begging)."
+          }
+        ],
+        checks: [
+          { q: "1. Identify the sentence with personification:", opts: ["The exam was a marathon.", "The alarm clock screamed at me.", "She ran like a deer."], ans: 1, exp: "Gives a human action ('screamed') to an alarm clock." },
+          { q: "2. In 'Justice wept at the unfair verdict,' what is personified?", opts: ["Justice", "The verdict", "The courtroom"], ans: 0, exp: "Abstract concept 'Justice' is given the human action 'wept'." },
+          { q: "3. Why is 'The cat slept on the chair' NOT personification?", opts: ["Cats are too small.", "Sleeping is a natural literal action for cats.", "It uses the word 'on'."], ans: 1, exp: "Personification requires giving human-specific qualities to non-human things." }
+        ],
+        takeaway: "Spot personification by asking two questions: Is the subject non-human? Is it doing or feeling something only humans do?"
+      },
+      {
+        num: 5,
+        title: "Hyperbole & Understatement (Litotes)",
+        goal: "Contrast deliberate exaggeration (hyperbole) with intentional downplaying (understatement / litotes).",
+        formula: "Hyperbole = Extreme exaggeration for emphasis  |  Understatement = Deliberately playing something down",
+        concept: `<p><strong>Hyperbole</strong> stretches the truth on purpose to show strong feeling—not to deceive (<em>My backpack weighs a ton!</em>). Its opposite is <strong>understatement</strong> (including <strong>litotes</strong>, which affirms something by negating its opposite: <em>Scoring 98% is not bad at all</em>).</p>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="268" height="66" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="144" y="38" fill="#991b1b" font-size="12.5" font-weight="700" text-anchor="middle">HYPERBOLE (Turn Volume UP)</text>
+          <text x="144" y="61" fill="#1f2937" font-size="12" text-anchor="middle">“My bag weighs a <tspan font-weight="700">ton</tspan>!”</text>
+          <rect x="302" y="14" width="268" height="66" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="436" y="38" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">UNDERSTATEMENT (Turn Volume DOWN)</text>
+          <text x="436" y="61" fill="#1f2937" font-size="12" text-anchor="middle">“Winning 1st place is <tspan font-weight="700">not bad</tspan>.”</text>
+        </svg>`,
+        examples: [
+          "Hyperbole: <em>I have a mountain of homework that will take a thousand years.</em>",
+          "Understatement / Litotes: <em>After winning first place nationwide, Ana said, 'I suppose I did okay.'</em>"
+        ],
+        bad: "Treating a factual statement ('The exam lasted ninety minutes') as hyperbole.",
+        ok: "Look for impossible or wildly extreme numbers/claims for hyperbole, and humorous or modest minimizing for understatement.",
+        classifier: {
+          title: "Hyperbole vs. Understatement vs. Literal",
+          cats: ["Hyperbole", "Understatement", "Literal Fact"],
+          items: [
+            { text: "I waited a million years in the cafeteria line!", catIdx: 0, exp: "Deliberately impossible exaggeration." },
+            { text: "Winning the national championship was 'not bad at all.'", catIdx: 1, exp: "Intentionally downplays a huge achievement (litotes)." },
+            { text: "The orientation lasted forty-five minutes.", catIdx: 2, exp: "Plain factual measurement." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "My backpack weighs a ton today!",
+            q: "What is the speaker actually communicating?",
+            opts: ["The backpack literally weighs 1,000 kg.", "The backpack feels very heavy with books.", "The speaker left the bag at home."],
+            ans: 1, exp: "Hyperbole exaggerates to emphasize how heavy it feels."
+          },
+          {
+            quote: "Standing in a typhoon, he remarked, 'Looks like a light sprinkle.'",
+            q: "What figure of speech creates the humor here?",
+            opts: ["Understatement", "Hyperbole", "Alliteration"],
+            ans: 0, exp: "Calling a typhoon a 'light sprinkle' deliberately downplays reality."
+          }
+        ],
+        checks: [
+          { q: "1. Which sentence is hyperbole?", opts: ["I reviewed three chapters.", "I am so hungry I could eat a horse.", "The test has twenty items."], ans: 1, exp: "Impossible exaggeration for emphasis." },
+          { q: "2. Saying 'Her 100% score is not too shabby' is an example of:", opts: ["Hyperbole", "Understatement (Litotes)", "Simile"], ans: 1, exp: "Affirms excellence modestly by negating its opposite." },
+          { q: "3. True or False: Hyperbole is meant to trick people into believing a lie.", opts: ["True", "False — listeners know it is intentional exaggeration"], ans: 1, exp: "Both speaker and listener recognize it as dramatic emphasis." }
+        ],
+        takeaway: "Hyperbole cranks up the volume with obvious exaggeration; understatement turns the volume down for modest or witty effect."
+      },
+      {
+        num: 6,
+        title: "Irony (Verbal, Situational & Dramatic)",
+        goal: "Distinguish verbal irony, situational irony, and dramatic irony—and separate true irony from simple bad luck.",
+        formula: "Verbal (say opposite)  |  Situational (outcome reverses expectation)  |  Dramatic (audience knows what character doesn't)",
+        concept: `<p><strong>Irony</strong> always centers on a sharp <strong>contrast between appearance/expectation and reality</strong>:</p>
+          <ul class="clean">
+            <li><strong>Verbal Irony:</strong> saying the opposite of what you mean (<em>"What lovely picnic weather!"</em> during a storm).</li>
+            <li><strong>Situational Irony:</strong> the exact opposite of what you would expect happens (<em>A fire station burns down</em>).</li>
+            <li><strong>Dramatic Irony:</strong> the audience knows a crucial fact that a character on stage/page does not yet know.</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="8" y="14" width="176" height="66" rx="9" fill="#1e3a5f"/>
+          <text x="96" y="38" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">VERBAL IRONY</text>
+          <text x="96" y="60" fill="#fff" font-size="11" text-anchor="middle">Words ≠ True Meaning</text>
+          <rect x="202" y="14" width="176" height="66" rx="9" fill="#2563eb"/>
+          <text x="290" y="38" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">SITUATIONAL IRONY</text>
+          <text x="290" y="60" fill="#fff" font-size="11" text-anchor="middle">Expectation ≠ Outcome</text>
+          <rect x="396" y="14" width="176" height="66" rx="9" fill="#0f766e"/>
+          <text x="484" y="38" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">DRAMATIC IRONY</text>
+          <text x="484" y="60" fill="#fff" font-size="11" text-anchor="middle">Audience Knows More</text>
+        </svg>`,
+        examples: [
+          "Situational irony: <em>A marriage counselor files for divorce the day after publishing a book on lasting marriages.</em>",
+          "Dramatic irony: <em>In a play, viewers see the hidden letter in the drawer while the hero searches the whole town for it.</em>"
+        ],
+        bad: "Calling ordinary bad luck ('It rained on my holiday') irony.",
+        ok: "True irony requires an actual reversal of expectation—not just an unfortunate coincidence.",
+        classifier: {
+          title: "Identify the Type of Irony",
+          cats: ["Verbal Irony", "Situational Irony", "Dramatic Irony"],
+          items: [
+            { text: "A fire station burns down while firefighters lecture on fire safety.", catIdx: 1, exp: "The outcome directly reverses what you expect from a fire station." },
+            { text: "Looking at pouring rain, he says, 'What wonderful picnic weather!'", catIdx: 0, exp: "Speaker's words mean the opposite of what is literally said." },
+            { text: "Readers know the package is right behind the door, though the character keeps searching outside.", catIdx: 2, exp: "Audience holds key knowledge the character lacks." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "A pilot who teaches fear-of-flying workshops refuses to board a plane.",
+            q: "Why is this situational irony?",
+            opts: ["Because pilots never talk", "Because the exact person expected to be fearless about flying avoids planes", "Because the audience knows a secret"],
+            ans: 1, exp: "Direct contrast between professional role and actual behavior."
+          },
+          {
+            quote: "After tripping over his own shoelace, Marco laughs and says, 'I am so graceful today.'",
+            q: "What makes this verbal irony?",
+            opts: ["He means the exact opposite of 'graceful'.", "He is comparing himself to an animal.", "He is using sound words."],
+            ans: 0, exp: "He says 'graceful' to poke fun at being clumsy."
+          }
+        ],
+        checks: [
+          { q: "1. Which scenario shows DRAMATIC irony?", opts: ["Saying 'Great job!' after a spill", "The audience sees a surprise party waiting while the birthday guest thinks everyone forgot", "A lock company getting locked out"], ans: 1, exp: "The audience knows something the character does not." },
+          { q: "2. Which scenario is simply bad luck rather than true irony?", opts: ["Dropping your pen before a quiz", "A spelling-bee champion misspelling the word 'champion' on his trophy", "Saying 'How cozy' in a freezing room"], ans: 0, exp: "Dropping a pen is ordinary misfortune, not an expectation reversal." },
+          { q: "3. Verbal irony relies on contrast between:", opts: ["What is said and what is actually meant", "Two rhyming words", "Past and future tense"], ans: 0, exp: "Verbal irony uses opposite wording for effect." }
+        ],
+        takeaway: "Remember the 3 ironies: Verbal = opposite words, Situational = opposite outcome, Dramatic = audience knows a secret the character doesn't."
+      },
+      {
+        num: 7,
+        title: "Sound Devices (Onomatopoeia, Alliteration & Assonance)",
+        goal: "Distinguish sound-imitating words, repeated initial consonant sounds, and repeated internal vowel sounds.",
+        formula: "Onomatopoeia (buzz, crash)  |  Alliteration (Peter Piper picked)  |  Assonance (rain in Spain stays mainly)",
+        concept: `<p>Sound devices make prose and poetry musical and memorable:</p>
+          <ul class="clean">
+            <li><strong>Onomatopoeia:</strong> words that imitate real-world sounds (<em>buzz, crash, sizzle, tick-tock, boomed</em>).</li>
+            <li><strong>Alliteration:</strong> repeating the same <strong>starting consonant sound</strong> in nearby words (<em>bright blue books</em>).</li>
+            <li><strong>Assonance:</strong> repeating the same <strong>vowel sound</strong> inside nearby words (<em>The r<strong>ai</strong>n in Sp<strong>ai</strong>n st<strong>ay</strong>s m<strong>ai</strong>nly in the pl<strong>ai</strong>n</em>).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="8" y="14" width="176" height="66" rx="9" fill="#d97706"/>
+          <text x="96" y="38" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">ONOMATOPOEIA</text>
+          <text x="96" y="60" fill="#fef3c7" font-size="12" text-anchor="middle">buzz · crackle · boom</text>
+          <rect x="202" y="14" width="176" height="66" rx="9" fill="#1e3a5f"/>
+          <text x="290" y="38" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">ALLITERATION</text>
+          <text x="290" y="60" fill="#fff" font-size="12" text-anchor="middle"><tspan font-weight="700">P</tspan>eter <tspan font-weight="700">P</tspan>iper <tspan font-weight="700">p</tspan>icked</text>
+          <rect x="396" y="14" width="176" height="66" rx="9" fill="#2563eb"/>
+          <text x="484" y="38" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">ASSONANCE</text>
+          <text x="484" y="60" fill="#fff" font-size="12" text-anchor="middle">r<tspan font-weight="700">ai</tspan>n in Sp<tspan font-weight="700">ai</tspan>n st<tspan font-weight="700">ay</tspan>s</text>
+        </svg>`,
+        examples: [
+          "Alliteration follows SOUND, not just spelling: <em><strong>c</strong>alm <strong>k</strong>indness</em> alliterates (both /k/), while <em><strong>c</strong>ity <strong>c</strong>at</em> does not (/s/ vs. /k/).",
+          "Onomatopoeia: <em>The thunder <strong>boomed</strong> and <strong>crackled</strong> across the sky.</em>"
+        ],
+        bad: "Thinking 'city cat' is alliteration just because both words start with the letter C.",
+        ok: "Say the phrase out loud—alliteration repeats the same starting SOUND, and assonance repeats VOWEL sounds.",
+        classifier: {
+          title: "Match the Sound Device",
+          cats: ["Onomatopoeia", "Alliteration", "Assonance"],
+          items: [
+            { text: "The thunder BOOMED and CRACKLED.", catIdx: 0, exp: "Words imitate the real sound of thunder." },
+            { text: "Peter Piper picked a peck of pickled peppers.", catIdx: 1, exp: "Repeats the starting /p/ consonant sound." },
+            { text: "Go slow over the road.", catIdx: 2, exp: "Repeats the long 'o' vowel sound." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "The rain in Spain stays mainly in the plain.",
+            q: "Which repeated sound creates assonance here?",
+            opts: ["The long 'a' vowel sound", "The starting 'p' consonant", "A sound-effect word"],
+            ans: 0, exp: "Long 'a' repeats across rain, Spain, stays, mainly, plain."
+          },
+          {
+            quote: "Silent silver stars sparkled softly.",
+            q: "Which device gives this line its rhythmic flow?",
+            opts: ["Alliteration (repeated starting 's' sound)", "Onomatopoeia", "Verbal irony"],
+            ans: 0, exp: "Five consecutive words open with the /s/ sound."
+          }
+        ],
+        checks: [
+          { q: "1. Which word is onomatopoeia?", opts: ["sizzle", "bright", "heavy"], ans: 0, exp: "'sizzle' imitates the sound of frying." },
+          { q: "2. Which pair shows true alliteration by SOUND?", opts: ["city cat", "phone photo", "knight kite"], ans: 1, exp: "Both 'phone' and 'photo' begin with the /f/ sound." },
+          { q: "3. Assonance repeats:", opts: ["Vowel sounds", "Only the last word", "Opposite meanings"], ans: 0, exp: "Assonance focuses on repeated internal vowel sounds." }
+        ],
+        takeaway: "Always listen with your ears: Onomatopoeia = sound effects, Alliteration = starting consonant sounds, Assonance = repeated vowel sounds."
+      },
+      {
+        num: 8,
+        title: "Oxymoron & Paradox (Meaningful Contradictions)",
+        goal: "Distinguish compact two-word opposites (oxymorons) from full self-contradictory statements (paradoxes).",
+        formula: "Oxymoron = 2 opposite words side-by-side (deafening silence)  |  Paradox = Full statement revealing deeper truth (Less is more)",
+        concept: `<p>Both devices pair opposite ideas to grab attention and spark deeper thought—the difference is <strong>size</strong>:</p>
+          <ul class="clean">
+            <li><strong>Oxymoron (compressed — 2 words):</strong> <em>deafening silence, bittersweet, open secret, jumbo shrimp</em>.</li>
+            <li><strong>Paradox (full statement/idea):</strong> <em>Less is more.</em> / <em>The only constant is change.</em> / <em>You must spend money to make money.</em></li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="268" height="66" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="144" y="38" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">OXYMORON (2 Opposite Words)</text>
+          <text x="144" y="61" fill="#1e3a5f" font-size="12" text-anchor="middle">deafening silence · bittersweet</text>
+          <rect x="302" y="14" width="268" height="66" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="436" y="38" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">PARADOX (Full Thought)</text>
+          <text x="436" y="61" fill="#1e3a5f" font-size="12" text-anchor="middle">“Less is more.” · “Only constant is change.”</text>
+        </svg>`,
+        examples: [
+          "Oxymoron: <em>Graduation day was a <strong>bittersweet</strong> moment</em> (bitter + sweet joined into one word/phrase).",
+          "Paradox: <em>The more you learn, the more you realize how much you still do not know.</em>"
+        ],
+        bad: "Calling a full philosophical statement like 'Less is more' an oxymoron.",
+        ok: "Check length: two contradictory words right next to each other = <strong>oxymoron</strong>; a complete contradictory statement = <strong>paradox</strong>.",
+        classifier: {
+          title: "Oxymoron vs. Paradox",
+          cats: ["Oxymoron (Compact Pair)", "Paradox (Full Statement)"],
+          items: [
+            { text: "deafening silence", catIdx: 0, exp: "Two opposite words placed side by side." },
+            { text: "Less is more.", catIdx: 1, exp: "A complete statement that seems contradictory yet proves true." },
+            { text: "open secret", catIdx: 0, exp: "Compact two-word contradiction." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "Saying goodbye after graduation was a bittersweet moment.",
+            q: "Why does 'bittersweet' work so well here?",
+            opts: ["It shows mixed feelings of sadness (leaving) and joy (accomplishment).", "It describes the taste of candy.", "It means nobody felt happy."],
+            ans: 0, exp: "Oxymorons capture complex mixed emotions neatly."
+          },
+          {
+            quote: "The only constant in life is change.",
+            q: "What makes this statement a paradox?",
+            opts: ["'Constant' and 'change' contradict each other, yet the whole sentence expresses a true observation.", "It compares life to a clock.", "It imitates a sound."],
+            ans: 0, exp: "Seemingly contradictory ideas combine into a recognizable truth."
+          }
+        ],
+        checks: [
+          { q: "1. Which phrase is an oxymoron?", opts: ["bright morning", "deafening silence", "tall library"], ans: 1, exp: "'deafening' (loud) and 'silence' (quiet) directly oppose each other." },
+          { q: "2. Which sentence is a paradox?", opts: ["The book is green.", "Slow down to finish faster.", "She opened her notebook."], ans: 1, exp: "Taking care to go steadily often prevents costly mistakes." },
+          { q: "3. What is the quickest way to tell oxymoron from paradox?", opts: ["Oxymoron = 2 opposite words together; Paradox = full statement", "Oxymoron uses 'like'; Paradox uses 'as'", "They mean the exact same thing as simile"], ans: 0, exp: "Scope and length separate them cleanly." }
+        ],
+        takeaway: "Oxymorons pack two opposites right next to each other; paradoxes build a full thought-provoking statement."
+      },
+      {
+        num: 9,
+        title: "Allusion, Metonymy & Synecdoche",
+        goal: "Recognize cultural/literary allusions, associated substitutes (metonymy), and part-for-whole terms (synecdoche).",
+        formula: "Allusion (famous reference)  |  Metonymy (related symbol)  |  Synecdoche (part stands for whole)",
+        concept: `<p>These three figures compress big ideas into a few memorable words:</p>
+          <ul class="clean">
+            <li><strong>Allusion:</strong> a brief reference to a famous literary, historical, or biblical person/event (<em>Achilles' heel, the patience of Job</em>).</li>
+            <li><strong>Metonymy:</strong> substituting a closely associated object/symbol (<em>The <strong>pen</strong> is mightier than the <strong>sword</strong></em>; <em>the <strong>Crown</strong></em> for monarchy).</li>
+            <li><strong>Synecdoche:</strong> using an actual <strong>part</strong> to represent the <strong>whole</strong> (<em>All <strong>hands</strong> on deck</em> = sailors; <em>new <strong>wheels</strong></em> = car).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="8" y="14" width="176" height="66" rx="9" fill="#1e3a5f"/>
+          <text x="96" y="38" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">ALLUSION</text>
+          <text x="96" y="60" fill="#fff" font-size="11.5" text-anchor="middle">“Achilles' heel”</text>
+          <rect x="202" y="14" width="176" height="66" rx="9" fill="#2563eb"/>
+          <text x="290" y="38" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">METONYMY</text>
+          <text x="290" y="60" fill="#fff" font-size="11.5" text-anchor="middle">“pen” = writing</text>
+          <rect x="396" y="14" width="176" height="66" rx="9" fill="#0f766e"/>
+          <text x="484" y="38" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">SYNECDOCHE</text>
+          <text x="484" y="60" fill="#fff" font-size="11.5" text-anchor="middle">“all hands” = sailors</text>
+        </svg>`,
+        examples: [
+          "Metonymy vs. Synecdoche test: Is the word physically PART of the thing? A <em>hand</em> IS physically part of a sailor (<strong>Synecdoche</strong>). A <em>crown</em> is NOT physically part of a king's body—it is an associated symbol (<strong>Metonymy</strong>)."
+        ],
+        bad: "Mixing up metonymy and synecdoche.",
+        ok: "Ask: 'Is it an actual physical PART of the whole?' Yes → Synecdoche. No, just a related symbol → Metonymy.",
+        classifier: {
+          title: "Allusion vs. Metonymy vs. Synecdoche",
+          cats: ["Allusion", "Metonymy", "Synecdoche"],
+          items: [
+            { text: "Math fractions used to be his Achilles' heel.", catIdx: 0, exp: "Refers to the Greek myth of Achilles." },
+            { text: "All hands on deck before the event starts!", catIdx: 2, exp: "'hands' (a body part) represents whole people." },
+            { text: "The pen is mightier than the sword.", catIdx: 1, exp: "'pen' symbolizes writing/ideas; 'sword' symbolizes warfare." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "She showed the patience of Job during the long registration line.",
+            q: "Why is this an allusion?",
+            opts: ["It references a well-known biblical figure known for endurance.", "It uses a part for a whole.", "It repeats vowel sounds."],
+            ans: 0, exp: "Allusions draw on shared cultural, historical, or biblical knowledge."
+          },
+          {
+            quote: "Malacañang issued an official holiday announcement.",
+            q: "Using the palace name to refer to the presidency is an example of:",
+            opts: ["Metonymy", "Simile", "Onomatopoeia"],
+            ans: 0, exp: "The building is closely associated with the office/administration."
+          }
+        ],
+        checks: [
+          { q: "1. Calling a new car 'new wheels' is:", opts: ["Synecdoche (part for whole)", "Allusion", "Oxymoron"], ans: 0, exp: "Wheels are a physical part representing the entire vehicle." },
+          { q: "2. Referring to the judiciary as 'the bench' is:", opts: ["Metonymy", "Hyperbole", "Alliteration"], ans: 0, exp: "The bench is a symbol closely associated with judges." },
+          { q: "3. Calling a generous stranger 'a Good Samaritan' is:", opts: ["Onomatopoeia", "Allusion", "Paradox"], ans: 1, exp: "Alludes to the well-known biblical parable." }
+        ],
+        takeaway: "Allusion = famous reference; Synecdoche = physical part stands for whole; Metonymy = associated symbol replaces the concept."
+      },
+      {
+        num: 10,
+        title: "Euphemism, Idioms & Mixed Figures Review",
+        goal: "Identify polite euphemisms, interpret common idioms accurately, and distinguish mixed figures of speech in context.",
+        formula: "Euphemism = Polite/softer substitute  |  Idiom = Fixed phrase whose meaning differs from individual words",
+        concept: `<p>Everyday English and formal announcements rely heavily on two final devices:</p>
+          <ul class="clean">
+            <li><strong>Euphemism:</strong> replaces a harsh, blunt, or sensitive term with a gentler one (<em>passed away</em> for died; <em>workforce downsizing</em> for layoffs; <em>between jobs</em> for unemployed).</li>
+            <li><strong>Idiom:</strong> a fixed cultural expression whose meaning cannot be guessed word-by-word (<em>break a leg</em> = good luck; <em>burn the midnight oil</em> = study/work late; <em>hit the books</em> = study hard).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="268" height="66" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="144" y="38" fill="#166534" font-size="12.5" font-weight="700" text-anchor="middle">EUPHEMISM (Gentler Phrasing)</text>
+          <text x="144" y="61" fill="#1f2937" font-size="12" text-anchor="middle">“passed away” · “between jobs”</text>
+          <rect x="302" y="14" width="268" height="66" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="436" y="38" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">IDIOM (Fixed Cultural Meaning)</text>
+          <text x="436" y="61" fill="#1f2937" font-size="12" text-anchor="middle">“burn the midnight oil” = study late</text>
+        </svg>`,
+        examples: [
+          "Euphemism: <em>The company announced <strong>workforce downsizing</strong></em> (softer term for firing/layoffs).",
+          "Mixed review: <em>as quiet as a mouse</em> (Simile) · <em>the wind sang</em> (Personification) · <em>bittersweet</em> (Oxymoron) · <em>break a leg</em> (Idiom)."
+        ],
+        bad: "Translating English idioms literally word-for-word (thinking 'break a leg' wishes someone harm!).",
+        ok: "Learn high-frequency idioms as whole units and check surrounding context clues when encountering new ones.",
+        classifier: {
+          title: "Mixed Figures Final Classifier",
+          cats: ["Euphemism", "Idiom", "Metaphor / Personification"],
+          items: [
+            { text: "He is currently 'between jobs.'", catIdx: 0, exp: "Gentler way of saying unemployed." },
+            { text: "She had to 'burn the midnight oil' before finals.", catIdx: 1, exp: "Fixed idiom meaning studying late into the night." },
+            { text: "The deadline chased us all week.", catIdx: 2, exp: "Personification—gives a deadline the human action 'chased'." }
+          ]
+        },
+        decoders: [
+          {
+            quote: "Before her speech, her classmates whispered, 'Break a leg!'",
+            q: "What did her classmates mean?",
+            opts: ["Good luck on your presentation!", "Walk more slowly.", "Stop speaking early."],
+            ans: 0, exp: "'Break a leg' is a classic performance idiom meaning good luck."
+          },
+          {
+            quote: "Let us hit the books early so we feel confident on Friday.",
+            q: "What does the idiom 'hit the books' mean?",
+            opts: ["Drop your textbooks", "Begin studying seriously", "Close the library"],
+            ans: 1, exp: "'Hit the books' means to study with focus."
+          }
+        ],
+        checks: [
+          { q: "1. Saying someone 'passed away' instead of 'died' is:", opts: ["Euphemism", "Hyperbole", "Oxymoron"], ans: 0, exp: "A gentle, respectful substitute for a sensitive topic." },
+          { q: "2. What does 'burn the midnight oil' mean?", opts: ["Work or study late at night", "Cook dinner", "Turn off the lights"], ans: 0, exp: "Refers historically to studying late by lamp light." },
+          { q: "3. Which figure softens unpleasant news?", opts: ["Euphemism", "Onomatopoeia", "Alliteration"], ans: 0, exp: "Euphemisms soften harsh or awkward truths." }
+        ],
+        takeaway: "Euphemisms soften sensitive truths, idioms carry fixed cultural meanings, and reading closely lets you recognize any figure of speech in context."
+      }
+    ];
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function parseVideoUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s || /PASTE_YOUTUBE|PASTE_VIDEO/i.test(s)) return null;
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) {
+        return { embed: `https://www.youtube.com/embed/${s}?rel=0`, watch: `https://www.youtube.com/watch?v=${s}`, type: 'YouTube' };
+      }
+      const yt = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (yt) return { embed: `https://www.youtube.com/embed/${yt[1]}?rel=0`, watch: `https://www.youtube.com/watch?v=${yt[1]}`, type: 'YouTube' };
+      const gd = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (gd) return { embed: `https://drive.google.com/file/d/${gd[1]}/preview`, watch: s, type: 'Google Drive' };
+      return null;
+    }
+
+    let currentLessonNum = 1;
+    let solvedKeys = new Set();
+    let totalTasks = 0;
+
+    function updateProgress() {
+      const done = solvedKeys.size;
+      const pct = totalTasks ? Math.round((done / totalTasks) * 100) : 0;
+      const fill = document.getElementById('progFill');
+      const cnt = document.getElementById('progCount');
+      if (fill) fill.style.width = `${pct}%`;
+      if (cnt) cnt.textContent = done === totalTasks
+        ? `${done} / ${totalTasks} done — Ready for Next Lesson!`
+        : `${done} / ${totalTasks} completed`;
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'LESSON_PROGRESS',
+          module: 'FOS_BASIC',
+          lesson: currentLessonNum,
+          done: done,
+          total: totalTasks,
+          completed: totalTasks > 0 && done >= totalTasks
+        }, '*');
+      }
+    }
+
+    function renderLesson(num, videoParam) {
+      currentLessonNum = num;
+      const L = LESSONS.find(x => x.num === num) || LESSONS[0];
+      solvedKeys = new Set();
+      totalTasks = L.classifier.items.length + L.decoders.length + L.checks.length;
+
+      const rawVid = (videoParam !== undefined && videoParam !== '') ? videoParam : (VIDEO_LINKS[L.num] || '');
+      const vid = parseVideoUrl(rawVid);
+
+      const videoHtml = vid
+        ? `<div class="video-card">
+             <div class="video-head">
+               <strong>Lesson ${L.num} Video (${vid.type})</strong>
+               <a href="${esc(vid.watch)}" target="_blank" rel="noopener noreferrer">Open Video in New Tab ↗</a>
+             </div>
+             <div class="video-wrap">
+               <iframe src="${esc(vid.embed)}" title="${esc(L.title)}"
+                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+             </div>
+           </div>`
+        : `<div class="video-card">
+             <div class="video-placeholder">
+               <strong>Video Lesson Slot Ready:</strong> When a video link is added for Lesson ${L.num} in the <em>Lessons</em> sheet, it will appear right here above the interactive exercises. Use the visual guide and practice tools below to master this lesson now.
+             </div>
+           </div>`;
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <span class="badge">FIGURES OF SPEECH • LESSON ${L.num} OF 10</span>
+          <h1>${esc(L.title)}</h1>
+          <p><strong>Goal:</strong> ${esc(L.goal)}</p>
+        </div>
+
+        ${videoHtml}
+
+        <div class="prog-bar-card">
+          <span class="prog-label">Practice Progress</span>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <span class="prog-count" id="progCount">0 / ${totalTasks} completed</span>
+        </div>
+
+        <div class="box">
+          <h2>Core Concept &amp; Visual Guide</h2>
+          ${L.concept}
+          <div class="formula">${esc(L.formula)}</div>
+          <div class="svg-wrap">${L.svg}</div>
+          <details class="example">
+            <summary>Worked Examples &amp; Tips</summary>
+            <ol class="steps">${L.examples.map(s => `<li>${s}</li>`).join('')}</ol>
+          </details>
+        </div>
+
+        <div class="box">
+          <h2>Common Mistake to Avoid</h2>
+          <div class="mistake-grid">
+            <div class="col-bad"><strong>✗ Avoid This</strong>${L.bad}</div>
+            <div class="col-ok"><strong>✓ Do This Instead</strong>${L.ok}</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 1</span>${esc(L.classifier.title)}</h2>
+          ${L.classifier.items.map((item, i) => `
+            <div class="drill-card" id="cl_${i}">
+              <div class="drill-title">${i + 1}. ${esc(item.text)}</div>
+              <div class="opts">
+                ${L.classifier.cats.map((c, ci) => `<button class="opt-btn" onclick="gradeCls(${i}, ${ci}, this)">${esc(c)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="clfb_${i}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 2</span>Meaning &amp; Signal Decoder</h2>
+          ${L.decoders.map((d, di) => `
+            <div class="drill-card" id="dc_${di}">
+              <span class="quote-chip">“${esc(d.quote)}”</span>
+              <div class="drill-title">${di + 1}. ${esc(d.q)}</div>
+              <div class="opts stack">
+                ${d.opts.map((o, oi) => `<button class="opt-btn" onclick="gradeDec(${di}, ${oi}, this)">${esc(o)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="dcfb_${di}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 3</span>Quick Practice Check</h2>
+          ${L.checks.map((c, qi) => `
+            <div class="drill-card" id="cq_${qi}">
+              <div class="drill-title">${esc(c.q)}</div>
+              <div class="opts stack">
+                ${c.opts.map((o, oi) => `<button class="opt-btn" onclick="gradeCheck(${qi}, ${oi}, this)">${esc(o)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="cfb_${qi}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="takeaway"><strong>Key Takeaway:</strong> ${esc(L.takeaway)}</div>
+      `;
+      updateProgress();
+    }
+
+    function gradeCls(idx, chosen, btn) {
+      const item = LESSONS.find(x => x.num === currentLessonNum).classifier.items[idx];
+      document.querySelectorAll(`#cl_${idx} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`clfb_${idx}`);
+      if (chosen === item.catIdx) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + item.exp;
+        solvedKeys.add(`cl_${idx}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — ' + item.exp;
+      }
+    }
+
+    function gradeDec(di, chosen, btn) {
+      const d = LESSONS.find(x => x.num === currentLessonNum).decoders[di];
+      document.querySelectorAll(`#dc_${di} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`dcfb_${di}`);
+      if (chosen === d.ans) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + d.exp;
+        solvedKeys.add(`dc_${di}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — ' + d.exp;
+      }
+    }
+
+    function gradeCheck(qi, chosen, btn) {
+      const item = LESSONS.find(x => x.num === currentLessonNum).checks[qi];
+      document.querySelectorAll(`#cq_${qi} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`cfb_${qi}`);
+      if (chosen === item.ans) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + item.exp;
+        solvedKeys.add(`c_${qi}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — ' + item.exp;
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const reqLesson = Number(params.get('lesson'));
+    const vidParam = params.get('v') || '';
+    if (reqLesson >= 1 && reqLesson <= 10) {
+      renderLesson(reqLesson, vidParam);
+    } else {
+      const bar = document.getElementById('pickerBar');
+      const sel = document.getElementById('lessonSelect');
+      bar.style.display = 'flex';
+      sel.innerHTML = LESSONS.map(l => `<option value="${l.num}">Lesson ${l.num}: ${esc(l.title)}</option>`).join('');
+      sel.onchange = () => renderLesson(Number(sel.value), '');
+      renderLesson(1, vidParam);
+    }
+  </script>
+</body>
+</html>
