@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Pronunciation Guide — Lessons &amp; Practice</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --gold: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-tx: #166534;
+      --bad-bg: #fee2e2;
+      --bad-tx: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55; font-size: 15px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    }
+    .toolbar select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; max-width: 100%; }
+    .hero { background: var(--primary); color: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block; background: #f59e0b; color: #111827; font-weight: 700;
+      font-size: 12px; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.3px; margin-bottom: 6px;
+    }
+    .hero h1 { margin: 4px 0 6px; font-size: 1.3rem; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 0.92rem; opacity: 0.93; }
+
+    .prog-bar-card, .box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .prog-bar-card { padding: 10px 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .prog-label { font-size: 0.88rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .prog-track { flex: 1; min-width: 140px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: #16a34a; transition: width 0.25s ease; }
+    .prog-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .box h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--primary); }
+    .formula {
+      background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 10px 14px;
+      border-radius: 6px; font-weight: 600; color: #1e3a8a; margin: 10px 0;
+    }
+    .mistake-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .col-bad, .col-ok { border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; }
+    .col-bad { background: var(--bad-bg); color: var(--bad-tx); border: 1px solid #fecaca; }
+    .col-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid #bbf7d0; }
+    .col-bad strong, .col-ok strong { display: block; margin-bottom: 4px; }
+
+    .word-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px; margin-top: 8px;
+    }
+    .word-card {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      background: #f8fafc; display: flex; flex-direction: column; gap: 5px;
+    }
+    .word-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .word-term { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
+    .word-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: #dbeafe; color: #1e40af; white-space: nowrap;
+    }
+    .word-phon {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.94rem; font-weight: 700; color: #b45309; background: #fef3c7;
+      padding: 4px 8px; border-radius: 6px; display: inline-block; align-self: flex-start;
+    }
+    .word-tip { font-size: 0.85rem; color: var(--muted); }
+    .audio-row { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+    .play-btn {
+      padding: 5px 10px; border: 1px solid #93c5fd; background: #fff; color: #1d4ed8;
+      border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .play-btn:hover { background: #eff6ff; border-color: #2563eb; }
+    .play-btn.slow { color: #334155; border-color: #cbd5e1; }
+    .audio-note { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; }
+
+    .mirror-box { background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 12px 14px; }
+    .mirror-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .btn-sm {
+      padding: 7px 14px; border: none; border-radius: 7px; font-size: 0.86rem;
+      font-weight: 700; cursor: pointer; background: var(--primary); color: #fff;
+    }
+    .btn-sm.rec { background: #dc2626; }
+    .btn-sm.alt { background: #e2e8f0; color: var(--text); }
+    .btn-sm:disabled { opacity: 0.45; cursor: not-allowed; }
+    .privacy-pill {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; color: #166534;
+      background: #dcfce7; padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+    }
+
+    .section-tag {
+      display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+      font-weight: 700; background: #dbeafe; color: #1e40af; padding: 2px 8px;
+      border-radius: 4px; margin-right: 6px; vertical-align: middle;
+    }
+    .drill-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; background: #f8fafc; }
+    .drill-title { font-weight: 600; margin-bottom: 8px; font-size: 0.94rem; }
+    .syl-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 6px; }
+    .syl-btn {
+      padding: 8px 14px; border: 2px solid #cbd5e1; background: #fff; border-radius: 8px;
+      font-size: 0.98rem; font-weight: 800; color: var(--primary); cursor: pointer;
+    }
+    .syl-btn:hover { background: #eff6ff; border-color: var(--accent); }
+    .syl-btn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .syl-btn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+    .syl-dot { color: #94a3b8; font-weight: 800; }
+
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .opts.stack { flex-direction: column; }
+    .opt-btn {
+      padding: 7px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px;
+      cursor: pointer; font-size: 0.91rem; font-weight: 600; color: var(--text); text-align: left;
+    }
+    .opt-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .opt-btn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .opt-btn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+
+    .feedback { margin-top: 8px; font-size: 0.88rem; padding: 7px 10px; border-radius: 6px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.right { background: var(--ok-bg); color: var(--ok-tx); }
+    .feedback.wrong { background: var(--bad-bg); color: var(--bad-tx); }
+    .takeaway { background: #fefce8; border-left: 4px solid #eab308; padding: 10px 14px; border-radius: 6px; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="pickerBar" class="toolbar" style="display:none;">
+      <strong>Jump to Lesson:</strong>
+      <select id="lessonSelect" aria-label="Select English Pronunciation Lesson"></select>
+    </div>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const LESSONS = [
+      {
+        num: 1,
+        title: "Tense vs. Lax English Vowels",
+        goal: "Distinguish tense (long) vowels from lax (short) vowels so minimal pairs stay clear.",
+        formula: "Tense (held slightly longer): leave / seek / sheep / fool  |  Lax (quick & relaxed): live / sick / ship / full",
+        concept: `<p>Filipino has five pure vowels, whereas English has over a dozen vowel sounds. One of the biggest clarity upgrades is separating <strong>tense vowels</strong> (lips stretched or rounded firmly) from <strong>lax vowels</strong> (mouth relaxed and quick).</p>`,
+        bad: "Pronouncing 'leave' and 'live' or 'seek' and 'sick' with the exact same vowel length.",
+        ok: "Stretch tense vowels cleanly (<strong>lEEve, sEEk, fOOl</strong>) and keep lax vowels quick and relaxed (<strong>lIv, sIck, fUll</strong>).",
+        words: [
+          { word: "leave / live", slug: "leave-live", phon: "LEEV / liv", tag: "/iː/ vs /ɪ/", tip: "Smile slightly for 'leave'; relax lips for 'live'." },
+          { word: "seek / sick", slug: "seek-sick", phon: "SEEK / sik", tag: "/iː/ vs /ɪ/", tip: "'Seek first' uses a long, clear EE." },
+          { word: "sheep / ship", slug: "sheep-ship", phon: "SHEEP / ship", tag: "/iː/ vs /ɪ/", tip: "'Sheep' holds the vowel longer than 'ship'." },
+          { word: "beat / bit", slug: "beat-bit", phon: "BEET / bit", tag: "/iː/ vs /ɪ/", tip: "Keep 'bit' short and relaxed." },
+          { word: "fool / full", slug: "fool-full", phon: "FOOL / ful", tag: "/uː/ vs /ʊ/", tip: "Round lips tightly for 'fool'; relax for 'full'." },
+          { word: "peace / piece", slug: "peace-piece", phon: "PEES / PEES", tag: "Tense /iː/", tip: "Both share the same tense EE sound." }
+        ],
+        stressDrills: [
+          { word: "seek (1 tense syllable)", syls: ["seek"], ansIdx: 0, exp: "Hold the tense /iː/ clearly—never shorten it to 'sick'." },
+          { word: "kingdom", syls: ["KING", "dom"], ansIdx: 0, exp: "First syllable carries the relaxed lax /ɪ/: KING-dum." }
+        ],
+        sorter: {
+          title: "Sort by Vowel Type",
+          cats: ["Tense / Long (/iː/ or /uː/)", "Lax / Short (/ɪ/ or /ʊ/)"],
+          items: [
+            { text: "seek", catIdx: 0, exp: "Tense long /iː/ (as in sheep)." },
+            { text: "live (verb: to dwell)", catIdx: 1, exp: "Lax short /ɪ/ (as in ship)." },
+            { text: "full", catIdx: 1, exp: "Lax short /ʊ/ (contrast with tense 'fool')." }
+          ]
+        },
+        checks: [
+          { q: "1. Which pair contrasts a tense vowel and a lax vowel?", opts: ["leave / live", "pen / ten", "cat / bat"], ans: 0, exp: "'leave' (/iː/) vs. 'live' (/ɪ/)." },
+          { q: "2. Which word shares the tense /iː/ sound of 'sheep'?", opts: ["ship", "seek", "bit"], ans: 1, exp: "'seek' uses the long tense /iː/." },
+          { q: "3. Which pair contrasts /uː/ and /ʊ/?", opts: ["fool / full", "bed / bad", "top / mop"], ans: 0, exp: "'fool' is tense /uː/; 'full' is lax /ʊ/." }
+        ],
+        takeaway: "Separating tense and lax vowels prevents mix-ups like 'seek/sick' and 'leave/live' in formal reading."
+      },
+      {
+        num: 2,
+        title: "The Schwa (/ə/) & Stress-Timed English Rhythm",
+        goal: "Use the relaxed schwa sound in unstressed syllables so multi-syllable English words flow naturally.",
+        formula: "Stressed syllable = LONGER, CLEARER, HIGHER  |  Unstressed syllable = quick, relaxed 'uh' (schwa /ə/)",
+        concept: `<p>Unlike Filipino, where every syllable gets nearly equal time, English is <strong>stress-timed</strong>. Unstressed vowels relax into the quick, soft <strong>schwa</strong> (<em>"uh"</em>)—like the first syllable of <em><strong>a</strong>-BOUT</em>, <em><strong>a</strong>-POS-tle</em>, and <em>Je-RU-s<strong>a</strong>-l<strong>e</strong>m</em>.</p>`,
+        bad: "Giving every syllable equal heavy weight ('A-POS-TUL', 'JE-RU-SA-LEM').",
+        ok: "Make the stressed syllable stand out and relax unstressed vowels: <strong>uh-POS-ul</strong>, <strong>juh-ROO-suh-lum</strong>.",
+        words: [
+          { word: "about", slug: "about", phon: "uh-BOWT", tag: "2 syl.", tip: "First 'a' relaxes into a light 'uh'." },
+          { word: "apostle", slug: "apostle", phon: "uh-POS-ul", tag: "3 syl.", tip: "Silent 't'! Stress squarely on POS." },
+          { word: "salvation", slug: "salvation", phon: "sal-VAY-shun", tag: "3 syl.", tip: "Ending '-tion' relaxes to '-shun'." },
+          { word: "Jerusalem", slug: "jerusalem-l2", phon: "juh-ROO-suh-lum", tag: "4 syl.", tip: "Only ROO gets full length; the other three relax." },
+          { word: "covenant", slug: "covenant", phon: "KUV-uh-nunt", tag: "3 syl.", tip: "First syllable strong; last two relax into schwa." },
+          { word: "obedience", slug: "obedience", phon: "oh-BEE-dee-uns", tag: "4 syl.", tip: "Strong BEE; light '-uns' at the end." }
+        ],
+        stressDrills: [
+          { word: "apostle", syls: ["a", "pos", "tle"], ansIdx: 1, exp: "Correct! uh-POS-ul (and notice the silent 't')." },
+          { word: "salvation", syls: ["sal", "va", "tion"], ansIdx: 1, exp: "Correct! sal-VAY-shun." },
+          { word: "obedience", syls: ["o", "be", "di", "ence"], ansIdx: 1, exp: "Correct! oh-BEE-dee-uns." }
+        ],
+        sorter: {
+          title: "Stressed vs. Relaxed (Schwa) Syllable",
+          cats: ["Stressed (Clear & Long)", "Unstressed (Quick Schwa 'uh')"],
+          items: [
+            { text: "First syllable of 'a-BOUT' (uh-)", catIdx: 1, exp: "Relaxed schwa before the stressed syllable." },
+            { text: "Second syllable of 'a-POS-tle' (POS)", catIdx: 0, exp: "Carries the full primary stress." },
+            { text: "Last syllable of 'sal-VA-tion' (-shun)", catIdx: 1, exp: "Relaxes to quick '-shun'." }
+          ]
+        },
+        checks: [
+          { q: "1. What is the schwa (/ə/) sound?", opts: ["A quick, relaxed 'uh' in unstressed syllables", "A loud stressed vowel", "A rolled 'r'"], ans: 0, exp: "Schwa is the most common vowel sound in English." },
+          { q: "2. Which syllable is stressed in 'apostle'?", opts: ["A-pos-tle", "a-POS-tle", "a-pos-TLE"], ans: 1, exp: "uh-POS-ul (with a silent 't')." },
+          { q: "3. Which syllable is stressed in 'salvation'?", opts: ["SAL-va-tion", "sal-VAY-shun", "sal-va-TION"], ans: 1, exp: "Primary stress falls right before '-tion'." }
+        ],
+        takeaway: "Relaxing unstressed syllables into a quick 'uh' makes your English rhythm sound smooth, clear, and effortless."
+      },
+      {
+        num: 3,
+        title: "Key Consonants (f/p, v/b, Voiced & Voiceless th)",
+        goal: "Produce clean f/p, v/b, and voiced/voiceless th contrasts in academic and biblical words.",
+        formula: "f / v = Upper teeth lightly touch lower lip  |  p / b = Both lips press together  |  th = Tongue tip lightly between teeth",
+        concept: `<p>Three consonant pairs deserve focused mouth placement:</p>
+          <ul>
+            <li><strong>/f/ vs. /p/:</strong> upper teeth on lower lip for <em><strong>Ph</strong>ilippians, <strong>f</strong>aith</em> vs. both lips popping for <em><strong>P</strong>aul, <strong>p</strong>ath</em>.</li>
+            <li><strong>/v/ vs. /b/:</strong> upper teeth on lower lip + throat vibration for <em><strong>v</strong>erse, Da<strong>v</strong>id</em> vs. both lips for <em><strong>b</strong>est, <strong>B</strong>ethany</em>.</li>
+            <li><strong>Voiceless /θ/ vs. Voiced /ð/:</strong> air only for <em>fai<strong>th</strong>, pa<strong>th</strong>, <strong>Th</strong>essalonians</em> vs. vocal cord buzz for <em>brea<strong>the</strong>, <strong>th</strong>ey</em>.</li>
+          </ul>`,
+        bad: "Replacing /f/ with /p/ ('Pilippians'), /v/ with /b/ ('berse'), or 'th' with hard /t/ or /d/ ('pait', 'dat').",
+        ok: "Touch teeth to lower lip for <strong>f / v</strong>, and let the tongue tip peek between teeth for <strong>th</strong>.",
+        words: [
+          { word: "faith / path", slug: "faith-path", phon: "FAYTH / PATH", tag: "Voiceless th", tip: "Tongue tip gently between teeth; blow soft air." },
+          { word: "breath / breathe", slug: "breath-breathe", phon: "BRETH / BREEDH", tag: "/θ/ vs /ð/", tip: "Noun 'breath' = air only; verb 'breathe' = throat vibrates." },
+          { word: "verse / best", slug: "verse-best", phon: "VURS / BEST", tag: "/v/ vs /b/", tip: "Top teeth touch lower lip for 'verse'." },
+          { word: "Philippians", slug: "philippians-l3", phon: "fi-LIP-ee-unz", tag: "ph = /f/", tip: "Starts with /f/ (teeth on lower lip), then crisp /p/ in LIP." },
+          { word: "David", slug: "david", phon: "DAY-vid", tag: "Voiced /v/", tip: "Clean /v/ in the middle—not 'DAY-bid'." },
+          { word: "Bethany", slug: "bethany", phon: "BETH-uh-nee", tag: "Voiceless th", tip: "Clean /b/ at start and soft voiceless 'th'." }
+        ],
+        stressDrills: [
+          { word: "Bethany", syls: ["BETH", "a", "ny"], ansIdx: 0, exp: "Correct! BETH-uh-nee." },
+          { word: "David", syls: ["DA", "vid"], ansIdx: 0, exp: "Correct! DAY-vid (with voiced /v/)." }
+        ],
+        sorter: {
+          title: "Sort by Mouth Placement",
+          cats: ["Teeth on Lower Lip (/f/ or /v/)", "Tongue Between Teeth (th)"],
+          items: [
+            { text: "verse (VURS)", catIdx: 0, exp: "Voiced /v/ uses upper teeth lightly on lower lip." },
+            { text: "breathe (BREEDH)", catIdx: 1, exp: "Voiced /ð/ places tongue tip between teeth." },
+            { text: "Philippians (starts with /f/)", catIdx: 0, exp: "'ph' is pronounced /f/ with teeth on lower lip." }
+          ]
+        },
+        checks: [
+          { q: "1. How is voiceless 'th' (/θ/) in 'faith' produced?", opts: ["Tongue tip lightly between teeth with gentle airflow", "Both lips pressed tightly", "Tongue tapping behind upper ridge like 't'"], ans: 0, exp: "Gentle airflow over the tongue tip creates /θ/." },
+          { q: "2. Which word has a VOICED 'th' (/ð/)?", opts: ["faith", "breathe", "path"], ans: 1, exp: "Feel your throat vibrate on the end of 'breathe'." },
+          { q: "3. Which word begins with a voiced /v/ sound?", opts: ["best", "verse", "first"], ans: 1, exp: "'verse' begins with voiced /v/." }
+        ],
+        takeaway: "Use a mirror once to check teeth-on-lip for f/v and tongue-between-teeth for th—clean articulation follows immediately."
+      },
+      {
+        num: 4,
+        title: "Final Consonants, -s/-es & -ed Endings",
+        goal: "Pronounce final consonant clusters clearly and apply the exact sounds of -ed and -s/-es endings.",
+        formula: "-ed: /t/ (walked) · /d/ (called) · /ɪd/ after t/d ONLY (waited)  |  -s/-es: /s/ · /z/ · /ɪz/ (churches)",
+        concept: `<p>Dropping final consonants makes past tense or plural nouns disappear. For <strong>-ed</strong>, only add an extra syllable (<strong>/ɪd/</strong>) when the root verb ends in a <strong>t</strong> or <strong>d</strong> sound (<em>wait → waited, guide → guided</em>)—never say <em>"walk-ed"</em> in two syllables!</p>`,
+        bad: "Adding an extra syllable to every '-ed' verb ('walk-ed', 'call-ed') or dropping final -s on 'prophets'.",
+        ok: "1 syllable: <strong>walked (/t/)</strong>, <strong>called (/d/)</strong>, <strong>prayed (/d/)</strong> · Extra syllable ONLY after t/d: <strong>waited (/ɪd/)</strong>.",
+        words: [
+          { word: "walked", slug: "walked", phon: "WAWKT", tag: "-ed = /t/", tip: "One syllable; ends with a crisp /t/." },
+          { word: "called", slug: "called", phon: "KAWLD", tag: "-ed = /d/", tip: "One syllable; voiced /d/ at the end." },
+          { word: "waited / guided", slug: "waited-guided", phon: "WAY-tid / GY-did", tag: "-ed = /ɪd/", tip: "Root ends in t/d → adds an extra '-id' syllable." },
+          { word: "prophets", slug: "prophets", phon: "PROF-its", tag: "-s = /s/", tip: "Pronounce the final '-ts' cluster cleanly." },
+          { word: "scriptures", slug: "scriptures", phon: "SKRIP-churz", tag: "-s = /z/", tip: "Ends with a gentle voiced /z/." },
+          { word: "churches", slug: "churches", phon: "CHUR-chiz", tag: "-es = /ɪz/", tip: "Adds an extra '-iz' syllable after 'ch'." }
+        ],
+        stressDrills: [
+          { word: "prophets", syls: ["PROPH", "ets"], ansIdx: 0, exp: "Correct! PROF-its (keep final '-ts' audible)." },
+          { word: "scriptures", syls: ["SCRIP", "tures"], ansIdx: 0, exp: "Correct! SKRIP-churz." }
+        ],
+        sorter: {
+          title: "Classify the -ed Ending Sound",
+          cats: ["/t/ (No extra syl.)", "/d/ (No extra syl.)", "/ɪd/ (Adds a syllable)"],
+          items: [
+            { text: "walked", catIdx: 0, exp: "Ends in voiceless /k/ → /t/ (1 syllable)." },
+            { text: "prayed", catIdx: 1, exp: "Ends in voiced vowel sound → /d/ (1 syllable)." },
+            { text: "guided", catIdx: 2, exp: "Ends in /d/ → adds '-id' syllable." }
+          ]
+        },
+        checks: [
+          { q: "1. When does '-ed' add an extra syllable (/ɪd/)?", opts: ["After 't' or 'd' sounds only", "After 'k' and 'p'", "On every past-tense verb"], ans: 0, exp: "Only after /t/ or /d/ (waited, needed, guided)." },
+          { q: "2. How is '-es' pronounced in 'churches' and 'passages'?", opts: ["/s/", "/z/", "/ɪz/ (adds a syllable)"], ans: 2, exp: "Hissing endings (ch, sh, s, x, j) add '-iz'." },
+          { q: "3. How is '-ed' pronounced in 'called' and 'prayed'?", opts: ["/t/", "/d/ (no extra syllable)", "/ɪd/"], ans: 1, exp: "Voiced endings take a single /d/." }
+        ],
+        takeaway: "Keep final consonants audible, and add an extra '-id' syllable on '-ed' verbs ONLY when the base verb ends in /t/ or /d/."
+      },
+      {
+        num: 5,
+        title: "Word Stress & Stress Shifts Across Word Families",
+        goal: "Distinguish noun vs. verb stress pairs and follow predictable suffix stress shifts.",
+        formula: "2-Syl. Noun = 1st syl. (RE-cord, PRE-sent)  |  2-Syl. Verb = 2nd syl. (re-CORD, pre-SENT)  |  -ic pulls stress right before it!",
+        concept: `<p>In English, stress can change a word's part of speech—and suffixes like <strong>-ic</strong> and <strong>-tion</strong> pull primary stress directly onto the syllable right before them (<em>PROPH-et → pro-<strong>PHET</strong>-ic</em>; <em>a-POS-tle → ap-os-<strong>TOL</strong>-ic</em>).</p>`,
+        bad: "Keeping the base-word stress after adding '-ic' ('PRO-phet-ic', 'a-POS-to-lic').",
+        ok: "Shift stress right before '-ic': <strong>pro-PHET-ic</strong>, <strong>ap-os-TOL-ic</strong>, <strong>his-TOR-ic</strong>.",
+        words: [
+          { word: "record (noun / verb)", slug: "record-pair", phon: "REK-urd / ri-KORD", tag: "Noun vs. Verb", tip: "Set a REK-urd (noun) vs. ri-KORD the lesson (verb)." },
+          { word: "present (noun / verb)", slug: "present-pair", phon: "PREZ-unt / pri-ZENT", tag: "Noun vs. Verb", tip: "A PREZ-unt (noun) vs. pri-ZENT your talk (verb)." },
+          { word: "prophet / prophetic", slug: "prophet-prophetic", phon: "PROF-it / pruh-FET-ik", tag: "-ic shift", tip: "Stress jumps to FET right before '-ic'." },
+          { word: "apostle / apostolic", slug: "apostle-apostolic", phon: "uh-POS-ul / ap-us-TOL-ik", tag: "-ic shift", tip: "Stress shifts to TOL right before '-ic'." },
+          { word: "history / historic", slug: "history-historic", phon: "HIS-tuh-ree / hi-STOR-ik", tag: "-ic shift", tip: "Stress moves to STOR before '-ic'." },
+          { word: "declare / declaration", slug: "declare-declaration", phon: "di-KLAIR / dek-luh-RAY-shun", tag: "-tion shift", tip: "Stress lands on RAY right before '-tion'." }
+        ],
+        stressDrills: [
+          { word: "prophetic", syls: ["pro", "phet", "ic"], ansIdx: 1, exp: "Correct! '-ic' pulls stress to the syllable before it: pro-PHET-ic." },
+          { word: "apostolic", syls: ["a", "pos", "tol", "ic"], ansIdx: 2, exp: "Correct! ap-os-TOL-ic." },
+          { word: "present (verb: to deliver)", syls: ["pre", "sent"], ansIdx: 1, exp: "Correct! Two-syllable verb takes second-syllable stress: pre-SENT." }
+        ],
+        sorter: {
+          title: "First-Syllable Stress (Noun) vs. Second-Syllable Stress (Verb)",
+          cats: ["1st Syllable (Noun)", "2nd Syllable (Verb)"],
+          items: [
+            { text: "He broke the school RECORD.", catIdx: 0, exp: "Noun → REK-urd." },
+            { text: "Please PRESENT your summary.", catIdx: 1, exp: "Verb → pri-ZENT." },
+            { text: "They will RECORD the practice session.", catIdx: 1, exp: "Verb → ri-KORD." }
+          ]
+        },
+        checks: [
+          { q: "1. Where is the stress on the verb 'present' in 'Please present your report'?", opts: ["PRE-sent", "pre-SENT", "Equal stress"], ans: 1, exp: "Two-syllable verbs stress the second syllable." },
+          { q: "2. Which syllable is stressed in 'apostolic'?", opts: ["a-POS-to-lic", "ap-os-TOL-ic", "AP-os-to-lic"], ans: 1, exp: "Suffix '-ic' pulls stress onto TOL." },
+          { q: "3. Which syllable is stressed in 'declaration'?", opts: ["dek-luh-RAY-shun", "DEK-la-ra-tion", "dek-la-ra-TION"], ans: 0, exp: "Suffix '-tion' pulls stress onto RAY." }
+        ],
+        takeaway: "Remember the shortcut: 2-syllable nouns usually stress the 1st syllable, verbs stress the 2nd, and '-ic/-tion' pull stress right before them."
+      },
+      {
+        num: 6,
+        title: "Decoding Biblical Spelling-to-Sound Rules",
+        goal: "Apply four high-yield rules to pronounce unfamiliar classical and biblical spellings accurately on sight.",
+        formula: "ch = /k/ (Malachi)  |  ph = /f/ (Pharaoh)  |  th = /t/ in Greek names (Thomas, Esther)  |  Silent p in Psalm",
+        concept: `<p>Many biblical names entered English via Hebrew and Greek, creating four predictable spelling shortcuts:</p>
+          <ul>
+            <li><strong>ch = /k/</strong> (like <em>cat</em>): <em>Mala<strong>ch</strong>i, Ze<strong>ch</strong>ariah, Mel<strong>ch</strong>izedek</em> (exception: <em>cherubim</em> uses /tʃ/).</li>
+            <li><strong>ph = /f/</strong> (like <em>fan</em>): <em><strong>Ph</strong>araoh, <strong>Ph</strong>ilippi, E<strong>ph</strong>raim</em>.</li>
+            <li><strong>th = /t/</strong> in select names: <em><strong>Th</strong>omas, Es<strong>th</strong>er</em>.</li>
+            <li><strong>Silent letters &amp; double vowels:</strong> silent <em>p/l</em> in <em><strong>P</strong>sa<strong>l</strong>m</em> (SAHM); <em><strong>Aa</strong>ron</em> (AIR-un), <em>I<strong>sa</strong>ac</em> (EYE-zuk).</li>
+          </ul>`,
+        bad: "Pronouncing 'Malachi' with 'ch' like 'church', 'Psalm' with a 'p', or 'Thomas' with 'th' like 'think'.",
+        ok: "Use the Greek/Hebrew keys: <strong>MAL-uh-ky</strong>, <strong>SAHM</strong>, <strong>TOM-us</strong>, <strong>FAIR-oh</strong>.",
+        words: [
+          { word: "Malachi", slug: "malachi", phon: "MAL-uh-ky", tag: "ch = /k/", tip: "Hard /k/ for 'ch' and long 'i' (ky) at the end." },
+          { word: "Zechariah", slug: "zechariah", phon: "zek-uh-RY-uh", tag: "ch = /k/", tip: "Hard /k/ for 'ch'; primary stress on RY." },
+          { word: "Melchizedek", slug: "melchizedek", phon: "mel-KIZ-uh-dek", tag: "ch = /k/", tip: "Hard /k/ on KIZ; clean 4 syllables." },
+          { word: "Pharaoh", slug: "pharaoh", phon: "FAIR-oh", tag: "ph = /f/", tip: "Starts with /f/; silent 'h' at the end." },
+          { word: "Psalm", slug: "psalm", phon: "SAHM", tag: "Silent p & l", tip: "One smooth syllable: SAHM." },
+          { word: "Thomas / Esther", slug: "thomas-esther", phon: "TOM-us / ES-tur", tag: "th = /t/", tip: "Clean /t/ sound—not a lisped 'th'." },
+          { word: "Aaron / Isaac", slug: "aaron-isaac", phon: "AIR-un / EYE-zuk", tag: "Double vowels", tip: "Smooth single vowel in 'Aaron' and 'Isaac'." }
+        ],
+        stressDrills: [
+          { word: "Zechariah", syls: ["zek", "a", "RI", "ah"], ansIdx: 2, exp: "Correct! zek-uh-RY-uh." },
+          { word: "Melchizedek", syls: ["mel", "KIZ", "e", "dek"], ansIdx: 1, exp: "Correct! mel-KIZ-uh-dek." }
+        ],
+        sorter: {
+          title: "Decode the Target Sound",
+          cats: ["Sounds like /k/", "Sounds like /f/", "Sounds like /t/ or Silent"],
+          items: [
+            { text: "'ch' in Malachi", catIdx: 0, exp: "Greek/Hebrew 'ch' sounds like /k/." },
+            { text: "'ph' in Philippi & Pharaoh", catIdx: 1, exp: "'ph' always sounds like /f/." },
+            { text: "'th' in Thomas & Esther", catIdx: 2, exp: "Pronounced as a clean /t/." }
+          ]
+        },
+        checks: [
+          { q: "1. How is 'ch' pronounced in 'Malachi' and 'Zechariah'?", opts: ["Like 'k' in cat (/k/)", "Like 'ch' in church", "Silent"], ans: 0, exp: "Hard /k/ sound." },
+          { q: "2. Which letter is silent at the start of 'Psalm'?", opts: ["s", "p", "m"], ans: 1, exp: "Pronounced SAHM (both 'p' and 'l' are silent)." },
+          { q: "3. How is 'th' pronounced in 'Thomas' and 'Esther'?", opts: ["Like 'th' in think", "Like a clean 't' (/t/)", "Silent"], ans: 1, exp: "TOM-us and ES-tur use a crisp /t/." }
+        ],
+        takeaway: "Memorizing just four keys (ch=/k/, ph=/f/, silent p in Psalm, th=/t/ in Thomas/Esther) unlocks dozens of classical names."
+      },
+      {
+        num: 7,
+        title: "Old Testament Books & Prophets (English)",
+        goal: "Pronounce frequently misread Old Testament book titles with accurate primary stress and vowels.",
+        formula: "luh-VIT-i-kus · dew-ter-ON-uh-mee · ih-klee-zee-AS-teez · eye-ZAY-uh · huh-BAK-uk · zef-uh-NY-uh",
+        concept: `<p>Long Old Testament names look intimidating until you break them into syllables and lock in the <strong>single primary stress</strong>. Say each one slowly at 0.75× first, then smoothly at normal speed.</p>`,
+        bad: "Rushing through syllables ('Eccles-astes', 'Deu-TER-onomy', 'Haba-kook').",
+        ok: "Hit every syllable with the right beat: <strong>ih-klee-zee-AS-teez</strong>, <strong>dew-ter-ON-uh-mee</strong>, <strong>huh-BAK-uk</strong>.",
+        words: [
+          { word: "Leviticus", slug: "leviticus", phon: "luh-VIT-i-kus", tag: "4 syl.", tip: "Stress squarely on VIT." },
+          { word: "Deuteronomy", slug: "deuteronomy", phon: "dew-ter-ON-uh-mee", tag: "5 syl.", tip: "Stress on ON (3rd syllable)." },
+          { word: "Ecclesiastes", slug: "ecclesiastes", phon: "ih-klee-zee-AS-teez", tag: "5 syl.", tip: "Ends with '-teez'; stress on AS." },
+          { word: "Isaiah", slug: "isaiah", phon: "eye-ZAY-uh", tag: "3 syl.", tip: "Starts with 'eye', stressed ZAY." },
+          { word: "Jeremiah", slug: "jeremiah", phon: "jair-uh-MY-uh", tag: "4 syl.", tip: "Stress on MY." },
+          { word: "Ezekiel", slug: "ezekiel", phon: "ih-ZEE-kee-ul", tag: "4 syl.", tip: "Clear ZEE on the 2nd syllable." },
+          { word: "Habakkuk", slug: "habakkuk", phon: "huh-BAK-uk", tag: "3 syl.", tip: "Short 'a' in BAK (or HAB-uh-kuk)." },
+          { word: "Zephaniah", slug: "zephaniah", phon: "zef-uh-NY-uh", tag: "4 syl.", tip: "Stress on NY." }
+        ],
+        stressDrills: [
+          { word: "Deuteronomy", syls: ["Deu", "ter", "ON", "o", "my"], ansIdx: 2, exp: "Correct! dew-ter-ON-uh-mee." },
+          { word: "Ecclesiastes", syls: ["Ec", "cle", "si", "AS", "tes"], ansIdx: 3, exp: "Correct! ih-klee-zee-AS-teez." },
+          { word: "Zephaniah", syls: ["Zeph", "a", "NI", "ah"], ansIdx: 2, exp: "Correct! zef-uh-NY-uh." }
+        ],
+        sorter: {
+          title: "Match the Ending Sound",
+          cats: ["Ends with '-uh' (MY-uh / ZAY-uh / NY-uh)", "Ends with '-us / -uk / -teez'"],
+          items: [
+            { text: "Isaiah & Zephaniah", catIdx: 0, exp: "eye-ZAY-uh and zef-uh-NY-uh." },
+            { text: "Ecclesiastes", catIdx: 1, exp: "Ends with '-teez': ih-klee-zee-AS-teez." },
+            { text: "Habakkuk", catIdx: 1, exp: "Ends cleanly with '-uk': huh-BAK-uk." }
+          ]
+        },
+        checks: [
+          { q: "1. Which respelling matches 'Ecclesiastes'?", opts: ["ih-klee-zee-AS-teez", "ek-LES-ee-astes", "ek-lee-see-as-TEZ"], ans: 0, exp: "Primary stress sits on AS, ending with '-teez'." },
+          { q: "2. Which syllable is stressed in 'Deuteronomy'?", opts: ["DEW-ter-on-o-my", "dew-ter-ON-o-my", "dew-TER-on-o-my"], ans: 1, exp: "Stress falls on the 3rd syllable: ON." },
+          { q: "3. Which respelling matches 'Habakkuk'?", opts: ["ha-ba-KOOK-oo", "huh-BAK-uk", "HAY-bak-ook"], ans: 1, exp: "Clean 3 syllables: huh-BAK-uk (or HAB-uh-kuk)." }
+        ],
+        takeaway: "Break long Old Testament titles into beats and anchor your voice on the single primary stressed syllable."
+      },
+      {
+        num: 8,
+        title: "New Testament Books & Epistles (English)",
+        goal: "Pronounce the Epistles and New Testament books smoothly with clean stress and endings.",
+        formula: "kuh-RIN-thee-unz · guh-LAY-shunz · ih-FEE-zhunz · fi-LIP-ee-unz · kuh-LOSH-unz · thes-uh-LO-nee-unz · fy-LEE-mun",
+        concept: `<p>Notice two subtle sounds in the Epistles: <strong>Ephesians</strong> uses a soft <em>/ʒ/ ("zh")</em> sound (<em>ih-FEE-zhunz</em>), <strong>Colossians</strong> uses <em>/ʃ/ ("sh")</em> (<em>kuh-LOSH-unz</em>), and <strong>Philemon</strong> stresses the middle syllable (<em>fy-LEE-mun</em>).</p>`,
+        bad: "Saying 'FIL-ip-ee-anz', 'KO-lo-shanz', or 'FIL-eh-mon'.",
+        ok: "Lock in the stressed syllable: <strong>fi-LIP-ee-unz</strong>, <strong>kuh-LOSH-unz</strong>, <strong>fy-LEE-mun</strong>, <strong>thes-uh-LO-nee-unz</strong>.",
+        words: [
+          { word: "Corinthians", slug: "corinthians", phon: "kuh-RIN-thee-unz", tag: "4 syl.", tip: "Stress RIN + clean voiceless 'th'." },
+          { word: "Galatians", slug: "galatians", phon: "guh-LAY-shunz", tag: "3 syl.", tip: "Stress LAY; '-tians' sounds like '-shunz'." },
+          { word: "Ephesians", slug: "ephesians", phon: "ih-FEE-zhunz", tag: "3 syl.", tip: "Soft 'zh' sound (as in measure), stress FEE." },
+          { word: "Philippians", slug: "philippians", phon: "fi-LIP-ee-unz", tag: "4 syl.", tip: "Starts with /f/, stress on LIP." },
+          { word: "Colossians", slug: "colossians", phon: "kuh-LOSH-unz", tag: "3 syl.", tip: "Stress LOSH (rhymes with wash)." },
+          { word: "Thessalonians", slug: "thessalonians", phon: "thes-uh-LO-nee-unz", tag: "5 syl.", tip: "Voiceless 'th' + primary stress on LO." },
+          { word: "Philemon", slug: "philemon", phon: "fy-LEE-mun", tag: "3 syl.", tip: "Starts with /f/; stress on LEE." },
+          { word: "Revelation", slug: "revelation", phon: "rev-uh-LAY-shun", tag: "4 syl.", tip: "Singular title (no '-s' at the end!)." }
+        ],
+        stressDrills: [
+          { word: "Philippians", syls: ["Phi", "LIP", "pi", "ans"], ansIdx: 1, exp: "Correct! fi-LIP-ee-unz." },
+          { word: "Thessalonians", syls: ["Thes", "sa", "LO", "ni", "ans"], ansIdx: 2, exp: "Correct! thes-uh-LO-nee-unz." },
+          { word: "Philemon", syls: ["Phi", "LE", "mon"], ansIdx: 1, exp: "Correct! fy-LEE-mun." }
+        ],
+        sorter: {
+          title: "Match the Stress Position",
+          cats: ["2nd Syllable Stressed", "3rd Syllable Stressed"],
+          items: [
+            { text: "Philippians (fi-LIP-ee-unz) & Colossians (kuh-LOSH-unz)", catIdx: 0, exp: "Both stress the 2nd syllable." },
+            { text: "Thessalonians (thes-uh-LO-nee-unz)", catIdx: 1, exp: "Primary stress falls on the 3rd syllable: LO." },
+            { text: "Philemon (fy-LEE-mun)", catIdx: 0, exp: "Primary stress falls on the 2nd syllable: LEE." }
+          ]
+        },
+        checks: [
+          { q: "1. Which respelling matches 'Philippians'?", opts: ["FIL-ip-ee-anz", "fi-LIP-ee-unz", "pi-LI-pi-ans"], ans: 1, exp: "Starts with /f/ and stresses LIP." },
+          { q: "2. Which respelling matches 'Colossians'?", opts: ["kuh-LOSH-unz", "KO-lo-shanz", "kol-OS-ee-anz"], ans: 0, exp: "Three smooth syllables: kuh-LOSH-unz." },
+          { q: "3. Which respelling matches 'Philemon'?", opts: ["FIL-eh-mon", "pi-le-MON", "fy-LEE-mun"], ans: 2, exp: "Starts with /f/ and stresses LEE." }
+        ],
+        takeaway: "Anchor the Epistles on their primary stress—fi-LIP-ee-unz, kuh-LOSH-unz, thes-uh-LO-nee-unz, fy-LEE-mun—and remember 'Revelation' has no final 's'."
+      },
+      {
+        num: 9,
+        title: "Biblical People & Places (English)",
+        goal: "Pronounce high-frequency biblical people and places cleanly without mixing English and Filipino stress.",
+        formula: "ih-LY-juh · ih-LY-shuh · neb-yoo-kud-NEZ-ur · juh-ROO-suh-lum · EF-uh-sus · BETH-lih-hem",
+        concept: `<p>Notice how city names shift stress when switching from Filipino to English: Filipino <em>he-ru-sa-LEM</em> becomes English <strong>juh-ROO-suh-lum</strong>, and <em>Bet-le-HEM</em> becomes <strong>BETH-lih-hem</strong>. Keep English stress consistent when reading an English passage.</p>`,
+        bad: "Stressing the wrong syllable ('EL-ee-jah', 'eh-FEE-sus', 'je-ru-sa-LEM' in an English sentence).",
+        ok: "Use clean English stress: <strong>ih-LY-juh</strong>, <strong>EF-uh-sus</strong>, <strong>juh-ROO-suh-lum</strong>, <strong>neb-yoo-kud-NEZ-ur</strong>.",
+        words: [
+          { word: "Elijah", slug: "elijah", phon: "ih-LY-juh", tag: "3 syl.", tip: "Stress on LY (rhymes with sky)." },
+          { word: "Elisha", slug: "elisha", phon: "ih-LY-shuh", tag: "3 syl.", tip: "Same stress as Elijah, ending with '-shuh'." },
+          { word: "Nebuchadnezzar", slug: "nebuchadnezzar", phon: "neb-yoo-kud-NEZ-ur", tag: "5 syl.", tip: "Primary stress on NEZ (4th syllable)." },
+          { word: "Barnabas", slug: "barnabas", phon: "BAR-nuh-bus", tag: "3 syl.", tip: "Stress squarely on BAR." },
+          { word: "Jerusalem", slug: "jerusalem", phon: "juh-ROO-suh-lum", tag: "4 syl.", tip: "English stress sits on ROO (2nd syllable)." },
+          { word: "Ephesus", slug: "ephesus", phon: "EF-uh-sus", tag: "3 syl.", tip: "Stress on EF (contrast with ih-FEE-zhunz!)." },
+          { word: "Galilee / Nazareth", slug: "galilee-nazareth", phon: "GAL-uh-lee / NAZ-uh-ruth", tag: "1st syl.", tip: "Both stress the 1st syllable in English." },
+          { word: "Bethlehem / Corinth", slug: "bethlehem-corinth", phon: "BETH-lih-hem / KOR-inth", tag: "1st syl.", tip: "Both take 1st-syllable stress + voiceless 'th'." }
+        ],
+        stressDrills: [
+          { word: "Jerusalem", syls: ["Je", "RU", "sa", "lem"], ansIdx: 1, exp: "Correct! juh-ROO-suh-lum." },
+          { word: "Ephesus", syls: ["EPH", "e", "sus"], ansIdx: 0, exp: "Correct! EF-uh-sus (1st syllable stressed)." },
+          { word: "Nebuchadnezzar", syls: ["Neb", "u", "chad", "NEZ", "zar"], ansIdx: 3, exp: "Correct! neb-yoo-kud-NEZ-ur." }
+        ],
+        sorter: {
+          title: "1st-Syllable Stress vs. Later-Syllable Stress",
+          cats: ["1st Syllable Stressed", "2nd or 4th Syllable Stressed"],
+          items: [
+            { text: "Ephesus (EF-uh-sus) & Bethlehem (BETH-lih-hem)", catIdx: 0, exp: "Both place primary stress on the 1st syllable." },
+            { text: "Elijah (ih-LY-juh) & Jerusalem (juh-ROO-suh-lum)", catIdx: 1, exp: "Both place primary stress on the 2nd syllable." },
+            { text: "Nebuchadnezzar (neb-yoo-kud-NEZ-ur)", catIdx: 1, exp: "Primary stress falls on the 4th syllable (NEZ)." }
+          ]
+        },
+        checks: [
+          { q: "1. Which respelling matches 'Elijah'?", opts: ["ih-LY-juh", "EL-ee-jah", "ee-lee-JAH"], ans: 0, exp: "Three syllables with stress on LY." },
+          { q: "2. Which respelling matches 'Ephesus'?", opts: ["eh-FEE-sus", "EF-uh-sus", "ef-eh-SUS"], ans: 1, exp: "City = EF-uh-sus; people/book = ih-FEE-zhunz." },
+          { q: "3. Which syllable carries primary stress in 'Nebuchadnezzar'?", opts: ["NEB", "NEZ", "ZAR"], ans: 1, exp: "neb-yoo-kud-NEZ-ur." }
+        ],
+        takeaway: "Notice city-to-epistle stress shifts (EF-uh-sus vs. ih-FEE-zhunz; KOR-inth vs. kuh-RIN-thee-unz) and keep English stress consistent."
+      },
+      {
+        num: 10,
+        title: "Thought Groups, Rhythm & Reading Citations Aloud",
+        goal: "Group words into natural thought phrases, stress key content words, and read biblical citations smoothly in English.",
+        formula: "Pause at phrase boundaries ( / )  |  Stress CONTENT words (nouns, main verbs)  |  Citations: Book, chapter ___, verse ___",
+        concept: `<p>Clear oral reading relies on <strong>thought groups</strong>—short, meaningful chunks separated by brief pauses—and giving extra vocal emphasis to <strong>content words</strong> (nouns, main verbs, adjectives) while keeping small function words (<em>a, the, of, in, to</em>) light.</p>`,
+        bad: "Reading in a flat monotone, pausing mid-phrase, or saying 'II Pet. 3:7' as 'Two Pet three seven'.",
+        ok: "Pause naturally at commas and phrase ends, and read references cleanly: <strong>'Second Peter, chapter three, verse seven.'</strong>",
+        words: [
+          { word: "II Pet. 3:7", slug: "cite-2pet", phon: "SEK-und PEE-tur, / CHAP-tur THREE, / VURS SEV-un", tag: "Citation", tip: "Read Roman numeral II as 'Second', never 'Two'." },
+          { word: "I Cor. 12:12", slug: "cite-1cor", phon: "FURST kuh-RIN-thee-unz, / CHAP-tur TWELV, / VURS TWELV", tag: "Citation", tip: "Read Roman numeral I as 'First'." },
+          { word: "Acts 20:28", slug: "cite-acts", phon: "AKTS, / CHAP-tur TWEN-tee, / VURS twen-tee-AYT", tag: "Citation", tip: "Crisp '-kts' cluster on Acts." },
+          { word: "Ps. 23:1", slug: "cite-ps23", phon: "SAHM twen-tee-THREE, / VURS WUN", tag: "Citation", tip: "Say 'Psalm 23' (no 'chapter' needed for Psalms)." },
+          { word: "chapter / verse", slug: "chapter-verse", phon: "CHAP-tur / VURS", tag: "Key terms", tip: "Clear /tʃ/ in chapter and voiced /v/ in verse." }
+        ],
+        stressDrills: [
+          { word: "Second Peter (which word gets the stronger focus?)", syls: ["Second", "PE-ter"], ansIdx: 1, exp: "Correct! Emphasize the main book name clearly." },
+          { word: "chapter", syls: ["CHAP", "ter"], ansIdx: 0, exp: "Correct! CHAP-tur." }
+        ],
+        sorter: {
+          title: "Content Words (Strong) vs. Function Words (Light)",
+          cats: ["Content Word (Stress)", "Function Word (Light)"],
+          items: [
+            { text: "the · of · in · to", catIdx: 1, exp: "Small grammar words stay light so rhythm flows." },
+            { text: "kingdom · faithfully · chapter", catIdx: 0, exp: "Key nouns, verbs, and adverbs carry the meaning." },
+            { text: "a · an · and", catIdx: 1, exp: "Articles and conjunctions stay quick and unstressed." }
+          ]
+        },
+        checks: [
+          { q: "1. Where should a reader pause naturally in English?", opts: ["At punctuation marks and logical phrase boundaries", "After every two words", "In the middle of long words"], ans: 0, exp: "Pausing at thought-group edges makes meaning effortless to follow." },
+          { q: "2. How is 'II Pet. 3:7' read aloud in formal English?", opts: ["Two Pet three seven", "Second Peter, chapter three, verse seven", "Eye-eye Peter three colon seven"], ans: 1, exp: "Use ordinal 'Second' + full book name + chapter and verse." },
+          { q: "3. Which words normally carry the strongest stress in an English sentence?", opts: ["Articles (a, the)", "Prepositions (of, to)", "Content words (key nouns, main verbs, adjectives)"], ans: 2, exp: "Highlighting content words gives English its natural musical rhythm." }
+        ],
+        takeaway: "Clear oral reading is steady, unhurried, and grouped by meaning—stress key content words, pause cleanly at commas, and read citations in full."
+      }
+    ];
+
+    /* ==================== HYBRID AUDIO ENGINE (MP3 FIRST, WEB SPEECH FALLBACK) ==================== */
+    let activeAudio = null;
+    function playModel(slug, text, rate) {
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      const mp3Path = `audio/en/${slug}.mp3`;
+      const audio = new Audio(mp3Path);
+      audio.playbackRate = rate;
+      activeAudio = audio;
+
+      let fellBack = false;
+      const fallbackSpeak = () => {
+        if (fellBack) return;
+        fellBack = true;
+        if (!('speechSynthesis' in window)) return;
+        const clean = String(text).replace(/\s*\([^)]*\)/g, '').replace(/\s*\/\s*/g, ', ');
+        const u = new SpeechSynthesisUtterance(clean);
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => /^en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (enVoice) u.voice = enVoice;
+        u.lang = enVoice ? enVoice.lang : 'en-US';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      };
+
+      audio.onerror = fallbackSpeak;
+      audio.play().catch(fallbackSpeak);
+    }
+
+    /* ==================== OPTIONAL LOCAL VOICE MIRROR (NEVER UPLOADED) ==================== */
+    let mediaRecorder = null;
+    let recChunks = [];
+    let recBlobUrl = '';
+
+    async function startMirrorRec() {
+      const status = document.getElementById('mirrorStatus');
+      const btnStart = document.getElementById('btnRecStart');
+      const btnStop = document.getElementById('btnRecStop');
+      const player = document.getElementById('mirrorAudio');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'Microphone playback is not supported on this browser. You can still finish all exercises below.';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(tr => tr.stop());
+          if (recBlobUrl) URL.revokeObjectURL(recBlobUrl);
+          const blob = new Blob(recChunks, { type: 'audio/webm' });
+          recBlobUrl = URL.createObjectURL(blob);
+          player.src = recBlobUrl;
+          player.style.display = 'block';
+          status.textContent = 'Ready to play back! Compare your recording with the model above.';
+        };
+        mediaRecorder.start();
+        btnStart.disabled = true;
+        btnStop.disabled = false;
+        status.textContent = 'Recording... Say the word or phrase clearly, then click Stop.';
+      } catch {
+        status.textContent = 'Microphone permission was not granted. This tool is optional—finish Tools 1–3 below to continue.';
+      }
+    }
+
+    function stopMirrorRec() {
+      const btnStart = document.getElementById('btnRecStart');
+      const btnStop = document.getElementById('btnRecStop');
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+    }
+
+    /* ==================== STATE & GRADING ==================== */
+    let currentLessonNum = 1;
+    let solvedKeys = new Set();
+    let totalTasks = 0;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function updateProgress() {
+      const done = solvedKeys.size;
+      const pct = totalTasks ? Math.round((done / totalTasks) * 100) : 0;
+      const fill = document.getElementById('progFill');
+      const cnt = document.getElementById('progCount');
+      if (fill) fill.style.width = `${pct}%`;
+      if (cnt) cnt.textContent = done === totalTasks
+        ? `${done} / ${totalTasks} done — Ready for Next Lesson!`
+        : `${done} / ${totalTasks} completed`;
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'LESSON_PROGRESS',
+          module: 'ENG_PRON',
+          lesson: currentLessonNum,
+          done: done,
+          total: totalTasks,
+          completed: totalTasks > 0 && done >= totalTasks
+        }, '*');
+      }
+    }
+
+    function renderLesson(num) {
+      currentLessonNum = num;
+      const L = LESSONS.find(x => x.num === num) || LESSONS[0];
+      solvedKeys = new Set();
+      totalTasks = L.stressDrills.length + L.sorter.items.length + L.checks.length;
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <span class="badge">ENGLISH PRONUNCIATION GUIDE • LESSON ${L.num} OF 10</span>
+          <h1>${esc(L.title)}</h1>
+          <p><strong>Goal:</strong> ${esc(L.goal)}</p>
+        </div>
+
+        <div class="prog-bar-card">
+          <span class="prog-label">Practice Progress</span>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <span class="prog-count" id="progCount">0 / ${totalTasks} completed</span>
+        </div>
+
+        <div class="box">
+          <h2>Pronunciation Guide &amp; Core Rule</h2>
+          ${L.concept}
+          <div class="formula">${esc(L.formula)}</div>
+        </div>
+
+        <div class="box">
+          <h2>Hear &amp; See Word Deck</h2>
+          <div class="word-grid">
+            ${L.words.map((w) => `
+              <div class="word-card">
+                <div class="word-head">
+                  <span class="word-term">${esc(w.word)}</span>
+                  <span class="word-tag">${esc(w.tag)}</span>
+                </div>
+                <span class="word-phon">${esc(w.phon)}</span>
+                <div class="word-tip">${esc(w.tip)}</div>
+                <div class="audio-row">
+                  <button type="button" class="play-btn" onclick="playModel('${esc(w.slug)}', '${esc(w.word)}', 1.0)">▶ Normal (1.0×)</button>
+                  <button type="button" class="play-btn slow" onclick="playModel('${esc(w.slug)}', '${esc(w.word)}', 0.75)">🐢 Slow (0.75×)</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <p class="audio-note">Tip: Syllables shown in <strong>BOLD CAPS</strong> carry the main stress.</p>
+        </div>
+
+        <div class="box">
+          <h2>Common Mistake to Avoid</h2>
+          <div class="mistake-grid">
+            <div class="col-bad"><strong>✗ Avoid This</strong>${L.bad}</div>
+            <div class="col-ok"><strong>✓ Do This Instead</strong>${L.ok}</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 1</span>Tap the Stressed Syllable</h2>
+          ${L.stressDrills.map((d, di) => `
+            <div class="drill-card" id="sd_${di}">
+              <div class="drill-title">${di + 1}. Tap the syllable with the primary stress in: <strong>${esc(d.word)}</strong></div>
+              <div class="syl-row">
+                ${d.syls.map((sy, si) => `
+                  ${si > 0 ? '<span class="syl-dot">·</span>' : ''}
+                  <button type="button" class="syl-btn" onclick="gradeStress(${di}, ${si}, this)">${esc(sy)}</button>
+                `).join('')}
+              </div>
+              <div class="feedback" id="sdfb_${di}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 2</span>${esc(L.sorter.title)}</h2>
+          ${L.sorter.items.map((item, i) => `
+            <div class="drill-card" id="cl_${i}">
+              <div class="drill-title">${i + 1}. ${esc(item.text)}</div>
+              <div class="opts">
+                ${L.sorter.cats.map((c, ci) => `<button type="button" class="opt-btn" onclick="gradeSort(${i}, ${ci}, this)">${esc(c)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="clfb_${i}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 3</span>Quick Practice Check</h2>
+          ${L.checks.map((c, qi) => `
+            <div class="drill-card" id="cq_${qi}">
+              <div class="drill-title">${esc(c.q)}</div>
+              <div class="opts stack">
+                ${c.opts.map((o, oi) => `<button type="button" class="opt-btn" onclick="gradeCheck(${qi}, ${oi}, this)">${esc(o)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="cfb_${qi}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2>Optional: Record &amp; Compare Voice Mirror <span class="privacy-pill">Local only — never saved</span></h2>
+          <div class="mirror-box">
+            <div style="font-size:0.89rem; color:var(--muted);">Listen to a word above, record yourself saying it, and play your voice back side by side. Audio stays strictly inside temporary browser memory and is never uploaded or stored anywhere.</div>
+            <div class="mirror-row">
+              <button type="button" id="btnRecStart" class="btn-sm rec" onclick="startMirrorRec()">● Record</button>
+              <button type="button" id="btnRecStop" class="btn-sm alt" onclick="stopMirrorRec()" disabled>■ Stop</button>
+              <span id="mirrorStatus" style="font-size:0.86rem; color:var(--primary); font-weight:600;"></span>
+            </div>
+            <audio id="mirrorAudio" controls style="display:none; margin-top:10px; width:100%;"></audio>
+          </div>
+        </div>
+
+        <div class="takeaway"><strong>Key Takeaway:</strong> ${esc(L.takeaway)}</div>
+      `;
+      updateProgress();
+    }
+
+    function gradeStress(di, chosen, btn) {
+      const d = LESSONS.find(x => x.num === currentLessonNum).stressDrills[di];
+      document.querySelectorAll(`#sd_${di} .syl-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`sdfb_${di}`);
+      if (chosen === d.ansIdx) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = d.exp;
+        solvedKeys.add(`sd_${di}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — say the word aloud slowly and listen for the loudest, longest beat.';
+      }
+    }
+
+    function gradeSort(idx, chosen, btn) {
+      const item = LESSONS.find(x => x.num === currentLessonNum).sorter.items[idx];
+      document.querySelectorAll(`#cl_${idx} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`clfb_${idx}`);
+      if (chosen === item.catIdx) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + item.exp;
+        solvedKeys.add(`cl_${idx}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — ' + item.exp;
+      }
+    }
+
+    function gradeCheck(qi, chosen, btn) {
+      const item = LESSONS.find(x => x.num === currentLessonNum).checks[qi];
+      document.querySelectorAll(`#cq_${qi} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`cfb_${qi}`);
+      if (chosen === item.ans) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + item.exp;
+        solvedKeys.add(`c_${qi}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — ' + item.exp;
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const reqLesson = Number(params.get('lesson'));
+    if (reqLesson >= 1 && reqLesson <= 10) {
+      renderLesson(reqLesson);
+    } else {
+      const bar = document.getElementById('pickerBar');
+      const sel = document.getElementById('lessonSelect');
+      bar.style.display = 'flex';
+      sel.innerHTML = LESSONS.map(l => `<option value="${l.num}">Lesson ${l.num}: ${esc(l.title)}</option>`).join('');
+      sel.onchange = () => renderLesson(Number(sel.value));
+      renderLesson(1);
+    }
+  </script>
+</body>
+</html>
