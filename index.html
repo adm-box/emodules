@@ -552,6 +552,16 @@
           <h3>Basic Mathematics</h3>
           <p>Step-by-step visual lessons on fractions, percentages, algebra, and word problems.</p>
         </div>
+        <div class="module-card" data-id="POS_BASIC" onclick="selectModule('POS_BASIC')">
+          <span class="mod-tag">Module 4</span>
+          <h3>Parts of Speech</h3>
+          <p>Master nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions, and context roles.</p>
+        </div>
+        <div class="module-card" data-id="FOS_BASIC" onclick="selectModule('FOS_BASIC')">
+          <span class="mod-tag">Module 5</span>
+          <h3>Figures of Speech</h3>
+          <p>Identify and interpret similes, metaphors, personification, irony, sound devices, and idioms.</p>
+        </div>
       </div>
 
       <button id="btnOpenModule" class="btn btn-accent" onclick="openSelectedModule()">Open Module</button>
@@ -747,7 +757,7 @@
 
     /* ==================== LESSON PRACTICE LOCK BRIDGE ==================== */
     function isInteractiveLessonUrl(url) {
-      return /(?:english-lessons|reading-lessons|math-lessons)\.html/i.test(String(url || ''));
+      return /(?:english-lessons|reading-lessons|math-lessons|parts-of-speech-lessons|figures-of-speech-lessons)\.html/i.test(String(url || ''));
     }
 
     function updateLessonGateUI() {
