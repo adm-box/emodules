@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge Parts of Speech Lessons &amp; Practice</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --gold: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-tx: #166534;
+      --bad-bg: #fee2e2;
+      --bad-tx: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    }
+    .toolbar select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; max-width: 100%; }
+    .hero { background: var(--primary); color: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block; background: #f59e0b; color: #111827; font-weight: 700;
+      font-size: 12px; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.3px; margin-bottom: 6px;
+    }
+    .hero h1 { margin: 4px 0 6px; font-size: 1.32rem; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+
+    .video-card, .box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .video-card { padding: 12px 14px 14px; }
+    .video-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 0.9rem; color: var(--primary);
+    }
+    .video-head a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .video-head a:hover { text-decoration: underline; }
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #0f172a; }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .video-placeholder {
+      background: #eff6ff; border: 1px dashed #93c5fd; border-radius: 8px;
+      padding: 13px 15px; color: #1e3a8a; font-size: 0.9rem;
+    }
+
+    .prog-bar-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .prog-label { font-size: 0.88rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .prog-track { flex: 1; min-width: 140px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: #16a34a; transition: width 0.25s ease; }
+    .prog-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .box h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--primary); }
+    .formula {
+      background: #eff6ff; border-left: 4px solid var(--accent); padding: 10px 14px;
+      border-radius: 6px; font-weight: 600; color: #1e3a8a; margin: 10px 0;
+    }
+    .svg-wrap { background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px; margin: 10px 0; overflow-x: auto; }
+    .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .mistake-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .col-bad, .col-ok { border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; }
+    .col-bad { background: var(--bad-bg); color: var(--bad-tx); border: 1px solid #fecaca; }
+    .col-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid #bbf7d0; }
+    .col-bad strong, .col-ok strong { display: block; margin-bottom: 4px; }
+
+    details.example { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: #f8fafc; }
+    details.example summary { cursor: pointer; font-weight: 600; color: var(--primary); list-style: none; }
+    details.example summary::-webkit-details-marker { display: none; }
+    details.example summary::after { content: "  [Show notes]"; font-weight: 500; font-size: 0.85rem; color: var(--accent); }
+    details.example[open] summary::after { content: "  [Hide notes]"; }
+    .steps { margin: 8px 0 0; padding-left: 18px; font-size: 0.93rem; }
+    .steps li { margin-bottom: 4px; }
+
+    .section-tag {
+      display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+      font-weight: 700; background: #dbeafe; color: #1e40af; padding: 2px 8px;
+      border-radius: 4px; margin-right: 6px; vertical-align: middle;
+    }
+    .drill-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; background: #f8fafc; }
+    .drill-title { font-weight: 600; margin-bottom: 8px; font-size: 0.94rem; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .opt-btn {
+      padding: 7px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px;
+      cursor: pointer; font-size: 0.91rem; font-weight: 600; color: var(--text); text-align: left;
+    }
+    .opt-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .opt-btn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .opt-btn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+
+    /* Tool 2: Tap-the-Word Sentence Spotter */
+    .word-line { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .word-chip {
+      padding: 6px 11px; border: 1.5px solid #cbd5e1; background: #fff; border-radius: 7px;
+      font-size: 0.95rem; font-weight: 600; color: var(--primary); cursor: pointer; transition: all 0.12s;
+    }
+    .word-chip:hover { background: #eff6ff; border-color: var(--accent); }
+    .word-chip.right { background: var(--ok-bg); color: var(--ok-tx); border-color: #4ade80; }
+    .word-chip.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: #f87171; }
+
+    .feedback { margin-top: 8px; font-size: 0.88rem; padding: 7px 10px; border-radius: 6px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.right { background: var(--ok-bg); color: var(--ok-tx); }
+    .feedback.wrong { background: var(--bad-bg); color: var(--bad-tx); }
+    .takeaway { background: #fefce8; border-left: 4px solid #eab308; padding: 10px 14px; border-radius: 6px; font-size: 0.94rem; }
+    ul.clean { margin: 6px 0 0; padding-left: 18px; }
+    ul.clean li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="pickerBar" class="toolbar" style="display:none;">
+      <strong>Jump to Lesson:</strong>
+      <select id="lessonSelect" aria-label="Select Parts of Speech Lesson"></select>
+    </div>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const VIDEO_LINKS = {
+      1: '', 2: '', 3: 'https://www.youtube.com/watch?v=0eljBgshago', 4: '', 5: '',
+      6: '', 7: '', 8: '', 9: '', 10: ''
+    };
+
+    const LESSONS = [
+      {
+        num: 1,
+        title: "Nouns (Common, Proper, Concrete, Abstract & Collective)",
+        goal: "Classify nouns by type, capitalize proper nouns accurately, and form regular and irregular plurals.",
+        formula: "Noun = Person, Place, Thing, Idea, or Group  |  Proper Nouns ALWAYS start with a Capital Letter",
+        concept: `<p>Nouns name everything we talk or write about. Knowing the five main types prevents capitalization and agreement errors:</p>
+          <ul class="clean">
+            <li><strong>Common vs. Proper:</strong> general (<em>city, month</em>) vs. specific name (<em>Manila, Monday</em>).</li>
+            <li><strong>Concrete vs. Abstract:</strong> sensed physically (<em>desk, bell</em>) vs. ideas/qualities (<em>honesty, courage</em>).</li>
+            <li><strong>Collective:</strong> names a single group of members (<em>flock, committee, team</em>).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 96" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          ${[
+            {t:"COMMON", ex:"city · student", x:6, c:"#1e3a5f"},
+            {t:"PROPER", ex:"Manila · Ana", x:122, c:"#2563eb"},
+            {t:"CONCRETE", ex:"desk · book", x:238, c:"#0284c7"},
+            {t:"ABSTRACT", ex:"honesty · joy", x:354, c:"#d97706"},
+            {t:"COLLECTIVE", ex:"team · flock", x:470, c:"#0f766e"}
+          ].map(b=>`
+            <rect x="${b.x}" y="14" width="104" height="68" rx="9" fill="${b.c}"/>
+            <text x="${b.x+52}" y="41" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">${b.t}</text>
+            <text x="${b.x+52}" y="63" fill="#fff" font-size="11.5" text-anchor="middle">${b.ex}</text>
+          `).join('')}
+        </svg>`,
+        examples: [
+          "Irregular plurals do not just add -s: child → <strong>children</strong>, woman → <strong>women</strong>, mouse → <strong>mice</strong>, shelf → <strong>shelves</strong>.",
+          "Days of the week, months, languages, and cities are proper nouns: <em>We visited <strong>Manila</strong> on <strong>Monday</strong>.</em>"
+        ],
+        bad: "Three childs visited manila on monday.",
+        ok: "Three <strong>children</strong> visited <strong>Manila</strong> on <strong>Monday</strong>.",
+        classifier: {
+          title: "Classify the Noun",
+          cats: ["Proper Noun", "Abstract Noun", "Collective Noun"],
+          items: [
+            { text: "Quezon City", catIdx: 0, exp: "Specific name of a city—always capitalized." },
+            { text: "honesty", catIdx: 1, exp: "An idea/quality you cannot physically touch." },
+            { text: "flock", catIdx: 2, exp: "Names a group acting as one unit." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the ABSTRACT noun in this sentence:", words: ["The", "teacher", "praised", "her", "courage", "today."], ansIdx: 4, exp: "'courage' is an abstract quality." },
+          { prompt: "Tap the COLLECTIVE noun in this sentence:", words: ["Our", "committee", "met", "inside", "Room", "204."], ansIdx: 1, exp: "'committee' names a group of members." }
+        ],
+        checks: [
+          { q: "1. Which word is an abstract noun?", opts: ["notebook", "patience", "library"], ans: 1, exp: "'patience' names an idea/quality." },
+          { q: "2. Choose the correct irregular plural:", opts: ["childs", "childrens", "children"], ans: 2, exp: "The plural of child is 'children'." },
+          { q: "3. Which sentence capitalizes proper nouns properly?", opts: ["Classes start in august.", "Classes start in August.", "classes start in August."], ans: 1, exp: "Both sentence starts and month names are capitalized." }
+        ],
+        takeaway: "Capitalize specific proper nouns, memorize common irregular plurals, and recognize collective and abstract nouns in academic reading."
+      },
+      {
+        num: 2,
+        title: "Pronouns & Antecedents",
+        goal: "Select the right subject, object, possessive, or reflexive pronoun and match pronouns clearly with their antecedents.",
+        formula: "Subject (I, he, she, we, they) does the action  |  Object (me, him, her, us, them) receives it",
+        concept: `<p>A <strong>pronoun</strong> replaces a noun (its <strong>antecedent</strong>) to avoid repetition. Quick trick for compound phrases like <em>"Marco and I/me"</em>: drop the other name and test the sentence with just the pronoun!</p>`,
+        svg: `<svg viewBox="0 0 580 96" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="12" y="14" width="268" height="68" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="146" y="38" fill="#1e3a8a" font-size="13" font-weight="700" text-anchor="middle">SUBJECT PRONOUNS (Doer)</text>
+          <text x="146" y="61" fill="#1e3a5f" font-size="13" text-anchor="middle">I · you · he · she · it · we · they</text>
+          <rect x="300" y="14" width="268" height="68" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="434" y="38" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">OBJECT PRONOUNS (Receiver)</text>
+          <text x="434" y="61" fill="#1e3a5f" font-size="13" text-anchor="middle">me · you · him · her · it · us · them</text>
+        </svg>`,
+        examples: [
+          "Test by dropping 'Marco and': <em>[Marco and] <strong>I</strong> finished early</em> (✓) vs. <em>The teacher helped [Ana and] <strong>me</strong></em> (✓).",
+          "Singular collective antecedents acting as one unit take singular <strong>its</strong>: <em>The committee announced <strong>its</strong> decision.</em>"
+        ],
+        bad: "Me and Marco finished early.  /  She gave the notes to Ana and I.",
+        ok: "<strong>Marco and I</strong> finished early.  /  She gave the notes to <strong>Ana and me</strong>.",
+        classifier: {
+          title: "Subject vs. Object vs. Possessive Pronoun",
+          cats: ["Subject Pronoun", "Object Pronoun", "Possessive Pronoun"],
+          items: [
+            { text: "WE reviewed the module together.", catIdx: 0, exp: "'We' performs the verb 'reviewed'." },
+            { text: "The mentor guided US before the quiz.", catIdx: 1, exp: "'Us' receives the action of 'guided'." },
+            { text: "The committee shared ITS schedule.", catIdx: 2, exp: "'Its' shows ownership (no apostrophe!)." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the PRONOUN in this sentence:", words: ["Liza", "reviewed", "her", "notes", "before", "class."], ansIdx: 2, exp: "'her' replaces Liza's." },
+          { prompt: "Tap the ANTECEDENT (noun replaced by 'he') in this sentence:", words: ["When", "Carlo", "arrived,", "he", "opened", "the", "portal."], ansIdx: 1, exp: "'Carlo' is the antecedent for 'he'." }
+        ],
+        checks: [
+          { q: "1. Marco and ___ submitted the report.", opts: ["me", "I", "myself"], ans: 1, exp: "Drop 'Marco and': 'I submitted' is correct." },
+          { q: "2. The adviser emailed Paolo and ___.", opts: ["I", "we", "me"], ans: 2, exp: "Drop 'Paolo and': 'emailed me' is correct." },
+          { q: "3. The club held ___ first meeting yesterday.", opts: ["its", "it's", "their"], ans: 0, exp: "'its' (without apostrophe) is the singular possessive pronoun." }
+        ],
+        takeaway: "Test compound pronouns by reading the sentence with ONLY the pronoun, and never put an apostrophe in possessive 'its'."
+      },
+      {
+        num: 3,
+        title: "Verbs (Action, Linking & Helping Verbs)",
+        goal: "Distinguish action verbs, linking verbs (be and sensory verbs), and helping (auxiliary) verbs in verb phrases.",
+        formula: "Action (run, check)  |  Linking (am/is/are, seems, tastes)  |  Helping + Main (have reviewed, will finish)",
+        concept: `<p>Every sentence requires a verb. Verbs play three distinct roles:</p>
+          <ul class="clean">
+            <li><strong>Action Verbs:</strong> show physical or mental action (<em>checked, wrote, considered</em>).</li>
+            <li><strong>Linking Verbs:</strong> connect the subject to a description or identity (<em>is, were, seems, feels, tastes</em>). Test: swap with <em>is/are</em>—if it makes sense, it is linking!</li>
+            <li><strong>Helping Verbs:</strong> assist a main verb to show tense or mood (<em>has, have, will, can, should, is + -ing</em>).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="8" y="14" width="176" height="66" rx="9" fill="#1e3a5f"/>
+          <text x="96" y="40" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle">ACTION VERB</text>
+          <text x="96" y="62" fill="#fff" font-size="11.5" text-anchor="middle">She <tspan font-weight="700">checked</tspan> the chart.</text>
+          <rect x="202" y="14" width="176" height="66" rx="9" fill="#2563eb"/>
+          <text x="290" y="40" fill="#fef08a" font-size="13" font-weight="700" text-anchor="middle">LINKING VERB</text>
+          <text x="290" y="62" fill="#fff" font-size="11.5" text-anchor="middle">The soup <tspan font-weight="700">tastes</tspan> great.</text>
+          <rect x="396" y="14" width="176" height="66" rx="9" fill="#0f766e"/>
+          <text x="484" y="40" fill="#fde68a" font-size="13" font-weight="700" text-anchor="middle">HELPING + MAIN</text>
+          <text x="484" y="62" fill="#fff" font-size="11.5" text-anchor="middle">They <tspan font-weight="700">have</tspan> finished.</text>
+        </svg>`,
+        examples: [
+          "Sensory verb test: In <em>The soup <strong>tastes</strong> delicious</em>, you can say <em>The soup <strong>is</strong> delicious</em> → Linking verb!",
+          "In <em>The chef <strong>tastes</strong> the soup</em>, the chef performs an action → Action verb!"
+        ],
+        bad: "Calling 'reviewed' the helping verb in 'The students have reviewed.'",
+        ok: "'have' is the <strong>helping verb</strong> and 'reviewed' is the <strong>main verb</strong>.",
+        classifier: {
+          title: "Identify the Verb Type",
+          cats: ["Action Verb", "Linking Verb", "Helping Verb"],
+          items: [
+            { text: "The room FEELS cool today.", catIdx: 1, exp: "Connects 'room' to adjective 'cool' (= is cool)." },
+            { text: "We WILL submit the draft tomorrow.", catIdx: 2, exp: "'will' helps the main verb 'submit' show future tense." },
+            { text: "Ana SOLVED every math problem.", catIdx: 0, exp: "'solved' shows a direct mental/physical action." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the HELPING verb in this sentence:", words: ["The", "applicants", "have", "completed", "Lesson", "3."], ansIdx: 2, exp: "'have' helps the main verb 'completed'." },
+          { prompt: "Tap the LINKING verb in this sentence:", words: ["The", "instructions", "seem", "very", "clear", "now."], ansIdx: 2, exp: "'seem' links 'instructions' to 'clear'." }
+        ],
+        checks: [
+          { q: "1. In 'The music sounds peaceful,' 'sounds' is a:", opts: ["Linking verb", "Helping verb", "Action verb"], ans: 0, exp: "You can swap it with 'is' ('The music is peaceful')." },
+          { q: "2. Identify the helping verb in 'She is studying quietly.'", opts: ["studying", "is", "quietly"], ans: 1, exp: "'is' assists the -ing main verb 'studying'." },
+          { q: "3. Which sentence has an ACTION verb only?", opts: ["He became calm.", "They are ready.", "Marco wrote a summary."], ans: 2, exp: "'wrote' is a direct action verb." }
+        ],
+        takeaway: "Use the 'swap with is/are' test to spot linking verbs, and remember helping verbs always stand in front of a main verb."
+      },
+      {
+        num: 4,
+        title: "Adjectives (Descriptive, Limiting & Order)",
+        goal: "Identify adjectives, form clean comparatives and superlatives, and arrange multiple adjectives naturally.",
+        formula: "Adjective modifies a NOUN  |  Order: Opinion → Size → Age → Color → Material + Noun",
+        concept: `<p><strong>Adjectives</strong> answer <em>What kind? Which one? How many?</em> about a noun. Avoid double comparatives like <em>more clearer</em>—use either <strong>-er</strong> (short words) OR <strong>more</strong> (longer words), never both.</p>`,
+        svg: `<svg viewBox="0 0 580 86" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          ${[
+            {lbl:"OPINION", ex:"neat", x:8, c:"#1e3a5f"},
+            {lbl:"SIZE", ex:"small", x:122, c:"#2563eb"},
+            {lbl:"COLOR", ex:"brown", x:236, c:"#0284c7"},
+            {lbl:"MATERIAL", ex:"wooden", x:350, c:"#d97706"},
+            {lbl:"NOUN", ex:"desk", x:464, c:"#166534"}
+          ].map(b=>`
+            <rect x="${b.x}" y="12" width="106" height="62" rx="8" fill="${b.c}"/>
+            <text x="${b.x+53}" y="35" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">${b.lbl}</text>
+            <text x="${b.x+53}" y="56" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">${b.ex}</text>
+          `).join('')}
+        </svg>`,
+        examples: [
+          "Natural order: <em>a <strong>small wooden</strong> desk</em> (Size → Material), not <em>a wooden small desk</em>.",
+          "Comparatives (2 things): <em>clearer, more thoughtful</em>. Superlatives (3+ things): <em>clearest, most thoughtful</em>."
+        ],
+        bad: "This guide is more clearer.  /  a wooden small desk",
+        ok: "This guide is <strong>clearer</strong>.  /  a <strong>small wooden</strong> desk",
+        classifier: {
+          title: "Choose the Correct Adjective Form",
+          cats: ["Positive (1)", "Comparative (2)", "Superlative (3+)"],
+          items: [
+            { text: "clearer", catIdx: 1, exp: "-er compares two items." },
+            { text: "most thoughtful", catIdx: 2, exp: "'most + adjective' compares three or more." },
+            { text: "diligent", catIdx: 0, exp: "Base descriptive form describing one noun." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the ADJECTIVE describing 'questions':", words: ["Several", "students", "asked", "thoughtful", "questions", "today."], ansIdx: 3, exp: "'thoughtful' describes what kind of questions." },
+          { prompt: "Tap the ADJECTIVE describing 'student':", words: ["The", "diligent", "student", "reviewed", "early."], ansIdx: 1, exp: "'diligent' describes the noun 'student'." }
+        ],
+        checks: [
+          { q: "1. Choose the natural English adjective order:", opts: ["a red big backpack", "a big red backpack", "a backpack big red"], ans: 1, exp: "Size ('big') comes before Color ('red')." },
+          { q: "2. Today's quiz was ___ than last week's.", opts: ["more easier", "easiest", "easier"], ans: 2, exp: "Never combine 'more' with '-er'." },
+          { q: "3. Which word is an adjective in 'The bright lamp worked well'?", opts: ["bright", "worked", "well"], ans: 0, exp: "'bright' describes the noun 'lamp'." }
+        ],
+        takeaway: "Adjectives describe nouns, go before the noun (Size before Color/Material), and never double up 'more + -er'."
+      },
+      {
+        num: 5,
+        title: "Adverbs (Manner, Time, Place, Frequency & Degree)",
+        goal: "Identify what adverbs modify (verbs, adjectives, or other adverbs) and avoid using adjectives where adverbs belong.",
+        formula: "Adverb answers: How? (softly) · When? (yesterday) · Where? (outside) · How often? (always) · How much? (extremely)",
+        concept: `<p>While adjectives modify nouns, <strong>adverbs</strong> modify <strong>verbs</strong> (<em>spoke softly</em>), <strong>adjectives</strong> (<em>extremely clear</em>), or <strong>other adverbs</strong> (<em>very quickly</em>).</p>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="176" height="66" rx="9" fill="#1e3a5f"/>
+          <text x="98" y="38" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">MODIFIES A VERB</text>
+          <text x="98" y="61" fill="#fff" font-size="12" text-anchor="middle">spoke <tspan font-weight="700">softly</tspan></text>
+          <rect x="202" y="14" width="176" height="66" rx="9" fill="#2563eb"/>
+          <text x="290" y="38" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">MODIFIES ADJECTIVE</text>
+          <text x="290" y="61" fill="#fff" font-size="12" text-anchor="middle"><tspan font-weight="700">extremely</tspan> clear</text>
+          <rect x="394" y="14" width="176" height="66" rx="9" fill="#0f766e"/>
+          <text x="482" y="38" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">MODIFIES ADVERB</text>
+          <text x="482" y="61" fill="#fff" font-size="12" text-anchor="middle"><tspan font-weight="700">very</tspan> carefully</text>
+        </svg>`,
+        examples: [
+          "<strong>Good vs. Well:</strong> 'good' is an adjective (<em>a <strong>good</strong> essay</em>); 'well' is an adverb for actions (<em>He did <strong>well</strong> on the quiz</em>).",
+          "Not all adverbs end in -ly: <em>always, never, very, yesterday, soon, here</em> are all adverbs."
+        ],
+        bad: "She drives careful.  /  Carlos did very good on the quiz.",
+        ok: "She drives <strong>carefully</strong>.  /  Carlos did very <strong>well</strong> on the quiz.",
+        classifier: {
+          title: "What Type of Adverb Is It?",
+          cats: ["Manner (How?)", "Frequency (How often?)", "Degree (How much?)"],
+          items: [
+            { text: "She answered CAREFULLY.", catIdx: 0, exp: "Tells HOW she answered." },
+            { text: "We ALWAYS check our work.", catIdx: 1, exp: "Tells HOW OFTEN we check." },
+            { text: "The map is EXTREMELY helpful.", catIdx: 2, exp: "Tells TO WHAT DEGREE it is helpful." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the ADVERB in this sentence:", words: ["She", "spoke", "softly", "during", "the", "seminar."], ansIdx: 2, exp: "'softly' tells how she spoke." },
+          { prompt: "Tap the ADVERB modifying the adjective 'clear':", words: ["The", "steps", "are", "extremely", "clear", "today."], ansIdx: 3, exp: "'extremely' intensifies 'clear'." }
+        ],
+        checks: [
+          { q: "1. Choose the right word: 'The team performed ___ today.'", opts: ["good", "well", "goodly"], ans: 1, exp: "'well' is the adverb modifying 'performed'." },
+          { q: "2. What does 'very' modify in 'He finished very quickly'?", opts: ["The noun 'He'", "The verb 'finished'", "The adverb 'quickly'"], ans: 2, exp: "'very' intensifies the adverb 'quickly'." },
+          { q: "3. Which sentence uses an adverb properly?", opts: ["Read the passage slow.", "Read the passage slowly.", "Read the slowly passage."], ans: 1, exp: "Use the adverb 'slowly' to modify the verb 'Read'." }
+        ],
+        takeaway: "Use adverbs (often -ly, or 'well') to describe how an action is done—reserve adjectives like 'good' and 'careful' for nouns."
+      },
+      {
+        num: 6,
+        title: "Prepositions & Prepositional Phrases",
+        goal: "Use in, on, and at accurately for time and place, and identify prepositional phrases and their objects.",
+        formula: "Prepositional Phrase = Preposition + (Modifiers) + Object (Noun/Pronoun)",
+        concept: `<p><strong>Prepositions</strong> connect a noun or pronoun to the rest of the sentence by showing time, location, or direction. Use the <strong>AT → ON → IN</strong> triangle from specific to broad:</p>
+          <ul class="clean">
+            <li><strong>AT (exact point):</strong> <em>at 8:00 AM, at the entrance</em></li>
+            <li><strong>ON (days &amp; surfaces):</strong> <em>on Monday, on the desk</em></li>
+            <li><strong>IN (months, years &amp; enclosed spaces):</strong> <em>in June, in 2027, in the library</em></li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 560 112" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="190" y="8" width="180" height="28" rx="6" fill="#d97706"/>
+          <text x="280" y="27" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">AT — Exact (8:00 AM · door)</text>
+          <rect x="120" y="42" width="320" height="28" rx="6" fill="#2563eb"/>
+          <text x="280" y="61" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">ON — Days &amp; Surfaces (Monday · second floor)</text>
+          <rect x="40" y="76" width="480" height="28" rx="6" fill="#1e3a5f"/>
+          <text x="280" y="95" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">IN — Months, Years &amp; Enclosed Areas (July · Quezon City · library)</text>
+        </svg>`,
+        examples: [
+          "In <em>The keys are <strong>under the blue folder</strong></em>, 'under' is the preposition and 'folder' is its object.",
+          "Remember: the subject of a sentence is NEVER inside a prepositional phrase (<em>The box <s>of books</s> is heavy</em>)."
+        ],
+        bad: "The class starts on 8:00 AM.  /  The exam is at Monday.",
+        ok: "The class starts <strong>at</strong> 8:00 AM.  /  The exam is <strong>on</strong> Monday.",
+        classifier: {
+          title: "Choose IN, ON, or AT",
+          cats: ["AT", "ON", "IN"],
+          items: [
+            { text: "The orientation begins ___ 8:00 AM.", catIdx: 0, exp: "Exact clock times use 'at'." },
+            { text: "Our review session is ___ Friday.", catIdx: 1, exp: "Specific days of the week use 'on'." },
+            { text: "Classes open ___ July.", catIdx: 2, exp: "Months and years use 'in'." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the PREPOSITION in this sentence:", words: ["The", "keys", "are", "under", "the", "blue", "folder."], ansIdx: 3, exp: "'under' shows position relative to the folder." },
+          { prompt: "Tap the OBJECT OF THE PREPOSITION in this sentence:", words: ["She", "sat", "beside", "the", "window."], ansIdx: 4, exp: "'window' is the noun completing the phrase 'beside the window'." }
+        ],
+        checks: [
+          { q: "1. Identify the prepositional phrase: 'He walked across the bridge.'", opts: ["He walked", "walked across", "across the bridge"], ans: 2, exp: "Starts with preposition 'across' and ends with its object 'bridge'." },
+          { q: "2. Fill in the blank: 'The books are ___ the shelf.'", opts: ["on", "at", "between"], ans: 0, exp: "Flat surfaces take 'on'." },
+          { q: "3. Which word is NOT a preposition?", opts: ["under", "beside", "quickly"], ans: 2, exp: "'quickly' is an adverb." }
+        ],
+        takeaway: "Use AT for exact times/points, ON for days/surfaces, and IN for months, years, and enclosed spaces."
+      },
+      {
+        num: 7,
+        title: "Conjunctions (Coordinating, Subordinating & Correlative)",
+        goal: "Join words, phrases, and clauses cleanly using FANBOYS, subordinating conjunctions, and correlative pairs.",
+        formula: "FANBOYS (For, And, Nor, But, Or, Yet, So)  |  Subordinating (although, because, while)  |  Pairs (either...or, neither...nor)",
+        concept: `<p><strong>Conjunctions</strong> are the bridges of English sentences. Match the type to how the two ideas relate:</p>
+          <ul class="clean">
+            <li><strong>Coordinating (FANBOYS):</strong> join equal words or independent clauses.</li>
+            <li><strong>Subordinating:</strong> attach a dependent clause showing reason, contrast, or time (<em>because, although, if, when, unless</em>).</li>
+            <li><strong>Correlative Pairs:</strong> always travel in fixed pairs (<em>either...or, neither...nor, both...and, not only...but also</em>).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="8" y="14" width="176" height="66" rx="9" fill="#1e3a5f"/>
+          <text x="96" y="38" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">COORDINATING</text>
+          <text x="96" y="60" fill="#fff" font-size="11.5" text-anchor="middle">F·A·N·B·O·Y·S</text>
+          <rect x="202" y="14" width="176" height="66" rx="9" fill="#2563eb"/>
+          <text x="290" y="38" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">SUBORDINATING</text>
+          <text x="290" y="60" fill="#fff" font-size="11.5" text-anchor="middle">although · because · if</text>
+          <rect x="396" y="14" width="176" height="66" rx="9" fill="#0f766e"/>
+          <text x="484" y="38" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">CORRELATIVE</text>
+          <text x="484" y="60" fill="#fff" font-size="11.5" text-anchor="middle">neither...nor · either...or</text>
+        </svg>`,
+        examples: [
+          "Keep correlative pairs exact: <em><strong>Neither</strong> the mentor <strong>nor</strong> the students arrived late</em> (never <em>neither...or</em>).",
+          "Avoid pairing 'although' with 'but' in the same sentence: say <em>Although it rained, we attended</em> OR <em>It rained, but we attended</em>."
+        ],
+        bad: "Neither Ana or Marco was late.  /  Although he was tired, but he studied.",
+        ok: "<strong>Neither</strong> Ana <strong>nor</strong> Marco was late.  /  <strong>Although</strong> he was tired, he studied.",
+        classifier: {
+          title: "Classify the Conjunction",
+          cats: ["Coordinating (FANBOYS)", "Subordinating", "Correlative Pair"],
+          items: [
+            { text: "yet", catIdx: 0, exp: "The 'Y' in FANBOYS." },
+            { text: "although", catIdx: 1, exp: "Introduces a dependent contrast clause." },
+            { text: "neither ... nor", catIdx: 2, exp: "A fixed two-part correlative pair." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the SUBORDINATING conjunction in this sentence:", words: ["We", "waited", "inside", "because", "the", "rain", "poured."], ansIdx: 3, exp: "'because' introduces the dependent reason clause." },
+          { prompt: "Tap the COORDINATING conjunction in this sentence:", words: ["The", "test", "was", "long,", "yet", "everyone", "finished."], ansIdx: 4, exp: "'yet' joins two independent clauses." }
+        ],
+        checks: [
+          { q: "1. Complete the pair: 'You may choose either the video ___ the guide.'", opts: ["nor", "or", "and"], ans: 1, exp: "'either' always pairs with 'or'." },
+          { q: "2. Complete the pair: 'Neither the bus ___ the train was delayed.'", opts: ["or", "but", "nor"], ans: 2, exp: "'neither' always pairs with 'nor'." },
+          { q: "3. Which word is a FANBOYS coordinating conjunction?", opts: ["for", "unless", "although"], ans: 0, exp: "'for' is the 'F' in FANBOYS." }
+        ],
+        takeaway: "Match correlative pairs accurately (either...or, neither...nor) and never double up 'although' + 'but' or 'because' + 'so'."
+      },
+      {
+        num: 8,
+        title: "Interjections & Sentence Punctuation",
+        goal: "Recognize interjections, punctuate strong vs. mild emotion accurately, and judge register in academic writing.",
+        formula: "Strong emotion: Interjection! + Sentence  |  Mild emotion: Interjection, + sentence",
+        concept: `<p><strong>Interjections</strong> are short words or phrases expressing sudden feeling or reaction (<em>Wow!, Oh, Oops!, Well, Aha!</em>). They stand grammatically apart from the rest of the sentence—and are common in speech and dialogue, but <strong>avoided in formal academic essays</strong>.</p>`,
+        svg: `<svg viewBox="0 0 560 88" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="260" height="60" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="140" y="38" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">STRONG EMOTION (!)</text>
+          <text x="140" y="59" fill="#1e3a5f" font-size="12.5" text-anchor="middle">“<tspan font-weight="700">Wow!</tspan> That diagram helps.”</text>
+          <rect x="290" y="14" width="260" height="60" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="420" y="38" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">MILD PAUSE (,)</text>
+          <text x="420" y="59" fill="#1e3a5f" font-size="12.5" text-anchor="middle">“<tspan font-weight="700">Well,</tspan> let us check step two.”</text>
+        </svg>`,
+        examples: [
+          "Strong exclamation: <em><strong>Aha!</strong> Now I understand the pattern.</em>",
+          "Mild pause: <em><strong>Oops,</strong> I forgot to click Submit.</em>",
+          "Formal essay alternative: Instead of <em>Wow, the scores rose!</em>, write <em>Notably, the scores rose significantly.</em>"
+        ],
+        bad: "Using 'Whoa!' or 'Hey!' inside a formal college research paper.",
+        ok: "Reserve interjections for dialogue and casual speech; use formal transitions ('Notably,' 'Remarkably,') in academic writing.",
+        classifier: {
+          title: "Appropriate Register Check",
+          cats: ["Casual / Dialogue", "Formal Academic Writing"],
+          items: [
+            { text: "Oops, I left my notebook in the classroom!", catIdx: 0, exp: "Natural informal exclamation." },
+            { text: "Notably, average post-test scores increased by 22%.", catIdx: 1, exp: "Formal academic phrasing without slang interjections." },
+            { text: "Wow! You finished all ten lessons already!", catIdx: 0, exp: "Expressive conversational reaction." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the INTERJECTION in this sentence:", words: ["Wow!", "That", "explanation", "made", "everything", "clear."], ansIdx: 0, exp: "'Wow!' expresses sudden admiration." },
+          { prompt: "Tap the INTERJECTION in this sentence:", words: ["Oops,", "I", "forgot", "to", "save", "my", "draft!"], ansIdx: 0, exp: "'Oops,' expresses mild surprise over a mistake." }
+        ],
+        checks: [
+          { q: "1. How should a mild interjection at the start of a sentence be punctuated?", opts: ["With a comma", "With a semicolon", "With no punctuation"], ans: 0, exp: "Mild interjections take a comma (e.g., 'Well, let us begin.')." },
+          { q: "2. Which sentence uses an interjection correctly?", opts: ["She wow the audience.", "Aha! I found the missing number.", "We studied oops today."], ans: 1, exp: "'Aha!' stands independently to express realization." },
+          { q: "3. How should casual interjections be handled in formal essays?", opts: ["Avoid them and use formal wording", "Start every paragraph with one", "Use them in place of verbs"], ans: 0, exp: "Formal essays replace interjections with objective transitions." }
+        ],
+        takeaway: "Use an exclamation point for strong interjections, a comma for mild ones, and avoid casual interjections in formal academic essays."
+      },
+      {
+        num: 9,
+        title: "Determiners & Articles (A, An, The & Quantifiers)",
+        goal: "Choose a vs. an by starting sound, apply definite 'the', and match quantifiers with count and noncount nouns.",
+        formula: "A + consonant SOUND (a university)  |  AN + vowel SOUND (an hour)  |  MANY/FEW (count) vs. MUCH/LITTLE (noncount)",
+        concept: `<p><strong>Determiners</strong> introduce nouns. The #1 trap with <em>a</em> vs. <em>an</em> is checking the <strong>letter</strong> instead of the <strong>pronunciation sound</strong>:</p>
+          <ul class="clean">
+            <li><strong>an hour / an honest person:</strong> silent 'h' → starts with a vowel sound → use <strong>an</strong>.</li>
+            <li><strong>a university / a useful guide:</strong> starts with a 'yoo' consonant sound → use <strong>a</strong>.</li>
+            <li><strong>Count vs. Noncount:</strong> <em>many/few pages</em> (countable) vs. <em>much/little time</em> (uncountable).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="272" height="66" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="146" y="38" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">CHECK THE SOUND (A vs. AN)</text>
+          <text x="146" y="61" fill="#1e3a5f" font-size="12" text-anchor="middle"><tspan font-weight="700">an</tspan> hour (silent h)  ·  <tspan font-weight="700">a</tspan> university ("yoo")</text>
+          <rect x="298" y="14" width="272" height="66" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="434" y="38" fill="#166534" font-size="12.5" font-weight="700" text-anchor="middle">COUNT vs. NONCOUNT</text>
+          <text x="434" y="61" fill="#1e3a5f" font-size="12" text-anchor="middle"><tspan font-weight="700">many / few</tspan> books  ·  <tspan font-weight="700">much / little</tspan> time</text>
+        </svg>`,
+        examples: [
+          "Countable nouns (pages, chairs, questions): <em>How <strong>many</strong> questions? Only a <strong>few</strong> pages left.</em>",
+          "Uncountable nouns (water, time, information, advice): <em>How <strong>much</strong> time is left?</em>"
+        ],
+        bad: "a hour  /  an university  /  How many time is left?",
+        ok: "<strong>an</strong> hour  /  <strong>a</strong> university  /  How <strong>much</strong> time is left?",
+        classifier: {
+          title: "Pick the Right Article or Quantifier",
+          cats: ["a / many / few", "an / much / little"],
+          items: [
+            { text: "___ hour of review", catIdx: 1, exp: "Silent 'h' starts with a vowel sound → 'an hour'." },
+            { text: "___ university in Quezon City", catIdx: 0, exp: "Starts with 'yoo' consonant sound → 'a university'." },
+            { text: "How ___ time remains?", catIdx: 1, exp: "'time' is uncountable → 'much'." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the ARTICLE in this sentence:", words: ["She", "waited", "for", "an", "hour", "outside."], ansIdx: 3, exp: "'an' is the indefinite article before 'hour'." },
+          { prompt: "Tap the QUANTIFIER in this sentence:", words: ["There", "are", "few", "pages", "left", "to", "read."], ansIdx: 2, exp: "'few' quantifies the countable noun 'pages'." }
+        ],
+        checks: [
+          { q: "1. Choose the right article: 'He is ___ honest leader.'", opts: ["a", "an", "many"], ans: 1, exp: "Silent 'h' → vowel sound → 'an honest'." },
+          { q: "2. Choose the right article: 'We reviewed ___ useful chart.'", opts: ["a", "an", "few"], ans: 0, exp: "'useful' begins with a 'yoo' consonant sound → 'a'." },
+          { q: "3. Which sentence is correct?", opts: ["There are too much chairs.", "How many water is in the jug?", "How much time is left?"], ans: 2, exp: "'time' is uncountable, so it pairs with 'much'." }
+        ],
+        takeaway: "Listen to the first SOUND (not the letter) for a vs. an, and pair countable nouns with many/few and noncount nouns with much/little."
+      },
+      {
+        num: 10,
+        title: "Words with Multiple Jobs (Context Determines Part of Speech)",
+        goal: "Determine a word's exact part of speech by examining what job it performs in the sentence.",
+        formula: "Never judge a word in isolation — ask: Is it NAMING (Noun), ACTING (Verb), DESCRIBING A NOUN (Adj), or DESCRIBING A VERB (Adv)?",
+        concept: `<p>Many common English words change their part of speech depending on context! Look at <strong>fast</strong> and <strong>light</strong>:</p>
+          <ul class="clean">
+            <li><em>He is a <strong>fast</strong> runner</em> (Adjective describing runner) vs. <em>He runs <strong>fast</strong></em> (Adverb telling how he runs).</li>
+            <li><em>Please <strong>light</strong> the candle</em> (Verb) vs. <em>Turn on the <strong>light</strong></em> (Noun) vs. <em>a <strong>light</strong> bag</em> (Adjective).</li>
+          </ul>`,
+        svg: `<svg viewBox="0 0 580 96" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <rect x="10" y="14" width="176" height="68" rx="9" fill="#1e3a5f"/>
+          <text x="98" y="38" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">“LIGHT” AS VERB</text>
+          <text x="98" y="61" fill="#fff" font-size="11.5" text-anchor="middle">Please <tspan font-weight="700">light</tspan> the lamp.</text>
+          <rect x="202" y="14" width="176" height="68" rx="9" fill="#2563eb"/>
+          <text x="290" y="38" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">“LIGHT” AS NOUN</text>
+          <text x="290" y="61" fill="#fff" font-size="11.5" text-anchor="middle">Switch on the <tspan font-weight="700">light</tspan>.</text>
+          <rect x="394" y="14" width="176" height="68" rx="9" fill="#0f766e"/>
+          <text x="482" y="38" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">“LIGHT” AS ADJECTIVE</text>
+          <text x="482" y="61" fill="#fff" font-size="11.5" text-anchor="middle">Carry a <tspan font-weight="700">light</tspan> bag.</text>
+        </svg>`,
+        examples: [
+          "<strong>run:</strong> <em>She went for a morning <strong>run</strong></em> (Noun—has article 'a' + adjective 'morning') vs. <em>They <strong>run</strong> daily</em> (Verb).",
+          "<strong>well:</strong> <em>The choir sang <strong>well</strong></em> (Adverb) vs. <em>They drew water from the <strong>well</strong></em> (Noun)."
+        ],
+        bad: "Assuming 'run' is ALWAYS a verb or 'light' is ALWAYS a noun without reading the whole sentence.",
+        ok: "Check the word's neighbors—articles (a/the) signal nouns; subjects in front signal verbs; nouns right after signal adjectives.",
+        classifier: {
+          title: "Identify the Part of Speech in Context",
+          cats: ["Noun", "Verb", "Adjective", "Adverb"],
+          items: [
+            { text: "She went for a morning RUN.", catIdx: 0, exp: "Preceded by 'a morning', so 'run' names an activity (Noun)." },
+            { text: "He is a FAST runner.", catIdx: 2, exp: "Describes the noun 'runner' (Adjective)." },
+            { text: "The choir sang WELL.", catIdx: 3, exp: "Tells HOW the choir sang (Adverb)." }
+          ]
+        },
+        spotters: [
+          { prompt: "Tap the word acting as a VERB in this sentence:", words: ["Please", "light", "the", "bright", "candle", "now."], ansIdx: 1, exp: "'light' is the action command." },
+          { prompt: "Tap the word acting as a NOUN after 'morning':", words: ["He", "enjoyed", "a", "peaceful", "morning", "walk."], ansIdx: 5, exp: "'walk' is the thing he enjoyed (Noun)." }
+        ],
+        checks: [
+          { q: "1. What part of speech is 'work' in 'Her hard work paid off'?", opts: ["Verb", "Noun", "Adverb"], ans: 1, exp: "Modified by 'Her hard' and acts as the subject → Noun." },
+          { q: "2. What part of speech is 'fast' in 'She types fast'?", opts: ["Adverb", "Adjective", "Noun"], ans: 0, exp: "Tells HOW she types → Adverb." },
+          { q: "3. What part of speech is 'water' in 'Please water the plants'?", opts: ["Noun", "Adjective", "Verb"], ans: 2, exp: "Names the action to perform on the plants → Verb." }
+        ],
+        takeaway: "Always read the full sentence before labeling a word—context and surrounding clues decide its part of speech."
+      }
+    ];
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function parseVideoUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s || /PASTE_YOUTUBE|PASTE_VIDEO/i.test(s)) return null;
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) {
+        return { embed: `https://www.youtube.com/embed/${s}?rel=0`, watch: `https://www.youtube.com/watch?v=${s}`, type: 'YouTube' };
+      }
+      const yt = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (yt) return { embed: `https://www.youtube.com/embed/${yt[1]}?rel=0`, watch: `https://www.youtube.com/watch?v=${yt[1]}`, type: 'YouTube' };
+      const gd = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (gd) return { embed: `https://drive.google.com/file/d/${gd[1]}/preview`, watch: s, type: 'Google Drive' };
+      return null;
+    }
+
+    let currentLessonNum = 1;
+    let solvedKeys = new Set();
+    let totalTasks = 0;
+
+    function updateProgress() {
+      const done = solvedKeys.size;
+      const pct = totalTasks ? Math.round((done / totalTasks) * 100) : 0;
+      const fill = document.getElementById('progFill');
+      const cnt = document.getElementById('progCount');
+      if (fill) fill.style.width = `${pct}%`;
+      if (cnt) cnt.textContent = done === totalTasks
+        ? `${done} / ${totalTasks} done — Ready for Next Lesson!`
+        : `${done} / ${totalTasks} completed`;
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'LESSON_PROGRESS',
+          module: 'POS_BASIC',
+          lesson: currentLessonNum,
+          done: done,
+          total: totalTasks,
+          completed: totalTasks > 0 && done >= totalTasks
+        }, '*');
+      }
+    }
+
+    function renderLesson(num, videoParam) {
+      currentLessonNum = num;
+      const L = LESSONS.find(x => x.num === num) || LESSONS[0];
+      solvedKeys = new Set();
+      totalTasks = L.classifier.items.length + L.spotters.length + L.checks.length;
+
+      const rawVid = (videoParam !== undefined && videoParam !== '') ? videoParam : (VIDEO_LINKS[L.num] || '');
+      const vid = parseVideoUrl(rawVid);
+
+      const videoHtml = vid
+        ? `<div class="video-card">
+             <div class="video-head">
+               <strong>Lesson ${L.num} Video (${vid.type})</strong>
+               <a href="${esc(vid.watch)}" target="_blank" rel="noopener noreferrer">Open Video in New Tab ↗</a>
+             </div>
+             <div class="video-wrap">
+               <iframe src="${esc(vid.embed)}" title="${esc(L.title)}"
+                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+             </div>
+           </div>`
+        : `<div class="video-card">
+             <div class="video-placeholder">
+               <strong>Video Lesson Slot Ready:</strong> When a video link is added for Lesson ${L.num} in the <em>Lessons</em> sheet, it will appear right here above the interactive exercises. Use the visual guide and practice tools below to master this lesson now.
+             </div>
+           </div>`;
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <span class="badge">PARTS OF SPEECH • LESSON ${L.num} OF 10</span>
+          <h1>${esc(L.title)}</h1>
+          <p><strong>Goal:</strong> ${esc(L.goal)}</p>
+        </div>
+
+        ${videoHtml}
+
+        <div class="prog-bar-card">
+          <span class="prog-label">Practice Progress</span>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <span class="prog-count" id="progCount">0 / ${totalTasks} completed</span>
+        </div>
+
+        <div class="box">
+          <h2>Core Concept &amp; Visual Guide</h2>
+          ${L.concept}
+          <div class="formula">${esc(L.formula)}</div>
+          <div class="svg-wrap">${L.svg}</div>
+          <details class="example">
+            <summary>Worked Examples &amp; Tips</summary>
+            <ol class="steps">${L.examples.map(s => `<li>${s}</li>`).join('')}</ol>
+          </details>
+        </div>
+
+        <div class="box">
+          <h2>Common Mistake to Avoid</h2>
+          <div class="mistake-grid">
+            <div class="col-bad"><strong>✗ Avoid This</strong>${L.bad}</div>
+            <div class="col-ok"><strong>✓ Do This Instead</strong>${L.ok}</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 1</span>${esc(L.classifier.title)}</h2>
+          ${L.classifier.items.map((item, i) => `
+            <div class="drill-card" id="cl_${i}">
+              <div class="drill-title">${i + 1}. ${esc(item.text)}</div>
+              <div class="opts">
+                ${L.classifier.cats.map((c, ci) => `<button class="opt-btn" onclick="gradeCls(${i}, ${ci}, this)">${esc(c)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="clfb_${i}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 2</span>Word Spotter (Tap the Target Word)</h2>
+          ${L.spotters.map((sp, si) => `
+            <div class="drill-card" id="sp_${si}">
+              <div class="drill-title">${si + 1}. ${esc(sp.prompt)}</div>
+              <div class="word-line">
+                ${sp.words.map((w, wi) => `<button class="word-chip" onclick="gradeSpot(${si}, ${wi}, this)">${esc(w)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="spfb_${si}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box">
+          <h2><span class="section-tag">Tool 3</span>Quick Practice Check</h2>
+          ${L.checks.map((c, qi) => `
+            <div class="drill-card" id="cq_${qi}">
+              <div class="drill-title">${esc(c.q)}</div>
+              <div class="opts">
+                ${c.opts.map((o, oi) => `<button class="opt-btn" onclick="gradeCheck(${qi}, ${oi}, this)">${esc(o)}</button>`).join('')}
+              </div>
+              <div class="feedback" id="cfb_${qi}"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="takeaway"><strong>Key Takeaway:</strong> ${esc(L.takeaway)}</div>
+      `;
+      updateProgress();
+    }
+
+    function gradeCls(idx, chosen, btn) {
+      const item = LESSONS.find(x => x.num === currentLessonNum).classifier.items[idx];
+      document.querySelectorAll(`#cl_${idx} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`clfb_${idx}`);
+      if (chosen === item.catIdx) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + item.exp;
+        solvedKeys.add(`cl_${idx}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — ' + item.exp;
+      }
+    }
+
+    function gradeSpot(si, chosen, btn) {
+      const sp = LESSONS.find(x => x.num === currentLessonNum).spotters[si];
+      document.querySelectorAll(`#sp_${si} .word-chip`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`spfb_${si}`);
+      if (chosen === sp.ansIdx) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + sp.exp;
+        solvedKeys.add(`sp_${si}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Not that word — look carefully at what job each word does in the sentence.';
+      }
+    }
+
+    function gradeCheck(qi, chosen, btn) {
+      const item = LESSONS.find(x => x.num === currentLessonNum).checks[qi];
+      document.querySelectorAll(`#cq_${qi} .opt-btn`).forEach(b => b.classList.remove('right', 'wrong'));
+      const fb = document.getElementById(`cfb_${qi}`);
+      if (chosen === item.ans) {
+        btn.classList.add('right');
+        fb.className = 'feedback show right';
+        fb.textContent = 'Correct! ' + item.exp;
+        solvedKeys.add(`c_${qi}`);
+        updateProgress();
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show wrong';
+        fb.textContent = 'Try again — ' + item.exp;
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const reqLesson = Number(params.get('lesson'));
+    const vidParam = params.get('v') || '';
+    if (reqLesson >= 1 && reqLesson <= 10) {
+      renderLesson(reqLesson, vidParam);
+    } else {
+      const bar = document.getElementById('pickerBar');
+      const sel = document.getElementById('lessonSelect');
+      bar.style.display = 'flex';
+      sel.innerHTML = LESSONS.map(l => `<option value="${l.num}">Lesson ${l.num}: ${esc(l.title)}</option>`).join('');
+      sel.onchange = () => renderLesson(Number(sel.value), '');
+      renderLesson(1, vidParam);
+    }
+  </script>
+</body>
+</html>
